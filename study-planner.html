@@ -13,24 +13,29 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Free Study Planner Online | Organize Tasks, Track Progress & Boost Productivity</title>
-  <meta name="description" content="Plan your study sessions with this free online Study Planner. Create tasks, set deadlines, track progress with a built-in timer, and organize subjects. No signup required." />
+  <title>Free Study Planner Online – Task Tracker, Timer & Progress</title>
+  <meta name="description" content="Free online study planner: organize subjects, set task deadlines and priorities, use a built-in focus timer and track progress. No signup, works offline." />
   <meta name="keywords" content="study planner, online study planner, free study planner, student planner, study schedule maker, exam planner, homework planner, study timer, study tracker, revision planner, academic planner, study organizer" />
   <meta name="author" content="WebNotePad" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#c4562a" />
   <link rel="canonical" href="https://webnotepad.github.io/study-planner" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://webnotepad.github.io/study-planner" />
-  <meta property="og:title" content="Free Study Planner Online | Organize Tasks, Track Progress & Boost Productivity" />
+  <meta property="og:title" content="Free Study Planner Online – Task Tracker, Timer & Progress" />
   <meta property="og:description" content="A complete study planner with task management, subject organization, progress tracking, and a built-in focus timer. Free, private, and works offline." />
   <meta property="og:image" content="https://webnotepad.github.io/og-image-study.png" />
+  <meta property="og:image:alt" content="WebNotePad Study Planner with subjects, tasks, priorities and a focus timer" />
+  <meta property="og:site_name" content="WebNotePad" />
+  <meta property="og:locale" content="en_US" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Study Planner Online | Organize Tasks, Track Progress & Boost Productivity" />
+  <meta name="twitter:image" content="https://webnotepad.github.io/og-image-study.png" />
+  <meta name="twitter:title" content="Free Study Planner Online – Task Tracker, Timer & Progress" />
   <meta name="twitter:description" content="Plan smarter, study better. Create study tasks, set deadlines, track your progress, and use the built-in timer to stay focused. Completely free." />
 
   <!-- Schema Markup -->
@@ -71,15 +76,15 @@
         "name": "How do I use this study planner?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Add your subjects, create study tasks with deadlines and priority levels, then use the built-in timer to focus. Track your progress as you complete each task."
+          "text": "Start by adding your subjects in the sidebar. Then create study tasks with names, subjects, priorities, and deadlines. Use the built-in timer for focused sessions, and check off tasks as you complete them."
         }
       },
       {
         "@type": "Question",
-        "name": "Is this study planner free?",
+        "name": "Is this study planner really free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, it is 100% free with no hidden costs, no account required, and no advertisements that interrupt your study flow."
+          "text": "Yes, completely and forever free. No hidden fees, no premium features behind paywalls, and no account registration required."
         }
       },
       {
@@ -87,17 +92,60 @@
         "name": "Can I track multiple subjects?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. You can add unlimited subjects and assign tasks to each one. The planner helps you organize your workload across all your courses."
+          "text": "Absolutely. You can add unlimited subjects and assign tasks to each one. Filter tasks by subject to focus on specific courses or topics."
         }
       },
       {
         "@type": "Question",
-        "name": "Does the study planner work offline?",
+        "name": "Does the timer work while I'm in another tab?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, once loaded, the study planner works fully offline. All your tasks, subjects, and progress are saved locally in your browser."
+          "text": "Yes, the study timer continues counting down even if you switch to another browser tab. You'll receive a notification when the session ends."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my tasks be saved if I close the browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, all your subjects, tasks, and progress are automatically saved to your browser's local storage. They persist across sessions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this planner offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Once loaded, the study planner works fully offline. No internet connection is needed to manage tasks or run the timer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I delete completed tasks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the \"Clear Completed\" button at the top of the task list to remove all checked-off tasks at once. You can also delete individual tasks using the ✕ button."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my study data private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Completely. All data is stored locally in your browser. We have no access to your subjects, tasks, or study habits. Your privacy is absolute."
         }
       }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://webnotepad.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Study Planner","item":"https://webnotepad.github.io/study-planner"}
     ]
   }
   </script>
@@ -481,7 +529,18 @@
   .hero-stats { gap: 14px !important; }
   .hero-stats .stat strong { font-size: 1.05rem !important; }
 }
-    </style>
+  
+    /* ===== IMAGE + TEXT SECTION ===== */
+    .section-imgtext { padding: 96px 0; background: var(--paper); }
+    .imgtext { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .imgtext-media { background: var(--paper-warm); border: 1px solid var(--paper-edge); border-radius: var(--radius-lg, 14px); padding: 22px; box-shadow: var(--shadow, 0 6px 24px rgba(26,26,46,0.12)); }
+    .imgtext-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .imgtext-text p { color: var(--ink-muted); font-size: 1rem; line-height: 1.75; margin-bottom: 14px; }
+    .imgtext-text ul { list-style: none; margin: 18px 0 0; padding: 0; }
+    .imgtext-text li { position: relative; padding-left: 26px; margin-bottom: 10px; color: var(--ink); font-size: 0.95rem; line-height: 1.6; }
+    .imgtext-text li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) { .imgtext { grid-template-columns: 1fr; gap: 32px; } .section-imgtext { padding: 64px 0; } }
+  </style>
 </head>
 <body>
 
@@ -683,6 +742,25 @@
             <div class="feature-icon">📱</div>
             <h3>Mobile Friendly</h3>
             <p>Plan your studies on any device. The responsive design works perfectly on phones, tablets, and desktops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image + Text Section -->
+    <section class="section-imgtext" id="study-routine" aria-label="Plan your study routine">
+      <div class="container">
+        <div class="imgtext">
+          <div class="imgtext-media">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20640%20480%27%3E%0A%3Crect%20width=%27640%27%20height=%27480%27%20rx=%2716%27%20fill=%27%23fdfbf7%27/%3E%0A%3Crect%20x=%2730%27%20y=%2730%27%20width=%27580%27%20height=%27420%27%20rx=%2712%27%20fill=%27%23ffffff%27%20stroke=%27%23e8e2d6%27%20stroke-width=%272%27/%3E%0A%3Crect%20x=%2730%27%20y=%2730%27%20width=%27170%27%20height=%27420%27%20rx=%2712%27%20fill=%27%23f4f0e8%27/%3E%0A%3Crect%20x=%2750%27%20y=%2754%27%20width=%2780%27%20height=%279%27%20rx=%274%27%20fill=%27%236b6b85%27/%3E%0A%3Ccircle%20cx=%2762%27%20cy=%2792%27%20r=%277%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%2778%27%20y=%2787%27%20width=%2796%27%20height=%2710%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%0A%3Ccircle%20cx=%2762%27%20cy=%27124%27%20r=%277%27%20fill=%27%232d6a4f%27/%3E%3Crect%20x=%2778%27%20y=%27119%27%20width=%2780%27%20height=%2710%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%0A%3Ccircle%20cx=%2762%27%20cy=%27156%27%20r=%277%27%20fill=%27%23b8960c%27/%3E%3Crect%20x=%2778%27%20y=%27151%27%20width=%2788%27%20height=%2710%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%0A%3Ccircle%20cx=%2762%27%20cy=%27188%27%20r=%277%27%20fill=%27%234a6fa5%27/%3E%3Crect%20x=%2778%27%20y=%27183%27%20width=%2770%27%20height=%2710%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%0A%3Crect%20x=%2750%27%20y=%27386%27%20width=%27130%27%20height=%2734%27%20rx=%278%27%20fill=%27%231a1a2e%27/%3E%0A%3Crect%20x=%27226%27%20y=%2754%27%20width=%27150%27%20height=%2713%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%0A%3Crect%20x=%27226%27%20y=%2784%27%20width=%27360%27%20height=%2712%27%20rx=%276%27%20fill=%27%23e8e2d6%27/%3E%0A%3Crect%20x=%27226%27%20y=%2784%27%20width=%27234%27%20height=%2712%27%20rx=%276%27%20fill=%27%23c4562a%27/%3E%0A%3Cg%3E%3Crect%20x=%27226%27%20y=%27122%27%20width=%27230%27%20height=%2752%27%20rx=%278%27%20fill=%27%23faf8f4%27%20stroke=%27%23e8e2d6%27/%3E%3Crect%20x=%27240%27%20y=%27140%27%20width=%2716%27%20height=%2716%27%20rx=%274%27%20fill=%27%232d6a4f%27/%3E%3Cpath%20d=%27M243%20148%20l4%204%20l6%20-8%27%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.5%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3Crect%20x=%27268%27%20y=%27138%27%20width=%27120%27%20height=%279%27%20rx=%274%27%20fill=%27%231a1a2e%27%20opacity=%27.5%27/%3E%3Crect%20x=%27268%27%20y=%27154%27%20width=%2770%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%27400%27%20y=%27142%27%20width=%2744%27%20height=%2718%27%20rx=%279%27%20fill=%27%23e3f1ea%27/%3E%3C/g%3E%0A%3Cg%3E%3Crect%20x=%27226%27%20y=%27186%27%20width=%27230%27%20height=%2752%27%20rx=%278%27%20fill=%27%23faf8f4%27%20stroke=%27%23e8e2d6%27/%3E%3Crect%20x=%27240%27%20y=%27204%27%20width=%2716%27%20height=%2716%27%20rx=%274%27%20fill=%27%23fff%27%20stroke=%27%23c4562a%27%20stroke-width=%272%27/%3E%3Crect%20x=%27268%27%20y=%27202%27%20width=%27130%27%20height=%279%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%27268%27%20y=%27218%27%20width=%2780%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%27400%27%20y=%27206%27%20width=%2744%27%20height=%2718%27%20rx=%279%27%20fill=%27%23fce9e3%27/%3E%3C/g%3E%0A%3Cg%3E%3Crect%20x=%27226%27%20y=%27250%27%20width=%27230%27%20height=%2752%27%20rx=%278%27%20fill=%27%23faf8f4%27%20stroke=%27%23e8e2d6%27/%3E%3Crect%20x=%27240%27%20y=%27268%27%20width=%2716%27%20height=%2716%27%20rx=%274%27%20fill=%27%23fff%27%20stroke=%27%23c4562a%27%20stroke-width=%272%27/%3E%3Crect%20x=%27268%27%20y=%27266%27%20width=%27110%27%20height=%279%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%27268%27%20y=%27282%27%20width=%2790%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%27400%27%20y=%27270%27%20width=%2744%27%20height=%2718%27%20rx=%279%27%20fill=%27%23f6efd0%27/%3E%3C/g%3E%0A%3Cg%3E%3Crect%20x=%27226%27%20y=%27314%27%20width=%27230%27%20height=%2752%27%20rx=%278%27%20fill=%27%23faf8f4%27%20stroke=%27%23e8e2d6%27/%3E%3Crect%20x=%27240%27%20y=%27332%27%20width=%2716%27%20height=%2716%27%20rx=%274%27%20fill=%27%23fff%27%20stroke=%27%23c4562a%27%20stroke-width=%272%27/%3E%3Crect%20x=%27268%27%20y=%27330%27%20width=%27140%27%20height=%279%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%27268%27%20y=%27346%27%20width=%2760%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%27400%27%20y=%27334%27%20width=%2744%27%20height=%2718%27%20rx=%279%27%20fill=%27%23e3f1ea%27/%3E%3C/g%3E%0A%3Cg%20transform=%27translate(528%20250)%27%3E%3Ccircle%20r=%2758%27%20fill=%27%23fdfbf7%27%20stroke=%27%23e8e2d6%27%20stroke-width=%2710%27/%3E%3Cpath%20d=%27M0%20-58%20A58%2058%200%201%201%20-41%2041%27%20fill=%27none%27%20stroke=%27%23c4562a%27%20stroke-width=%2710%27%20stroke-linecap=%27round%27/%3E%3Crect%20x=%27-24%27%20y=%27-9%27%20width=%2748%27%20height=%2713%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%27-16%27%20y=%2712%27%20width=%2732%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3C/g%3E%0A%3C/svg%3E" alt="Illustration of a study planner showing colour-coded subjects, a task list with priorities, a progress bar and a focus timer ring" width="640" height="480" loading="lazy" decoding="async" />
+          </div>
+          <div class="imgtext-text">
+            <div class="section-label">Study smarter</div>
+            <h2 class="section-title">Turn a heap of deadlines into a <em>clear daily plan.</em></h2>
+            <p>Exams and assignments rarely arrive one at a time. Splitting each subject into small tasks with a due date and a priority lets you see at a glance what needs attention today and what can wait until later in the week.</p><p>Pair that plan with the built-in focus timer: pick a session length, work through one task at a time and tick it off. The progress bar fills as you go, so every finished task shows up as visible progress.</p>
+            <ul>
+              <li>Colour-coded subjects keep every course in view</li><li>High, Medium and Low priorities show what is urgent first</li><li>25, 45 or 60-minute focus sessions beside your task list</li><li>Saved in your browser, so your plan is private and ready when you return</li>
+            </ul>
           </div>
         </div>
       </div>

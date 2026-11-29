@@ -308,6 +308,7 @@
             border: 1px solid var(--rb-border);
             border-radius: var(--rb-radius);
             overflow: hidden;
+            flex-wrap: wrap;
         }
         .rb-tpl-pill {
             padding: 7px 13px;
@@ -892,6 +893,267 @@
             color: #ffffff;
         }
 
+        /* ===== TEMPLATE: EXECUTIVE ===== */
+        .rb-resume--executive { padding: 52px 60px; }
+        .rb-resume--executive .rb-resume-header {
+            text-align: center;
+            border-bottom: 4px double #1a1a2e;
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .rb-resume--executive h1 {
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+        }
+        .rb-resume--executive .rb-resume-title {
+            font-style: normal;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        .rb-resume--executive .rb-resume-contact { justify-content: center; }
+        .rb-resume--executive h2 {
+            color: #1a1a2e;
+            border-bottom: 1px solid #1a1a2e;
+            border-left: 5px solid var(--resume-accent);
+            padding-left: 10px;
+            letter-spacing: 0.16em;
+        }
+        .rb-resume--executive .rb-skill-tag {
+            background: transparent;
+            color: #1a1a2e;
+            border: 1px solid #1a1a2e;
+            border-radius: 2px;
+        }
+
+        /* ===== TEMPLATE: ELEGANT ===== */
+        .rb-resume--elegant { padding: 56px 64px; }
+        .rb-resume--elegant .rb-resume-header {
+            text-align: center;
+            border-bottom: 1px solid var(--resume-accent);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .rb-resume--elegant h1 {
+            font-size: 36px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+        .rb-resume--elegant .rb-resume-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 15px;
+            font-style: italic;
+        }
+        .rb-resume--elegant .rb-resume-contact { justify-content: center; }
+        .rb-resume--elegant h2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: none;
+            padding-bottom: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 400;
+            font-size: 15px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .rb-resume--elegant h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--resume-accent);
+            opacity: 0.45;
+        }
+        .rb-resume--elegant .rb-skill-tag {
+            background: transparent;
+            color: var(--resume-accent);
+            border: 1px solid var(--resume-accent);
+        }
+
+        /* ===== TEMPLATE: COMPACT ===== */
+        .rb-resume--compact { padding: 34px 42px; font-size: 12px; }
+        .rb-resume--compact h1 { font-size: 26px; }
+        .rb-resume--compact .rb-resume-header {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--resume-accent);
+        }
+        .rb-resume--compact h2 {
+            border-bottom: 1px solid #d9d4c8;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+        .rb-resume--compact h3 { font-size: 13px; }
+        .rb-resume--compact section { margin-bottom: 14px; }
+        .rb-resume--compact ul { margin: 3px 0 6px 16px; }
+        .rb-resume--compact li { margin-bottom: 1px; }
+        .rb-resume--compact .rb-skill-tag {
+            background: #f1ede4;
+            color: #1a1a2e;
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-weight: 500;
+        }
+
+        /* ===== TEMPLATE: FRESH (light sidebar) ===== */
+        .rb-resume--fresh {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+        }
+        .rb-resume--fresh .rb-modern-side {
+            background: #f4f0e8;
+            border-top: 8px solid var(--resume-accent);
+            padding: 36px 24px;
+        }
+        .rb-resume--fresh .rb-modern-side h1 { font-size: 24px; margin-bottom: 6px; }
+        .rb-resume--fresh .rb-modern-side .rb-resume-title { font-size: 13px; }
+        .rb-resume--fresh .rb-modern-side h2 { margin-top: 22px; font-size: 10.5px; }
+        .rb-resume--fresh .rb-modern-side .rb-resume-contact {
+            flex-direction: column;
+            gap: 6px;
+            font-size: 11px;
+        }
+        .rb-resume--fresh .rb-modern-main {
+            padding: 36px 34px;
+            border-top: 8px solid #1a1a2e;
+        }
+        .rb-resume--fresh .rb-modern-main h1,
+        .rb-resume--fresh .rb-modern-main .rb-resume-title,
+        .rb-resume--fresh .rb-modern-main .rb-resume-contact { display: none; }
+        .rb-resume--fresh .rb-skill-tag--outline,
+        .rb-resume--fresh .rb-skill-tag {
+            background: #ffffff;
+            color: #1a1a2e;
+            border: 1px solid var(--resume-accent);
+        }
+
+        /* ===== TEMPLATE: BOLD ===== */
+        .rb-resume--bold { padding: 0; }
+        .rb-resume--bold .rb-pro-header {
+            background: #1a1a2e;
+            border-bottom: 8px solid var(--resume-accent);
+            padding: 44px 60px 30px;
+            margin-bottom: 30px;
+        }
+        .rb-resume--bold .rb-pro-header h1 {
+            color: #ffffff;
+            font-size: 38px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+        .rb-resume--bold .rb-pro-header .rb-resume-title {
+            color: var(--resume-accent);
+            font-style: normal;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .rb-resume--bold .rb-pro-header .rb-resume-contact,
+        .rb-resume--bold .rb-pro-header .rb-resume-contact a { color: rgba(255,255,255,0.85); }
+        .rb-resume--bold .rb-pro-body { padding: 0 60px 48px; }
+        .rb-resume--bold h2 {
+            border-bottom: none;
+            border-left: 6px solid var(--resume-accent);
+            padding: 2px 0 2px 10px;
+            color: #1a1a2e;
+            font-size: 13px;
+        }
+        .rb-resume--bold .rb-skill-tag { border-radius: 3px; }
+
+        /* ===== TEMPLATE: TIMELINE ===== */
+        .rb-resume--timeline { padding: 52px 60px; }
+        .rb-resume--timeline .rb-resume-header {
+            border-bottom: none;
+            border-left: 6px solid var(--resume-accent);
+            padding: 2px 0 2px 18px;
+        }
+        .rb-resume--timeline h1 { font-size: 32px; }
+        .rb-resume--timeline h2 {
+            border-bottom: none;
+            padding-bottom: 0;
+            font-size: 13px;
+        }
+        .rb-resume--timeline section > div[style*="margin-bottom"] {
+            position: relative;
+            border-left: 2px solid #d9d4c8;
+            padding-left: 20px;
+            margin-left: 5px;
+        }
+        .rb-resume--timeline section > div[style*="margin-bottom"]::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--resume-accent);
+            border: 2px solid #ffffff;
+        }
+        .rb-resume--timeline .rb-skill-tag { border-radius: 4px; }
+
+        /* ===== IMAGE + TEXT SECTION ===== */
+        .rb-imgtext-section {
+            background: var(--rb-surface);
+            padding: 96px 0;
+            transition: background var(--rb-transition);
+        }
+        .rb-imgtext {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+        .rb-imgtext-media {
+            background: var(--rb-warm);
+            border: 1px solid var(--rb-border);
+            border-radius: var(--rb-radius-lg);
+            padding: 24px;
+            box-shadow: var(--rb-shadow);
+        }
+        .rb-imgtext-media img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: var(--rb-radius);
+        }
+        .rb-imgtext-text .section-title { margin-bottom: 16px; }
+        .rb-imgtext-text p {
+            color: var(--rb-muted);
+            font-size: 0.95rem;
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+        .rb-imgtext-text ul {
+            list-style: none;
+            margin: 18px 0 0;
+            padding: 0;
+        }
+        .rb-imgtext-text li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 10px;
+            color: var(--rb-ink);
+            font-size: 0.9rem;
+        }
+        .rb-imgtext-text li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--rb-accent);
+            font-weight: 700;
+        }
+        @media (max-width: 900px) {
+            .rb-imgtext { grid-template-columns: 1fr; gap: 32px; }
+        }
+
         /* ===== TEMPLATES SHOWCASE ===== */
         .rb-templates-section {
             background: var(--rb-warm);
@@ -1035,6 +1297,41 @@
         .rb-tpl-mini--professional .rb-tpl-mini-pro-body .rb-tpl-mini-line--sub {
             background: var(--rb-accent);
         }
+        /* Mini - new templates */
+        .rb-tpl-mini--executive { padding: 16px; align-items: stretch; }
+        .rb-tpl-mini--executive .rb-tpl-mini-line--title { margin: 0 auto; width: 55%; }
+        .rb-tpl-mini--executive .rb-tpl-mini-line--sub { margin: 0 auto; }
+        .rb-tpl-mini-rule { height: 4px; border-top: 1px solid #1a1a2e; border-bottom: 1px solid #1a1a2e; }
+        .rb-tpl-mini--elegant { padding: 18px; }
+        .rb-tpl-mini--elegant .rb-tpl-mini-line--title { margin: 0 auto; width: 50%; background: #3d3d52; }
+        .rb-tpl-mini--elegant .rb-tpl-mini-line--sub { margin: 0 auto; }
+        .rb-tpl-mini-hair { height: 1px; background: var(--rb-accent); opacity: .5; }
+        .rb-tpl-mini--compact { padding: 12px; gap: 5px; }
+        .rb-tpl-mini--compact .rb-tpl-mini-line { height: 4px; }
+        .rb-tpl-mini--compact .rb-tpl-mini-line--title { height: 10px; }
+        .rb-tpl-mini--fresh { flex-direction: row; padding: 0; gap: 0; }
+        .rb-tpl-mini--fresh .rb-tpl-mini-side {
+            width: 34%; background: #f4f0e8; border-top: 5px solid var(--rb-accent);
+            padding: 12px 9px; display: flex; flex-direction: column; gap: 6px;
+        }
+        .rb-tpl-mini--fresh .rb-tpl-mini-side .rb-tpl-mini-line { background: #d9d4c8; }
+        .rb-tpl-mini--fresh .rb-tpl-mini-side .rb-tpl-mini-line--title { background: #1a1a2e; height: 10px; width: 80%; }
+        .rb-tpl-mini--fresh .rb-tpl-mini-main {
+            flex: 1; border-top: 5px solid #1a1a2e; padding: 12px 10px;
+            display: flex; flex-direction: column; gap: 7px;
+        }
+        .rb-tpl-mini--bold { padding: 0; }
+        .rb-tpl-mini--bold .rb-tpl-mini-pro-head {
+            background: #1a1a2e; border-bottom: 5px solid var(--rb-accent);
+            padding: 14px; display: flex; flex-direction: column; gap: 6px;
+        }
+        .rb-tpl-mini--bold .rb-tpl-mini-pro-head .rb-tpl-mini-line { background: rgba(255,255,255,0.3); }
+        .rb-tpl-mini--bold .rb-tpl-mini-pro-head .rb-tpl-mini-line--title { background: #ffffff; width: 65%; height: 12px; }
+        .rb-tpl-mini--bold .rb-tpl-mini-pro-body { flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+        .rb-tpl-mini--bold .rb-tpl-mini-pro-body .rb-tpl-mini-line--sub { border-left: 4px solid var(--rb-accent); background: #1a1a2e; width: 30%; }
+        .rb-tpl-mini--timeline { padding: 16px; }
+        .rb-tpl-mini-tl { border-left: 2px solid #d9d4c8; padding-left: 10px; display: flex; flex-direction: column; gap: 6px; position: relative; margin-left: 4px; }
+        .rb-tpl-mini-tl::before { content: ''; position: absolute; left: -6px; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--rb-accent); }
         .rb-template-name {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: 1rem;
@@ -1309,6 +1606,13 @@
             .rb-resume h2 { font-size: 10px; }
             .rb-resume h3 { font-size: 12px; }
             .rb-resume--modern { grid-template-columns: 1fr; }
+            .rb-resume--fresh { grid-template-columns: 1fr; }
+            .rb-resume--fresh .rb-modern-side { padding: 24px 20px; }
+            .rb-resume--fresh .rb-modern-main { padding: 24px 20px; }
+            .rb-resume--executive, .rb-resume--elegant, .rb-resume--timeline { padding: 32px 28px; }
+            .rb-resume--compact { padding: 24px 22px; }
+            .rb-resume--bold .rb-pro-header { padding: 24px 24px 18px; }
+            .rb-resume--bold .rb-pro-body { padding: 0 24px 28px; }
             .rb-resume--modern .rb-modern-side { padding: 24px 20px; }
             .rb-resume--modern .rb-modern-main { padding: 24px 20px; }
             .rb-resume--minimal { padding: 32px 28px; }
@@ -1399,6 +1703,12 @@
                                 <button class="rb-tpl-pill" data-template="classic" type="button">Classic</button>
                                 <button class="rb-tpl-pill" data-template="minimal" type="button">Minimal</button>
                                 <button class="rb-tpl-pill" data-template="professional" type="button">Pro</button>
+                                <button class="rb-tpl-pill" data-template="executive" type="button">Executive</button>
+                                <button class="rb-tpl-pill" data-template="elegant" type="button">Elegant</button>
+                                <button class="rb-tpl-pill" data-template="compact" type="button">Compact</button>
+                                <button class="rb-tpl-pill" data-template="fresh" type="button">Fresh</button>
+                                <button class="rb-tpl-pill" data-template="bold" type="button">Bold</button>
+                                <button class="rb-tpl-pill" data-template="timeline" type="button">Timeline</button>
                             </div>
                         </div>
                         <div class="rb-toolbar-group">
@@ -1634,6 +1944,134 @@
                         <p class="rb-template-desc">Bold accent header with clean sections. Perfect for corporate and finance roles.</p>
                         <span class="rb-template-use">Use this →</span>
                     </div>
+
+                    <div class="rb-template-card" data-template="executive">
+                        <div class="rb-template-preview">
+                            <div class="rb-tpl-mini rb-tpl-mini--executive">
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--title"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--sub"></div>
+                                <div class="rb-tpl-mini-rule"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                            </div>
+                        </div>
+                        <div class="rb-template-name">Executive</div>
+                        <p class="rb-template-desc">Centered name, double rule and structured headings. Made for senior and leadership roles.</p>
+                        <span class="rb-template-use">Use this →</span>
+                    </div>
+
+                    <div class="rb-template-card" data-template="elegant">
+                        <div class="rb-template-preview">
+                            <div class="rb-tpl-mini rb-tpl-mini--elegant">
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--title"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--sub"></div>
+                                <div class="rb-tpl-mini-hair"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-hair"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                            </div>
+                        </div>
+                        <div class="rb-template-name">Elegant</div>
+                        <p class="rb-template-desc">Light serif name with fine hairline dividers. Refined for consulting, law and academia.</p>
+                        <span class="rb-template-use">Use this →</span>
+                    </div>
+
+                    <div class="rb-template-card" data-template="compact">
+                        <div class="rb-template-preview">
+                            <div class="rb-tpl-mini rb-tpl-mini--compact">
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--title"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--sub"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                            </div>
+                        </div>
+                        <div class="rb-template-name">Compact</div>
+                        <p class="rb-template-desc">Tight spacing fits more on one page. Ideal for long careers and dense work histories.</p>
+                        <span class="rb-template-use">Use this →</span>
+                    </div>
+
+                    <div class="rb-template-card" data-template="fresh">
+                        <div class="rb-template-preview">
+                            <div class="rb-tpl-mini rb-tpl-mini--fresh">
+                                <div class="rb-tpl-mini-side">
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--title"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                    <div class="rb-tpl-mini-line"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                    <div class="rb-tpl-mini-line"></div>
+                                </div>
+                                <div class="rb-tpl-mini-main">
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--sub"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                    <div class="rb-tpl-mini-line"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rb-template-name">Fresh</div>
+                        <p class="rb-template-desc">Two-column layout with a light sidebar and accent top bars. Friendly and easy to scan.</p>
+                        <span class="rb-template-use">Use this →</span>
+                    </div>
+
+                    <div class="rb-template-card" data-template="bold">
+                        <div class="rb-template-preview">
+                            <div class="rb-tpl-mini rb-tpl-mini--bold">
+                                <div class="rb-tpl-mini-pro-head">
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--title"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                </div>
+                                <div class="rb-tpl-mini-pro-body">
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--sub"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                    <div class="rb-tpl-mini-line"></div>
+                                    <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rb-template-name">Bold</div>
+                        <p class="rb-template-desc">Dark header band with a strong accent underline. Stands out for marketing and sales roles.</p>
+                        <span class="rb-template-use">Use this →</span>
+                    </div>
+
+                    <div class="rb-template-card" data-template="timeline">
+                        <div class="rb-template-preview">
+                            <div class="rb-tpl-mini rb-tpl-mini--timeline">
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--title"></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--sub"></div>
+                                <div class="rb-tpl-mini-tl">
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                </div>
+                                <div class="rb-tpl-mini-tl">
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--med"></div>
+                                <div class="rb-tpl-mini-line "></div>
+                                <div class="rb-tpl-mini-line rb-tpl-mini-line--short"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rb-template-name">Timeline</div>
+                        <p class="rb-template-desc">Experience and education sit on a vertical timeline that shows career progression at a glance.</p>
+                        <span class="rb-template-use">Use this →</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1688,6 +2126,28 @@
                         <span class="rb-feature-icon">🔒</span>
                         <h3>100% Private</h3>
                         <p>Everything runs in your browser. Nothing is uploaded, tracked or shared. Your data is yours alone.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== IMAGE + TEXT ===== -->
+        <section class="rb-imgtext-section" id="why-ats" aria-label="Resume that passes applicant tracking systems">
+            <div class="container">
+                <div class="rb-imgtext">
+                    <div class="rb-imgtext-media">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20600%20460%27%3E%3Crect%20width=%27600%27%20height=%27460%27%20rx=%2716%27%20fill=%27%23fdfbf7%27/%3E%3Crect%20x=%2770%27%20y=%2734%27%20width=%27300%27%20height=%27392%27%20rx=%278%27%20fill=%27%23ffffff%27%20stroke=%27%23e8e2d6%27%20stroke-width=%272%27/%3E%3Crect%20x=%2770%27%20y=%2734%27%20width=%27300%27%20height=%2784%27%20rx=%278%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%2770%27%20y=%27104%27%20width=%27300%27%20height=%278%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%2792%27%20y=%2756%27%20width=%27150%27%20height=%2714%27%20rx=%273%27%20fill=%27%23ffffff%27/%3E%3Crect%20x=%2792%27%20y=%2780%27%20width=%2796%27%20height=%278%27%20rx=%273%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%2792%27%20y=%27140%27%20width=%2780%27%20height=%278%27%20rx=%273%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%2792%27%20y=%27160%27%20width=%27256%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27176%27%20width=%27232%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27192%27%20width=%27244%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27226%27%20width=%2780%27%20height=%278%27%20rx=%273%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%2792%27%20y=%27246%27%20width=%27140%27%20height=%279%27%20rx=%273%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%2792%27%20y=%27262%27%20width=%27256%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27278%27%20width=%27220%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27306%27%20width=%27140%27%20height=%279%27%20rx=%273%27%20fill=%27%231a1a2e%27/%3E%3Crect%20x=%2792%27%20y=%27322%27%20width=%27248%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27338%27%20width=%27200%27%20height=%276%27%20rx=%273%27%20fill=%27%23e8e2d6%27/%3E%3Crect%20x=%2792%27%20y=%27372%27%20width=%2756%27%20height=%2718%27%20rx=%279%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%27156%27%20y=%27372%27%20width=%2756%27%20height=%2718%27%20rx=%279%27%20fill=%27%23c4562a%27%20opacity=%27.7%27/%3E%3Crect%20x=%27220%27%20y=%27372%27%20width=%2756%27%20height=%2718%27%20rx=%279%27%20fill=%27%23c4562a%27%20opacity=%27.45%27/%3E%3Cg%20transform=%27translate(400%20120)%27%3E%3Crect%20width=%27150%27%20height=%27200%27%20rx=%278%27%20fill=%27%23f4f0e8%27%20stroke=%27%23e8e2d6%27%20stroke-width=%272%27/%3E%3Crect%20width=%27150%27%20height=%2734%27%20rx=%278%27%20fill=%27%23c4562a%27/%3E%3Crect%20x=%2714%27%20y=%2712%27%20width=%2770%27%20height=%279%27%20rx=%273%27%20fill=%27%23ffffff%27/%3E%3Crect%20x=%2714%27%20y=%2754%27%20width=%27122%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%2714%27%20y=%2772%27%20width=%27100%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%2714%27%20y=%2790%27%20width=%27112%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%2714%27%20y=%27124%27%20width=%27122%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3Crect%20x=%2714%27%20y=%27142%27%20width=%2790%27%20height=%277%27%20rx=%273%27%20fill=%27%23d9d4c8%27/%3E%3C/g%3E%3Cg%20transform=%27translate(470%20330)%27%3E%3Ccircle%20r=%2734%27%20fill=%27%232f8f5b%27/%3E%3Cpath%20d=%27M-14%200%20L-4%2011%20L15%20-11%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%277%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/g%3E%3C/svg%3E" alt="Illustration of a clean resume with a dark header, section headings and a green checkmark badge" width="600" height="460" loading="lazy" />
+                    </div>
+                    <div class="rb-imgtext-text">
+                        <div class="section-label">Built to be read</div>
+                        <h2 class="section-title">A resume that <em>recruiters and software</em> can both read.</h2>
+                        <p>Many employers filter applications with applicant tracking systems before a person ever sees them. Every template here uses real text, clear section headings and a logical reading order, so your details are parsed correctly.</p>
+                        <p>Pick a layout, adjust the accent colour and download a clean PDF in seconds.</p>
+                        <ul>
+                            <li>Selectable text, never flattened images</li>
+                            <li>Standard headings such as Experience and Education</li>
+                            <li>Print-ready PDF export with no watermark</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -2103,13 +2563,13 @@
 
             // Assemble based on template
             let html = '';
-            if (state.template === 'modern') {
+            if (state.template === 'modern' || state.template === 'fresh') {
                 html =
                     '<div class="rb-modern-side">' +
                         '<h1>' + esc(p.name || 'Your Name') + '</h1>' +
                         (p.title ? '<p class="rb-resume-title">' + esc(p.title) + '</p>' : '') +
                         '<h2>Contact</h2>' +
-                        '<div class="rb-resume-contact">' + contactItems + '</div>' +
+                        '<div class="rb-resume-contact">' + (state.template === 'fresh' ? contactHtml : contactItems) + '</div>' +
                         (skillsHtml ? skillsHtml.replace('<h2>Skills</h2>', '<h2>Skills</h2>') : '') +
                         (langsHtml ? langsHtml : '') +
                     '</div>' +
@@ -2120,7 +2580,7 @@
                         projectsHtml +
                         certsHtml +
                     '</div>';
-            } else if (state.template === 'professional') {
+            } else if (state.template === 'professional' || state.template === 'bold') {
                 html =
                     '<div class="rb-pro-header">' +
                         '<h1>' + esc(p.name || 'Your Name') + '</h1>' +

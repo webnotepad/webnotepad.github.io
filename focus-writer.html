@@ -13,21 +13,25 @@
     </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Focus Writer – Distraction-Free Typewriter Writing Mode | WebNotePad</title>
-  <meta name="description" content="Focus Writer is a free full-screen typewriter writing app with customizable backgrounds, typewriter sounds, and a distraction-free environment. Write more, get distracted less." />
+  <title>Focus Writer – Free Distraction-Free Typewriter App | WebNotePad</title>
+  <meta name="description" content="Focus Writer is a free full-screen typewriter writing app with paper backgrounds, optional typewriter sounds, word goals and auto-save. No signup needed." />
   <meta name="keywords" content="focus writer, typewriter mode, distraction free writing, fullscreen writing app, typewriter sound, writing focus tool, online typewriter" />
   <meta name="author" content="WebNotePad" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#c4562a" />
   <link rel="canonical" href="https://webnotepad.github.io/focus-writer" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
 
   
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WebNotePad" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://webnotepad.github.io/focus-writer" />
   <meta property="og:title" content="Focus Writer – Distraction-Free Typewriter Mode" />
   <meta property="og:description" content="Write in a beautiful full-screen typewriter environment. Customizable backgrounds, ambient sounds, and zero distractions." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Focus Writer – Free Typewriter Writing Mode" />
+  <meta name="twitter:description" content="Write in a full-screen typewriter environment with paper backgrounds, optional keystroke sounds and word goals. Free, private, no signup." />
 
   <script type="application/ld+json">
   {
@@ -57,10 +61,54 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type":"Question","name":"What is Focus Writer?","acceptedAnswer":{"@type":"Answer","text":"Focus Writer is a free browser-based full-screen writing tool with a typewriter aesthetic, optional keystroke sounds, and customizable backgrounds to eliminate distractions."}},
-      {"@type":"Question","name":"Does Focus Writer save my writing?","acceptedAnswer":{"@type":"Answer","text":"Yes, Focus Writer auto-saves your text to your browser's localStorage every few seconds. Your work is never lost."}},
-      {"@type":"Question","name":"Can I export my writing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click the Export button to download your draft as a .txt file at any time."}},
-      {"@type":"Question","name":"Do the typewriter sounds work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Typewriter sounds use the Web Audio API and work on most modern mobile browsers. Tap the sound toggle to enable them."}}
+      {
+        "@type": "Question",
+        "name": "What is Focus Writer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Focus Writer is a free browser-based distraction-free writing tool. It features full-screen mode, optional typewriter keystroke sounds, six paper background styles, word-count goals, and auto-saving — all without any sign-up or download."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does my writing get saved automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Focus Writer saves your text to your browser's localStorage automatically every few seconds. Your draft persists even if you close the tab and return later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I enable the typewriter sound?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click the \"Sound Off\" button in the toolbar — it will switch to \"Sound On\" and play a subtle mechanical click each time you press a key. It uses the Web Audio API, so no files download."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Typewriter Mode do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typewriter Mode keeps the current line centered vertically on screen as you write, mimicking a real typewriter where the carriage scrolls the paper rather than the cursor moving down the page. It reduces eye strain during long sessions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I export my writing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click the \"Export\" button at any time to download your current draft as a plain .txt file. This works on desktop and mobile."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Focus Writer free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, completely free — no subscription, no account, no paywall. All features work the moment you open the page."
+        }
+      }
     ]
   }
   </script>
@@ -258,6 +306,18 @@
     .fw-progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s ease; width: 0%; }
     .fw-goal-pct { font-size: 0.75rem; font-family: var(--font-mono); color: var(--ink); font-weight: 500; white-space: nowrap; }
 
+
+    /* ===== IMAGE + TEXT SECTION ===== */
+    .section-imgtext { padding: 96px 0; background: var(--paper); }
+    .imgtext { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .imgtext-media { background: var(--paper-warm); border: 1px solid var(--paper-edge); border-radius: var(--radius-lg, 14px); padding: 22px; box-shadow: var(--shadow, 0 6px 24px rgba(26,26,46,0.12)); }
+    .imgtext-media img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .imgtext-text p { color: var(--ink-muted); font-size: 1rem; line-height: 1.75; margin-bottom: 14px; }
+    .imgtext-text ul { list-style: none; margin: 18px 0 0; padding: 0; }
+    .imgtext-text li { position: relative; padding-left: 26px; margin-bottom: 10px; color: var(--ink); font-size: 0.95rem; line-height: 1.6; }
+    .imgtext-text li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    @media (max-width: 900px) { .imgtext { grid-template-columns: 1fr; gap: 32px; } .section-imgtext { padding: 64px 0; } }
+
     /* FULLSCREEN OVERLAY */
     body.fw-fullscreen .site-header,
     body.fw-fullscreen .hero,
@@ -265,6 +325,7 @@
     body.fw-fullscreen .section-how,
     body.fw-fullscreen .section-usecases,
     body.fw-fullscreen .section-about,
+    body.fw-fullscreen .section-imgtext,
     body.fw-fullscreen .section-faq,
     body.fw-fullscreen .section-cta,
     body.fw-fullscreen .site-footer { display: none !important; }
@@ -614,6 +675,25 @@
             <div class="usecase-emoji">🌙</div>
             <h3>Night Writers</h3>
             <p>The Forest and Night Sky backgrounds with dark text on deep color are designed for comfortable late-evening writing sessions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image + Text Section -->
+    <section class="section-imgtext" id="quiet-page" aria-label="A calm place to write">
+      <div class="container">
+        <div class="imgtext">
+          <div class="imgtext-media">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20640%20480%27%3E%0A%3Crect%20width=%27640%27%20height=%27480%27%20rx=%2716%27%20fill=%27%231a1a2e%27/%3E%0A%3Crect%20x=%270%27%20y=%270%27%20width=%27640%27%20height=%27480%27%20rx=%2716%27%20fill=%27%23232340%27%20opacity=%27.55%27/%3E%0A%3Crect%20x=%27110%27%20y=%2736%27%20width=%27420%27%20height=%27300%27%20rx=%276%27%20fill=%27%23faf8f4%27/%3E%0A%3Crect%20x=%27110%27%20y=%2736%27%20width=%27420%27%20height=%27300%27%20rx=%276%27%20fill=%27none%27%20stroke=%27%23e8e2d6%27%20stroke-width=%272%27/%3E%0A%3Crect%20x=%27146%27%20y=%2772%27%20width=%27180%27%20height=%2710%27%20rx=%274%27%20fill=%27%231a1a2e%27/%3E%0A%3Crect%20x=%27146%27%20y=%27104%27%20width=%27348%27%20height=%277%27%20rx=%273%27%20fill=%27%23c9c3b5%27/%3E%0A%3Crect%20x=%27146%27%20y=%27124%27%20width=%27320%27%20height=%277%27%20rx=%273%27%20fill=%27%23c9c3b5%27/%3E%0A%3Crect%20x=%27146%27%20y=%27144%27%20width=%27340%27%20height=%277%27%20rx=%273%27%20fill=%27%23c9c3b5%27/%3E%0A%3Crect%20x=%27146%27%20y=%27164%27%20width=%27286%27%20height=%277%27%20rx=%273%27%20fill=%27%23c9c3b5%27/%3E%0A%3Crect%20x=%27146%27%20y=%27196%27%20width=%27348%27%20height=%277%27%20rx=%273%27%20fill=%27%23c9c3b5%27/%3E%0A%3Crect%20x=%27146%27%20y=%27216%27%20width=%27300%27%20height=%277%27%20rx=%273%27%20fill=%27%23c9c3b5%27/%3E%0A%3Crect%20x=%27146%27%20y=%27236%27%20width=%27214%27%20height=%277%27%20rx=%273%27%20fill=%27%231a1a2e%27/%3E%0A%3Crect%20x=%27366%27%20y=%27230%27%20width=%273%27%20height=%2720%27%20rx=%271%27%20fill=%27%23c4562a%27/%3E%0A%3Crect%20x=%27146%27%20y=%27292%27%20width=%27348%27%20height=%278%27%20rx=%274%27%20fill=%27%23e8e2d6%27/%3E%0A%3Crect%20x=%27146%27%20y=%27292%27%20width=%27226%27%20height=%278%27%20rx=%274%27%20fill=%27%23c4562a%27/%3E%0A%3Cg%20fill=%27%232d2d44%27%20stroke=%27%233a3a58%27%20stroke-width=%272%27%3E%0A%3Crect%20x=%27150%27%20y=%27372%27%20width=%2744%27%20height=%2744%27%20rx=%279%27/%3E%3Crect%20x=%27204%27%20y=%27372%27%20width=%2744%27%20height=%2744%27%20rx=%279%27/%3E%3Crect%20x=%27258%27%20y=%27372%27%20width=%2744%27%20height=%2744%27%20rx=%279%27/%3E%3Crect%20x=%27312%27%20y=%27372%27%20width=%2744%27%20height=%2744%27%20rx=%279%27/%3E%3Crect%20x=%27366%27%20y=%27372%27%20width=%2744%27%20height=%2744%27%20rx=%279%27/%3E%3Crect%20x=%27420%27%20y=%27372%27%20width=%2744%27%20height=%2744%27%20rx=%279%27/%3E%0A%3C/g%3E%0A%3Crect%20x=%27312%27%20y=%27378%27%20width=%2744%27%20height=%2738%27%20rx=%279%27%20fill=%27%23c4562a%27%20opacity=%27.9%27/%3E%0A%3Crect%20x=%27186%27%20y=%27432%27%20width=%27268%27%20height=%2724%27%20rx=%2710%27%20fill=%27%232d2d44%27%20stroke=%27%233a3a58%27%20stroke-width=%272%27/%3E%0A%3C/svg%3E" alt="Illustration of a full-screen typewriter writing page with a blinking cursor, a word-goal progress bar and keyboard keys" width="640" height="480" loading="lazy" decoding="async" />
+          </div>
+          <div class="imgtext-text">
+            <div class="section-label">The quiet page</div>
+            <h2 class="section-title">A blank page, a quiet room and a cursor that <em>stays put.</em></h2>
+            <p>Most writing apps compete for your attention with menus, sidebars and notifications. Focus Writer strips all of that away and gives you a full-screen sheet of paper in a typewriter typeface, so the only thing left to do is write.</p><p>Choose a paper style that feels right for the hour, set a word goal and let the progress bar keep you moving. When you are done, export your draft as a plain text file.</p>
+            <ul>
+              <li>Six paper backgrounds, from Classic Paper to Night Sky</li><li>Typewriter scroll keeps the current line centred on screen</li><li>Optional mechanical key sounds, generated in your browser</li><li>Auto-save to your browser plus one-click .txt export</li>
+            </ul>
           </div>
         </div>
       </div>

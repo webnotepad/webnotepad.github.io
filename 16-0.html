@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336"
+     crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSR10YQZW3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-VSR10YQZW3');
+    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16-0 – Build a Perfect MLB Lineup | Undefeated Season Game</title>
+  <meta name="description" content="Spin random MLB franchises and decades to draft a nine-player lineup. Simulate a full 162-game season with era-adjusted stats. Can you go 162-0? Free online baseball draft game." />
+  <meta name="keywords" content="MLB draft game, undefeated season, 162-0, baseball lineup builder, spin draft game, era-adjusted stats, perfect season, 16-0 game" />
+  <meta name="author" content="WebNotePad" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://webnotepad.github.io/16-0" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://webnotepad.github.io/16-0" />
+  <meta property="og:title" content="16-0 – Build a Perfect MLB Lineup" />
+  <meta property="og:description" content="Draft a lineup from random MLB eras and simulate a 162-game season. Can you go undefeated?" />
+  <meta property="og:image" content="https://webnotepad.github.io/og-image.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="16-0 – Perfect MLB Season Game" />
+  <meta name="twitter:description" content="Spin, draft, simulate. The ultimate baseball undefeated season challenge." />
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "16-0 Perfect Season Game",
+    "url": "https://webnotepad.github.io/16-0",
+    "description": "A free online MLB draft game where you spin random franchises and decades to build a nine-player lineup, then simulate a full 162-game season to see if you can go undefeated.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Random franchise and decade spin",
+      "Nine-position lineup draft",
+      "Era-adjusted player stats",
+      "162-game season simulation",
+      "Undefeated season challenge"
+    ],
+    "browserRequirements": "Requires JavaScript. Works in Chrome, Firefox, Safari, Edge."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the 16-0 game work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You spin a wheel to randomly select an MLB franchise and decade. A player from that era is generated with era-adjusted stats. You draft that player into one of nine lineup positions. After filling all positions, the game simulates a 162-game season using your team's combined OPS to determine win probability per game. Your goal is to go 162-0."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the 16-0 game free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the game is completely free to play. No downloads, sign-ups, or payments are required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reroll a player?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Each position allows up to two rerolls. After drafting a player, you can spin again to try for better stats, but you only have two rerolls per position."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <style>
+    /* ===== GAME-SPECIFIC STYLES ===== */
+    .game-dashboard {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Lineup Grid */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .slot {
+      background: var(--paper-warm);
+      border: 2px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 14px 12px;
+      transition: all var(--transition);
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slot.empty {
+      border-style: dashed;
+      opacity: 0.7;
+    }
+
+    .slot.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-pale);
+    }
+
+    .slot.filled {
+      border-color: var(--accent);
+      background: var(--paper);
+    }
+
+    .slot-pos {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .slot-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .slot-meta {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      line-height: 1.4;
+    }
+
+    .slot-ops {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-top: 4px;
+    }
+
+    /* Spin Panel */
+    .spin-panel {
+      background: var(--paper);
+      border: 2px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--app-header-h) + 20px);
+    }
+
+    .spin-card {
+      background: var(--paper-warm);
+      border: 2px dashed var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      transition: border-color var(--transition);
+    }
+
+    .spin-card.has-player {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--paper);
+    }
+
+    .spin-placeholder {
+      color: var(--ink-muted);
+    }
+
+    .spin-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .spin-placeholder p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .spin-flash {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .player-card-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .player-card-team {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 12px;
+    }
+
+    .player-card-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .stat-item {
+      text-align: center;
+      background: var(--paper-warm);
+      border-radius: var(--radius);
+      padding: 8px 4px;
+    }
+
+    .stat-item .stat-value {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.6rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spin-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spin-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .spin-extra-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spin-extra-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .game-status {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+    }
+
+    /* Results Panel */
+    .results-panel {
+      margin-top: 48px;
+      background: var(--paper);
+      border: 2px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .results-record {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .results-record .losses {
+      color: var(--ink-muted);
+      font-size: 0.6em;
+    }
+
+    .results-sub {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .results-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .result-stat {
+      background: var(--paper-warm);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .result-stat .value {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .result-stat .label {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .season-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .game-square {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      transition: transform 0.1s;
+    }
+
+    .game-square.win {
+      background: var(--green);
+    }
+
+    .game-square.loss {
+      background: #c0392b;
+    }
+
+    .game-square:hover {
+      transform: scale(1.4);
+    }
+
+    .perfect-message {
+      text-align: center;
+      padding: 20px;
+      background: var(--accent-pale);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .game-dashboard {
+        grid-template-columns: 1fr;
+      }
+      .spin-panel {
+        position: static;
+      }
+      .lineup-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .lineup-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .slot {
+        padding: 10px 8px;
+        min-height: 90px;
+      }
+      .slot-name {
+        font-size: 0.8rem;
+      }
+      .player-card-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .spin-actions, .spin-extra-actions {
+        flex-direction: column;
+      }
+      .results-panel {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .lineup-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .slot {
+        min-height: 80px;
+        padding: 8px 6px;
+      }
+      .slot-pos {
+        font-size: 0.6rem;
+      }
+      .slot-name {
+        font-size: 0.7rem;
+      }
+      .slot-meta {
+        font-size: 0.6rem;
+      }
+      .slot-ops {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="header-logo">
+        <span class="logo-mark">✦</span>
+        WebNotePad
+      </a>
+      <nav class="header-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#notepad" class="nav-link">Notepad</a>
+        <a href="/#tools" class="nav-link">Tools</a>
+        <a href="/16-0" class="nav-link">16-0 Game</a>
+      </nav>
+      <div class="header-right">
+        <a href="/#notepad" class="header-cta">Open Notepad</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home" aria-label="Hero">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-ink-splash"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge">🏈 16-0 Challenge</div>
+        <h1 class="hero-title">
+          Build a lineup.<br />
+          <span class="hero-accent">Go 162-0.</span>
+        </h1>
+        <p class="hero-sub">
+          Spin random MLB franchises and decades. Draft nine players with era-adjusted stats. Then simulate a full 162-game season to see if your squad can achieve the impossible: a perfect, undefeated season.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#game" class="btn btn-primary">Start Drafting <span>→</span></a>
+          <a href="#how-to-play" class="btn btn-ghost">How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GAME SECTION ===== -->
+    <section class="section" id="game" aria-label="Draft Game">
+      <div class="container">
+        <div class="section-label">The Challenge</div>
+        <h2 class="section-title">Draft Your <em>Perfect Lineup.</em></h2>
+        <p class="section-sub">
+          Spin for random MLB franchises and decades. Fill all nine positions. Then simulate a full 162-game season to see if you can go undefeated.
+        </p>
+
+        <div class="game-dashboard">
+          <!-- Lineup Panel -->
+          <div class="lineup-panel">
+            <h3 class="panel-title">Your Lineup</h3>
+            <div class="lineup-grid" id="lineupGrid"></div>
+          </div>
+
+          <!-- Spin Panel -->
+          <div class="spin-panel">
+            <h3 class="panel-title">Draft Spin</h3>
+            <div class="spin-card" id="spinCard">
+              <div class="spin-placeholder">
+                <span class="spin-icon">🎰</span>
+                <p>Spin to draft a player for <strong id="currentPositionLabel">Catcher</strong></p>
+              </div>
+            </div>
+            <div class="spin-actions">
+              <button class="btn btn-primary" id="spinBtn">🎲 Spin</button>
+              <button class="btn btn-ghost" id="resetGameBtn">Reset</button>
+            </div>
+            <div class="spin-extra-actions" id="spinExtraActions" style="display:none;">
+              <button class="btn btn-primary" id="draftPlayerBtn">✓ Draft Player</button>
+              <button class="btn btn-ghost" id="spinAgainBtn">🔄 Spin Again (<span id="rerollsLeft">2</span>)</button>
+            </div>
+            <button class="btn btn-primary btn-lg" id="simulateBtn" style="display:none; width:100%; margin-top:16px;">🏆 Simulate 162-Game Season</button>
+            <div class="game-status" id="gameStatus"></div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-panel" id="resultsSection" style="display:none;">
+          <div class="results-header">
+            <div class="results-record" id="resultsRecord">0–0</div>
+            <div class="results-sub" id="resultsSub">Season complete</div>
+          </div>
+          <div class="results-stats" id="resultsStats"></div>
+          <div class="season-grid" id="seasonGrid"></div>
+          <div id="perfectMessage"></div>
+          <div style="text-align:center; margin-top:24px;">
+            <button class="btn btn-ghost" id="playAgainBtn">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO PLAY ===== -->
+    <section class="section section-how" id="how-to-play" aria-label="How to play">
+      <div class="container">
+        <div class="section-label">Simple by design</div>
+        <h2 class="section-title">Draft in <em>3 steps.</em></h2>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h3>Spin & Draft</h3>
+              <p>Hit the spin button to randomly select an MLB franchise and decade. A player with era-adjusted stats appears. Draft them into the current open position or reroll up to two times.</p>
+            </div>
+          </div>
+          <div class="how-connector">——→</div>
+          <div class="how-step">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h3>Fill All Nine Positions</h3>
+              <p>Build a complete lineup: catcher, first base, second base, third base, shortstop, left field, center field, right field, and designated hitter. Each position must be filled.</p>
+            </div>
+          </div>
+          <div class="how-connector">——→</div>
+          <div class="how-step">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h3>Simulate the Season</h3>
+              <p>Once your lineup is set, simulate a full 162-game season. Your team's combined OPS determines win probability. Can you achieve the perfect 162-0 record?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IMAGE + TEXT SECTION ===== -->
+    <section class="section" id="about-game" aria-label="About the game">
+      <div class="container">
+        <div class="about-inner">
+          <div class="about-text">
+            <div class="section-label">The Perfect Season</div>
+            <h2 class="section-title">A challenge built on <em>baseball history.</em></h2>
+            <p>
+              The 162-0 game is a love letter to baseball's greatest what-if. What if you could assemble a lineup from any era and see if they could run the table? 
+            </p>
+            <p>
+              Every spin drops you into a different decade — from the dead-ball era of the 1920s to the launch-angle revolution of the 2020s. Players are generated with era-adjusted stats, so a 1920s contact hitter and a 1990s slugger can coexist in the same lineup.
+            </p>
+            <p>
+              The simulation uses your team's combined OPS to calculate a per-game win probability. Stack enough elite hitters, and you might just have a shot at immortality. But be warned: going 162-0 is one of the hardest challenges in sports.
+            </p>
+            <div class="about-values">
+              <div class="value-tag">⚾ Era-adjusted stats</div>
+              <div class="value-tag">🎲 Random spin draft</div>
+              <div class="value-tag">📊 162-game simulation</div>
+              <div class="value-tag">🏆 Undefeated challenge</div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <img
+              src="https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=800&q=80"
+              alt="Baseball stadium at sunset with a perfect view of the field"
+              style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; height: auto; display: block;"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section section-features" id="features" aria-label="Features">
+      <div class="container">
+        <div class="section-label">What makes it fun</div>
+        <h2 class="section-title">Every spin tells <em>a story.</em></h2>
+        <p class="section-sub">The 162-0 game blends luck, strategy, and baseball history into a quick, replayable challenge.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🎰</div>
+            <h3>Random Spin Draft</h3>
+            <p>Every spin pairs a random MLB franchise with a random decade. You never know who you'll get — a Hall of Famer or a role player.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Era-Adjusted Stats</h3>
+            <p>Players are generated with stats that reflect their era. A 1960s pitcher's park suppresses offense, while a 1990s slugger benefits from the juiced-ball era.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Limited Rerolls</h3>
+            <p>Each position gives you two rerolls. Use them wisely — settling for a mediocre player might cost you a perfect season.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>OPS-Based Simulation</h3>
+            <p>Your lineup's combined OPS drives a game-by-game win probability. The simulation runs 162 games and shows every result.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>Undefeated Challenge</h3>
+            <p>Going 162-0 is nearly impossible. Only the most stacked lineups have a realistic shot. Can you join the perfect season club?</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Play on any device. The game is fully responsive and works great on phones, tablets, and desktops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIPS / STRATEGY ===== -->
+    <section class="section" id="tips" aria-label="Strategy tips">
+      <div class="container">
+        <div class="section-label">Strategy</div>
+        <h2 class="section-title">How to build a <em>winner.</em></h2>
+        <p class="section-sub">A few tips to maximize your chances of a perfect season.</p>
+        <div class="usecases-grid">
+          <div class="usecase-card">
+            <div class="usecase-emoji">🎯</div>
+            <h3>Target High OPS</h3>
+            <p>OPS (on-base plus slugging) is the engine of your team's win probability. Prioritize players with high OBP and SLG, especially from hitter-friendly eras.</p>
+          </div>
+          <div class="usecase-card">
+            <div class="usecase-emoji">⏳</div>
+            <h3>Save Rerolls</h3>
+            <p>You only get two rerolls per position. If you land a solid player early, save your rerolls for later positions where you might need them more.</p>
+          </div>
+          <div class="usecase-card">
+            <div class="usecase-emoji">📈</div>
+            <h3>Balance Eras</h3>
+            <p>Don't ignore older decades. Some 1920s hitters have surprisingly high OBP values that can boost your team's overall OPS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section-faq" id="faq" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-label">Common questions</div>
+        <h2 class="section-title">Need to <em>know.</em></h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How does the 16-0 game work?</button>
+            <div class="faq-a">
+              <p>You spin a wheel to randomly select an MLB franchise and decade. A player from that era is generated with era-adjusted stats. You draft that player into one of nine lineup positions. After filling all positions, the game simulates a 162-game season using your team's combined OPS to determine win probability per game. Your goal is to go 162-0.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Is the 16-0 game free?</button>
+            <div class="faq-a">
+              <p>Yes, the game is completely free to play. No downloads, sign-ups, or payments are required.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can I reroll a player?</button>
+            <div class="faq-a">
+              <p>Yes. Each position allows up to two rerolls. After drafting a player, you can spin again to try for better stats, but you only have two rerolls per position.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How is the season simulated?</button>
+            <div class="faq-a">
+              <p>The simulation calculates your team's average OPS, then uses a logistic function to estimate a per-game win probability. Each of the 162 games is simulated independently using that probability. The results are displayed in a grid of wins and losses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">WebNotePad</div>
+          <p>Free online tools for writing, organizing, and creating. Made with care for the web.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Games</h4>
+          <ul>
+            <li><a href="/16-0">16-0 Baseball</a></li>
+            <li><a href="/#notepad">Notepad</a></li>
+            <li><a href="/diary">Diary</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <ul>
+            <li><a href="/word-counter">Word Counter</a></li>
+            <li><a href="/markdown-editor">Markdown Editor</a></li>
+            <li><a href="/#tools">All Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 WebNotePad. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         DATA
+         ========================================================= */
+      const TEAMS = [
+        { name: 'New York Yankees', abbr: 'NYY', color: '#003087' },
+        { name: 'Boston Red Sox', abbr: 'BOS', color: '#BD3039' },
+        { name: 'Los Angeles Dodgers', abbr: 'LAD', color: '#005A9C' },
+        { name: 'San Francisco Giants', abbr: 'SFG', color: '#FD5A1E' },
+        { name: 'Chicago Cubs', abbr: 'CHC', color: '#0E3386' },
+        { name: 'St. Louis Cardinals', abbr: 'STL', color: '#C41E3A' },
+        { name: 'Atlanta Braves', abbr: 'ATL', color: '#CE1141' },
+        { name: 'Houston Astros', abbr: 'HOU', color: '#002D62' },
+        { name: 'Philadelphia Phillies', abbr: 'PHI', color: '#E81828' },
+        { name: 'New York Mets', abbr: 'NYM', color: '#002D72' },
+        { name: 'San Diego Padres', abbr: 'SDP', color: '#2F241D' },
+        { name: 'Seattle Mariners', abbr: 'SEA', color: '#0C2C56' },
+        { name: 'Cleveland Guardians', abbr: 'CLE', color: '#00385D' },
+        { name: 'Minnesota Twins', abbr: 'MIN', color: '#002B5C' },
+        { name: 'Detroit Tigers', abbr: 'DET', color: '#0C2340' },
+        { name: 'Chicago White Sox', abbr: 'CHW', color: '#27251F' },
+        { name: 'Kansas City Royals', abbr: 'KCR', color: '#004687' },
+        { name: 'Cincinnati Reds', abbr: 'CIN', color: '#C6011F' },
+        { name: 'Milwaukee Brewers', abbr: 'MIL', color: '#12284B' },
+        { name: 'Pittsburgh Pirates', abbr: 'PIT', color: '#FDB827' },
+        { name: 'Baltimore Orioles', abbr: 'BAL', color: '#DF4601' },
+        { name: 'Tampa Bay Rays', abbr: 'TBR', color: '#092C5C' },
+        { name: 'Toronto Blue Jays', abbr: 'TOR', color: '#134A8E' },
+        { name: 'Texas Rangers', abbr: 'TEX', color: '#003278' },
+        { name: 'Los Angeles Angels', abbr: 'LAA', color: '#BA0021' },
+        { name: 'Oakland Athletics', abbr: 'OAK', color: '#003831' },
+        { name: 'Colorado Rockies', abbr: 'COL', color: '#33006F' },
+        { name: 'Arizona Diamondbacks', abbr: 'ARI', color: '#A71930' },
+        { name: 'Miami Marlins', abbr: 'MIA', color: '#00A3E0' },
+        { name: 'Washington Nationals', abbr: 'WSN', color: '#AB0003' }
+      ];
+
+      const DECADES = [
+        '1920s', '1930s', '1940s', '1950s', '1960s',
+        '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'
+      ];
+
+      const POSITIONS = [
+        { key: 'C', label: 'Catcher' },
+        { key: '1B', label: 'First Base' },
+        { key: '2B', label: 'Second Base' },
+        { key: '3B', label: 'Third Base' },
+        { key: 'SS', label: 'Shortstop' },
+        { key: 'LF', label: 'Left Field' },
+        { key: 'CF', label: 'Center Field' },
+        { key: 'RF', label: 'Right Field' },
+        { key: 'DH', label: 'Designated Hitter' }
+      ];
+
+      const FIRST_NAMES = [
+        'Mike', 'John', 'Carlos', 'David', 'Jose', 'Ken', 'George', 'Tom',
+        'Randy', 'Pedro', 'Luis', 'Alex', 'Ryan', 'Manny', 'Bobby', 'Jim',
+        'Tony', 'Frank', 'Willie', 'Reggie', 'Barry', 'Rickey', 'Cal',
+        'Derek', 'Albert', 'Ichiro', 'Vladimir', 'Mookie', 'Aaron', 'Bryce'
+      ];
+
+      const LAST_NAMES = [
+        'Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller',
+        'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez',
+        'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin',
+        'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark',
+        'Ramirez', 'Lewis', 'Robinson', 'Walker', 'Young', 'Allen', 'King',
+        'Wright', 'Scott', 'Torres', 'Nguyen', 'Hill', 'Flores'
+      ];
+
+      /* =========================================================
+         ERA STAT RANGES
+         ========================================================= */
+      function getEraRanges(decade) {
+        const map = {
+          '1920s': { avg: [0.280, 0.340], obp: [0.340, 0.410], slg: [0.380, 0.480], hr: [5, 20] },
+          '1930s': { avg: [0.270, 0.330], obp: [0.330, 0.400], slg: [0.370, 0.460], hr: [8, 25] },
+          '1940s': { avg: [0.260, 0.320], obp: [0.330, 0.390], slg: [0.360, 0.440], hr: [10, 30] },
+          '1950s': { avg: [0.260, 0.310], obp: [0.330, 0.390], slg: [0.380, 0.470], hr: [15, 35] },
+          '1960s': { avg: [0.250, 0.300], obp: [0.310, 0.370], slg: [0.370, 0.450], hr: [15, 40] },
+          '1970s': { avg: [0.250, 0.300], obp: [0.320, 0.380], slg: [0.360, 0.440], hr: [10, 35] },
+          '1980s': { avg: [0.250, 0.300], obp: [0.320, 0.380], slg: [0.370, 0.450], hr: [15, 40] },
+          '1990s': { avg: [0.260, 0.310], obp: [0.330, 0.400], slg: [0.410, 0.500], hr: [20, 50] },
+          '2000s': { avg: [0.260, 0.310], obp: [0.330, 0.400], slg: [0.420, 0.520], hr: [20, 50] },
+          '2010s': { avg: [0.250, 0.300], obp: [0.320, 0.390], slg: [0.400, 0.500], hr: [20, 45] },
+          '2020s': { avg: [0.240, 0.290], obp: [0.310, 0.380], slg: [0.390, 0.480], hr: [20, 45] }
+        };
+        return map[decade] || map['2020s'];
+      }
+
+      /* =========================================================
+         HELPERS
+         ========================================================= */
+      function randRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function randomPlayerName() {
+        const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+        const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+        return first + ' ' + last;
+      }
+
+      function generatePlayer(team, decade, positionKey) {
+        const ranges = getEraRanges(decade);
+        const avg = randRange(ranges.avg[0], ranges.avg[1]);
+        const obp = randRange(ranges.obp[0], ranges.obp[1]);
+        const slg = randRange(ranges.slg[0], ranges.slg[1]);
+        const hr = Math.round(randRange(ranges.hr[0], ranges.hr[1]));
+        const rbi = Math.round(randRange(50, 120));
+        const name = randomPlayerName();
+        return {
+          name,
+          team: team.name,
+          teamAbbr: team.abbr,
+          teamColor: team.color,
+          decade,
+          position: positionKey,
+          stats: {
+            avg: parseFloat(avg.toFixed(3)),
+            obp: parseFloat(obp.toFixed(3)),
+            slg: parseFloat(slg.toFixed(3)),
+            hr,
+            rbi,
+            ops: parseFloat((obp + slg).toFixed(3))
+          }
+        };
+      }
+
+      function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      /* =========================================================
+         GAME STATE
+         ========================================================= */
+      let lineup = new Array(9).fill(null);
+      let currentPositionIndex = 0;
+      let currentSpin = null;
+      let rerollsLeft = 2;
+      let isSpinning = false;
+      let gameOver = false;
+
+      /* =========================================================
+         DOM REFERENCES
+         ========================================================= */
+      const lineupGrid = document.getElementById('lineupGrid');
+      const spinCard = document.getElementById('spinCard');
+      const spinBtn = document.getElementById('spinBtn');
+      const resetGameBtn = document.getElementById('resetGameBtn');
+      const draftPlayerBtn = document.getElementById('draftPlayerBtn');
+      const spinAgainBtn = document.getElementById('spinAgainBtn');
+      const simulateBtn = document.getElementById('simulateBtn');
+      const currentPositionLabel = document.getElementById('currentPositionLabel');
+      const spinExtraActions = document.getElementById('spinExtraActions');
+      const rerollsLeftSpan = document.getElementById('rerollsLeft');
+      const gameStatus = document.getElementById('gameStatus');
+      const resultsSection = document.getElementById('resultsSection');
+      const resultsRecord = document.getElementById('resultsRecord');
+      const resultsSub = document.getElementById('resultsSub');
+      const resultsStats = document.getElementById('resultsStats');
+      const seasonGrid = document.getElementById('seasonGrid');
+      const perfectMessage = document.getElementById('perfectMessage');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+
+      /* =========================================================
+         RENDER FUNCTIONS
+         ========================================================= */
+      function renderLineup() {
+        lineupGrid.innerHTML = '';
+        POSITIONS.forEach((pos, idx) => {
+          const player = lineup[idx];
+          const slot = document.createElement('div');
+          slot.className = 'slot' + (player ? ' filled' : ' empty') +
+            (idx === currentPositionIndex && !gameOver ? ' active' : '');
+
+          if (player) {
+            slot.innerHTML = `
+              <div class="slot-pos">${pos.key} · ${pos.label}</div>
+              <div class="slot-name">${player.name}</div>
+              <div class="slot-meta">${player.teamAbbr} · ${player.decade}</div>
+              <div class="slot-ops">OPS ${player.stats.ops.toFixed(3)}</div>
+            `;
+          } else {
+            slot.innerHTML = `
+              <div class="slot-pos">${pos.key} · ${pos.label}</div>
+              <div class="slot-name" style="color: var(--ink-muted); font-weight: 400;">— Empty —</div>
+              <div class="slot-meta">Awaiting draft</div>
+            `;
+          }
+          lineupGrid.appendChild(slot);
+        });
+      }
+
+      function renderSpinPanel() {
+        if (currentSpin) {
+          const p = currentSpin;
+          spinCard.className = 'spin-card has-player';
+          spinCard.innerHTML = `
+            <div class="player-card-name">${p.name}</div>
+            <div class="player-card-team">${p.team} · ${p.decade} · ${p.position}</div>
+            <div class="player-card-stats">
+              <div class="stat-item"><span class="stat-value">${p.stats.avg.toFixed(3)}</span><span class="stat-label">AVG</span></div>
+              <div class="stat-item"><span class="stat-value">${p.stats.obp.toFixed(3)}</span><span class="stat-label">OBP</span></div>
+              <div class="stat-item"><span class="stat-value">${p.stats.slg.toFixed(3)}</span><span class="stat-label">SLG</span></div>
+              <div class="stat-item"><span class="stat-value">${p.stats.ops.toFixed(3)}</span><span class="stat-label">OPS</span></div>
+            </div>
+          `;
+        } else {
+          spinCard.className = 'spin-card';
+          spinCard.innerHTML = `
+            <div class="spin-placeholder">
+              <span class="spin-icon">🎰</span>
+              <p>Spin to draft a player for <strong id="currentPositionLabel">${POSITIONS[currentPositionIndex]?.label || '—'}</strong></p>
+            </div>
+          `;
+        }
+        updateButtonStates();
+      }
+
+      function updateButtonStates() {
+        const positionFilled = lineup[currentPositionIndex] !== null;
+        const allFilled = lineup.every(p => p !== null);
+
+        // Spin button
+        spinBtn.disabled = isSpinning || currentSpin !== null || positionFilled || gameOver || allFilled;
+        spinBtn.textContent = isSpinning ? 'Spinning…' : '🎲 Spin';
+
+        // Extra actions
+        if (currentSpin && !positionFilled && !gameOver) {
+          spinExtraActions.style.display = 'flex';
+          draftPlayerBtn.disabled = false;
+          spinAgainBtn.disabled = rerollsLeft <= 0;
+          rerollsLeftSpan.textContent = rerollsLeft;
+        } else {
+          spinExtraActions.style.display = 'none';
+        }
+
+        // Simulate button
+        simulateBtn.style.display = (allFilled && !gameOver) ? 'block' : 'none';
+
+        // Status
+        if (gameOver) {
+          gameStatus.textContent = 'Season complete. Reset to play again.';
+        } else if (allFilled) {
+          gameStatus.textContent = 'Lineup complete! Simulate your season.';
+        } else if (currentSpin) {
+          gameStatus.textContent = `Draft ${currentSpin.name} or spin again (${rerollsLeft} rerolls left).`;
+        } else {
+          gameStatus.textContent = `Drafting for ${POSITIONS[currentPositionIndex]?.label || '—'}`;
+        }
+
+        // Update current position label if needed
+        if (currentPositionLabel && !currentSpin) {
+          currentPositionLabel.textContent = POSITIONS[currentPositionIndex]?.label || '—';
+        }
+      }
+
+      /* =========================================================
+         SPIN LOGIC
+         ========================================================= */
+      async function spin() {
+        if (isSpinning || currentSpin || gameOver) return;
+        if (currentPositionIndex >= 9) return;
+
+        isSpinning = true;
+        updateButtonStates();
+
+        // Flash random team/decade
+        const flashInterval = setInterval(() => {
+          const randomTeam = TEAMS[Math.floor(Math.random() * TEAMS.length)];
+          const randomDecade = DECADES[Math.floor(Math.random() * DECADES.length)];
+          spinCard.className = 'spin-card';
+          spinCard.innerHTML = `<div class="spin-flash">${randomTeam.name} · ${randomDecade}</div>`;
+        }, 90);
+
+        await delay(700);
+        clearInterval(flashInterval);
+
+        const team = TEAMS[Math.floor(Math.random() * TEAMS.length)];
+        const decade = DECADES[Math.floor(Math.random() * DECADES.length)];
+        const player = generatePlayer(team, decade, POSITIONS[currentPositionIndex].key);
+
+        currentSpin = player;
+        isSpinning = false;
+        renderSpinPanel();
+      }
+
+      /* =========================================================
+         DRAFT / REROLL
+         ========================================================= */
+      function draftPlayer() {
+        if (!currentSpin || lineup[currentPositionIndex] !== null || gameOver) return;
+
+        lineup[currentPositionIndex] = currentSpin;
+        currentPositionIndex = lineup.findIndex(p => p === null);
+        if (currentPositionIndex === -1) currentPositionIndex = 9;
+
+        currentSpin = null;
+        rerollsLeft = 2;
+
+        renderLineup();
+        renderSpinPanel();
+      }
+
+      async function spinAgain() {
+        if (!currentSpin || rerollsLeft <= 0 || gameOver) return;
+        if (lineup[currentPositionIndex] !== null) return;
+
+        rerollsLeft--;
+        currentSpin = null;
+        renderSpinPanel();
+        await spin();
+      }
+
+      /* =========================================================
+         SIMULATE SEASON
+         ========================================================= */
+      function simulateSeason() {
+        if (!lineup.every(p => p !== null)) return;
+
+        const teamOPS = lineup.reduce((sum, p) => sum + p.stats.ops, 0) / 9;
+
+        // Logistic win probability
+        const k = 15;
+        let winProb = 1 / (1 + Math.exp(-k * (teamOPS - 0.750)));
+        winProb = Math.min(winProb, 0.995);
+        winProb = Math.max(winProb, 0.30);
+
+        let wins = 0;
+        let losses = 0;
+        let bestStreak = 0;
+        let currentStreak = 0;
+        const results = [];
+
+        for (let i = 0; i < 162; i++) {
+          const isWin = Math.random() < winProb;
+          results.push(isWin ? 'win' : 'loss');
+          if (isWin) {
+            wins++;
+            currentStreak++;
+            bestStreak = Math.max(bestStreak, currentStreak);
+          } else {
+            losses++;
+            currentStreak = 0;
+          }
+        }
+
+        gameOver = true;
+
+        // Display results
+        resultsSection.style.display = 'block';
+        resultsRecord.innerHTML = `${wins}–<span class="losses">${losses}</span>`;
+        resultsSub.textContent = wins === 162 ? 'PERFECT SEASON!' : 'Season complete';
+
+        resultsStats.innerHTML = `
+          <div class="result-stat"><span class="value">${wins}</span><span class="label">Wins</span></div>
+          <div class="result-stat"><span class="value">${losses}</span><span class="label">Losses</span></div>
+          <div class="result-stat"><span class="value">${(wins / 162).toFixed(3)}</span><span class="label">Win %</span></div>
+          <div class="result-stat"><span class="value">${teamOPS.toFixed(3)}</span><span class="label">Team OPS</span></div>
+          <div class="result-stat"><span class="value">${(winProb * 100).toFixed(1)}%</span><span class="label">Per-Game Win Prob</span></div>
+          <div class="result-stat"><span class="value">${bestStreak}</span><span class="label">Best Streak</span></div>
+        `;
+
+        // Build season grid
+        seasonGrid.innerHTML = '';
+        results.forEach(result => {
+          const sq = document.createElement('div');
+          sq.className = 'game-square ' + result;
+          sq.title = result === 'win' ? 'Win' : 'Loss';
+          seasonGrid.appendChild(sq);
+        });
+
+        // Perfect season message
+        if (wins === 162) {
+          perfectMessage.innerHTML = `
+            <div class="perfect-message">
+              🏆 INCREDIBLE! You went 162–0. A perfect season. You are a legend.
+            </div>
+          `;
+        } else {
+          perfectMessage.innerHTML = '';
+        }
+
+        // Update UI
+        renderLineup();
+        updateButtonStates();
+        spinCard.className = 'spin-card';
+        spinCard.innerHTML = `
+          <div class="spin-placeholder">
+            <span class="spin-icon">🏁</span>
+            <p>Season complete. Scroll down to see your results.</p>
+          </div>
+        `;
+        spinExtraActions.style.display = 'none';
+        simulateBtn.style.display = 'none';
+
+        // Scroll to results
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* =========================================================
+         RESET
+         ========================================================= */
+      function resetGame() {
+        lineup = new Array(9).fill(null);
+        currentPositionIndex = 0;
+        currentSpin = null;
+        rerollsLeft = 2;
+        isSpinning = false;
+        gameOver = false;
+
+        resultsSection.style.display = 'none';
+        perfectMessage.innerHTML = '';
+        renderLineup();
+        renderSpinPanel();
+        simulateBtn.style.display = 'none';
+        spinExtraActions.style.display = 'none';
+        gameStatus.textContent = '';
+        spinBtn.disabled = false;
+        spinBtn.textContent = '🎲 Spin';
+        resultsSection.style.display = 'none';
+        window.scrollTo({ top: document.getElementById('game').offsetTop - 80, behavior: 'smooth' });
+      }
+
+      /* =========================================================
+         EVENT LISTENERS
+         ========================================================= */
+      spinBtn.addEventListener('click', spin);
+      draftPlayerBtn.addEventListener('click', draftPlayer);
+      spinAgainBtn.addEventListener('click', spinAgain);
+      simulateBtn.addEventListener('click', simulateSeason);
+      resetGameBtn.addEventListener('click', resetGame);
+      playAgainBtn.addEventListener('click', resetGame);
+
+      // FAQ toggle
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const answer = btn.nextElementSibling;
+          btn.setAttribute('aria-expanded', !expanded);
+          answer.style.display = expanded ? 'none' : 'block';
+        });
+      });
+
+      /* =========================================================
+         INIT
+         ========================================================= */
+      renderLineup();
+      renderSpinPanel();
+      updateButtonStates();
+
+    })();
+  </script>
+
+</body>
+</html>

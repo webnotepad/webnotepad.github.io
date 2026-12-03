@@ -235,6 +235,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://webnotepad.github.io/quiz-maker</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
 
   <!-- ==================== Word & Puzzle Helpers / Solvers ==================== -->
   <url>
@@ -410,6 +415,43 @@
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
+  <url>
+    <loc>https://webnotepad.github.io/artifact-exp-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://webnotepad.github.io/crit-value-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://webnotepad.github.io/energy-recharge-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://webnotepad.github.io/resin-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ==================== Genshin Impact Tools ==================== -->
+  <url>
+    <loc>https://webnotepad.github.io/genshin-impact-ascension-planner</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://webnotepad.github.io/genshin-impact-damage-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://webnotepad.github.io/genshin-impact-primogem-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
 
   <!-- ==================== Free Online Games ==================== -->
   <url>
@@ -496,6 +538,11 @@
     <loc>https://webnotepad.github.io/layers-game</loc>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://webnotepad.github.io/nfl-quiz</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <!-- ==================== Blog Posts & Guides ==================== -->

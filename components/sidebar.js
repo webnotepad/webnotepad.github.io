@@ -155,6 +155,7 @@
       }
     ];
 
+    // ── GAMES (includes 16-0 College Football) ──────────────────
     const GAMES = [
       { name: "Connections", emoji: "🧩", desc: "Group words", url: "/connections-unlimited" },
       { name: "Spelling Bee", emoji: "🐝", desc: "Build words", url: "/spelling-bee-unlimited" },
@@ -166,6 +167,7 @@
       { name: "Tic-Tac-Toe", emoji: "❌", desc: "Three in row", url: "/tic-tac-toe" },
       { name: "Sudoku", emoji: "🧮", desc: "Fill grid", url: "/sudoku" },
       { name: "Minesweeper", emoji: "💣", desc: "Clear field", url: "/minesweeper" },
+      { name: "16-0 College Football", emoji: "🏈", desc: "Draft perfect team", url: "/16-0.html" },
       { name: "All Games", emoji: "🎯", desc: "All games hub", url: "/games", isAllGames: true }
     ];
 
@@ -528,9 +530,10 @@
         8: [6, 54, 102, 150, 200, 250, 300, 344],
         9: [-18, 36, 84, 130, 176, 224, 272, 318, 350],
         10: [4, 44, 88, 130, 174, 216, 258, 300, 338, 358],
-        11: [-10, 28, 68, 106, 144, 182, 220, 258, 296, 332, 356]
+        11: [-10, 28, 68, 106, 144, 182, 220, 258, 296, 332, 356],
+        12: [2, 32, 62, 92, 122, 152, 182, 212, 242, 272, 302, 332]
       };
-      const radiusFactors = [1.00, 0.82, 1.12, 0.88, 1.05, 0.78, 1.10, 0.90, 1.02, 0.85, 1.08];
+      const radiusFactors = [1.00, 0.82, 1.12, 0.88, 1.05, 0.78, 1.10, 0.90, 1.02, 0.85, 1.08, 0.95];
       const angles = angleSets[count] || angleSets[8];
       return angles.map((a, i) => ({
         angle: a,

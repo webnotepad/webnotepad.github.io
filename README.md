@@ -1,6 +1,6 @@
 # WebNotepad - Online Notepad & Productivity Tools
 
-**Live Demo**: [https://webnotepad.github.io](https://webnotepad.github.io)
+**Live**: [https://webnotepad.github.io](https://webnotepad.github.io)
 
 A clean, fast, and fully browser-based notepad and productivity suite. Write notes, journal, brainstorm with mind maps, track habits, and more — all without signup, downloads, or server dependency. Your data stays private in your browser's local storage.
 

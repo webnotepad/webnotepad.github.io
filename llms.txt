@@ -1,6 +1,8 @@
 # WebNotePad – Free Online Notepad, Productivity Tools & Games
 
-> A clean, privacy-first suite of free browser-based tools. No sign-up, no downloads, no accounts. Everything runs client-side with local storage. Data never leaves your device.
+> A clean, privacy-first suite of free browser-based tools.  
+> No sign-up, no downloads, no accounts. Everything runs client-side with local storage.  
+> Data never leaves your device.
 
 Website: https://webnotepad.github.io  
 Source: https://github.com/webnotepad/webnotepad.github.io
@@ -8,7 +10,7 @@ Source: https://github.com/webnotepad/webnotepad.github.io
 ## Core Writing Apps
 
 - [Notepad Online](https://webnotepad.github.io/) – Rich-text editor with instant auto-save, multiple notes, dark mode, find & replace, export to TXT/HTML, live stats, fullscreen, offline support.
-- [Diary](https://webnotepad.github.io/diary) – Private daily journal with dated entries and rich text.
+- [Diary](https://webnotepad.github.io/diary) – Private daily journal with dated entries, mood tracking and streaks.
 - [Focus Writer](https://webnotepad.github.io/focus-writer) – Distraction-free typewriter writing mode with word goals and paper styles.
 - [Memo Notepad](https://webnotepad.github.io/memo-notepad) – Quick sticky notes, to-dos and short memos.
 - [WordPad Online](https://webnotepad.github.io/wordpad) – Classic-style rich text editor.
@@ -52,6 +54,7 @@ Source: https://github.com/webnotepad/webnotepad.github.io
 - [Invoice Generator](https://webnotepad.github.io/invoice-generator) – Create professional invoices in the browser.
 - [Resume Builder](https://webnotepad.github.io/resume-builder) – Build and export a clean resume.
 - [Quote Generator](https://webnotepad.github.io/quote-generator) – Motivational quotes by category + custom quote creator.
+- [Quiz Maker](https://webnotepad.github.io/quiz-maker) – Create simple quizzes and quizzes.
 
 ## Word & Puzzle Helpers / Solvers
 
@@ -100,6 +103,16 @@ Source: https://github.com/webnotepad/webnotepad.github.io
 - [Sleep Calculator](https://webnotepad.github.io/sleep-calculator) – Ideal bedtime/wake times based on 90-min cycles.
 - [Unit Converter](https://webnotepad.github.io/unit-converter)
 - [Roof Pitch Calculator](https://webnotepad.github.io/roof-pitch-calculator)
+- [Artifact EXP Calculator](https://webnotepad.github.io/artifact-exp-calculator)
+- [Crit Value Calculator](https://webnotepad.github.io/crit-value-calculator)
+- [Energy Recharge Calculator](https://webnotepad.github.io/energy-recharge-calculator)
+- [Resin Calculator](https://webnotepad.github.io/resin-calculator)
+
+## Genshin Impact Tools
+
+- [Genshin Impact Ascension Planner](https://webnotepad.github.io/genshin-impact-ascension-planner)
+- [Genshin Impact Damage Calculator](https://webnotepad.github.io/genshin-impact-damage-calculator)
+- [Genshin Impact Primogem Calculator](https://webnotepad.github.io/genshin-impact-primogem-calculator)
 
 ## Free Online Games
 
@@ -122,6 +135,7 @@ All games are free, no signup, mobile-friendly, work offline once loaded, progre
 - [Letter Boxed Unlimited](https://webnotepad.github.io/letter-boxed-unlimited)
 - [Strands Unlimited](https://webnotepad.github.io/strands-unlimited)
 - [Layers Game](https://webnotepad.github.io/layers-game)
+- [NFL Quiz](https://webnotepad.github.io/nfl-quiz)
 
 Games hub: https://webnotepad.github.io/games
 

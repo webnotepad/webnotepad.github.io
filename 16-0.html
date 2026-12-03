@@ -477,25 +477,9 @@
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="header-logo">
-        <span class="logo-mark">✦</span>
-        WebNotePad
-      </a>
-      <nav class="header-nav">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/#notepad" class="nav-link">Notepad</a>
-        <a href="/#tools" class="nav-link">Tools</a>
-        <a href="/16-0" class="nav-link">16-0 Game</a>
-      </nav>
-      <div class="header-right">
-        <a href="/#notepad" class="header-cta">Open Notepad</a>
-      </div>
-    </div>
-  </header>
-
+  
+ <!-- Header injected by header.js -->
+    <div id="header-root"></div>
   <main>
 
     <!-- ===== HERO ===== -->
@@ -739,52 +723,19 @@
           </div>
         </div>
       </div>
-    </section>
+    </section>  
 
   </main>
 
+  <!-- Footer injected by footer.js -->
+    <div id="footer-root"></div>
+
   <!-- ===== FOOTER ===== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo">WebNotePad</div>
-          <p>Free online tools for writing, organizing, and creating. Made with care for the web.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Games</h4>
-          <ul>
-            <li><a href="/16-0">16-0 Baseball</a></li>
-            <li><a href="/#notepad">Notepad</a></li>
-            <li><a href="/diary">Diary</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Tools</h4>
-          <ul>
-            <li><a href="/word-counter">Word Counter</a></li>
-            <li><a href="/markdown-editor">Markdown Editor</a></li>
-            <li><a href="/#tools">All Tools</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy">Privacy</a></li>
-            <li><a href="/terms">Terms</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div class="footer-copy">© 2025 WebNotePad. All rights reserved.</div>
-        <div class="footer-links">
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="/components/social-share.js"></script>
+    <div id="tools-sidebar-root"></div>
+    <script src="/components/sidebar.js"></script>
 
   <script>
     (function () {

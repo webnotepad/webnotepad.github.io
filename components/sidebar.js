@@ -137,6 +137,15 @@
           { name: "Teleprompter", url: "/teleprompter", desc: "Auto-scroll", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/><path d="M12 8v8M9 13l3 3 3-3" stroke="#0D9488" stroke-width="1.6"/></svg>` }
         ]
       },
+      // ── NEW: Social Media Post Previews ─────────────────────
+      {
+        shortName: "Social Media",
+        tools: [
+          { name: "Twitter X Preview", url: "/twitter-post-preview", desc: "Preview tweets & threads", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#E8F4FD" stroke="#1D9BF0" stroke-width="1.6"/><path d="M6 7l5 6-5 6h2l4-5 3.5 5H18l-5-7 4.5-6h-2l-3.5 4.5L8.5 7H6z" fill="#1D9BF0"/></svg>` },
+          { name: "Instagram Preview", url: "/instagram-post-preview", desc: "Photo, caption & feed", svg: `<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#FCE9F3" stroke="#C13584" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#C13584" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.3" fill="#C13584"/></svg>` },
+          { name: "Reddit Preview", url: "/reddit-post-preview", desc: "Markdown, link & feed", svg: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#FFF0E8" stroke="#FF4500" stroke-width="1.6"/><circle cx="8.5" cy="13.5" r="1.5" fill="#FF4500"/><circle cx="15.5" cy="13.5" r="1.5" fill="#FF4500"/><path d="M8 16.5c1 1 2.5 1.6 4 1.6s3-.6 4-1.6" stroke="#FF4500" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M18 5l-1.5 1.5-1-2" stroke="#FF4500" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>` }
+        ]
+      },
       {
         shortName: "NFL & Quizzes",
         tools: [

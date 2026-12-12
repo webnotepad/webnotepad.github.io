@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Twitter Post Preview — X Post Preview Tool | WebNotePad</title>
+  <title>Twitter X Post Preview — X Post Preview Tool | WebNotePad</title>
   <meta name="description" content="Free X (Twitter) post preview tool. See exactly how your tweet will look before you post — with images, link cards, threads, polls and quote tweets. No signup, mobile-friendly.">
   <meta name="keywords" content="twitter post preview, x post preview, tweet preview, twitter card preview, tweet generator, twitter preview tool, x preview, tweet mockup">
   <meta name="author" content="WebNotePad">
@@ -626,23 +626,9 @@
   </style>
 </head>
 <body>
-
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="logo">
-        <span class="logo-mark">W</span>
-        WebNotePad
-      </a>
-      <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#tool">Preview Tool</a>
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a href="#tool" class="header-cta">Preview Your Post →</a>
-    </div>
-  </header>
+  
+  <!-- Header injected by header.js -->
+    <div id="header-root"></div>
 
   <main>
 
@@ -932,20 +918,11 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-logo">WebNotePad</div>
-        <div class="footer-copy">© 2025 WebNotePad. All rights reserved.</div>
-      </div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#tool">Tool</a>
-        <a href="#features">Features</a>
-        <a href="#faq">FAQ</a>
-        <a href="/privacy">Privacy</a>
-      </nav>
-    </div>
-  </footer>
+  <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="/components/social-share.js"></script>
+    <div id="tools-sidebar-root"></div>
+    <script src="/components/sidebar.js"></script>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="alert" aria-live="polite"></div>

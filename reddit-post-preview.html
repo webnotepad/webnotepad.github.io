@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336" crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSR10YQZW3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSR10YQZW3');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reddit Post Preview Tool — Check Feed, Card &amp; Markdown Live</title>
+  <meta name="description" content="Free Reddit post previewer and tester. See how your title, Markdown formatting, image, link card, and subreddit feed layout look before posting. No login.">
+  <meta name="keywords" content="reddit post preview, reddit post tester, reddit previewer, reddit markdown preview, reddit link card preview, reddit feed preview, subreddit feed layout, reddit post checker, before posting">
+  <meta name="author" content="WebNotePad">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#ff4500">
+  <link rel="canonical" href="https://webnotepad.github.io/reddit-post-preview">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebNotePad">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://webnotepad.github.io/reddit-post-preview">
+  <meta property="og:title" content="Reddit Post Preview Tool — Check Feed, Card &amp; Markdown Live">
+  <meta property="og:description" content="Free Reddit post previewer and tester. See how your title, Markdown formatting, image, link card, and subreddit feed layout look before posting. No login.">
+  <meta property="og:image" content="https://webnotepad.github.io/images/reddit-preview-og.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reddit Post Preview Tool — Check Feed, Card &amp; Markdown Live">
+  <meta name="twitter:description" content="Free Reddit post previewer and tester. See how your title, Markdown, image, link card, and subreddit feed layout look before posting.">
+  <meta name="twitter:image" content="https://webnotepad.github.io/images/reddit-preview-og.webp">
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reddit Post Preview & Subreddit Feed Tester",
+    "url": "https://webnotepad.github.io/reddit-post-preview",
+    "description": "A free Reddit post previewer and tester. See how your title, Markdown formatting, image, link card, and subreddit feed layout will look before posting.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Reddit post preview",
+      "Subreddit feed layout preview",
+      "Markdown formatting preview",
+      "Open Graph link card preview",
+      "Card and Compact/Classic feed views",
+      "300-character title counter",
+      "Light and dark mode preview",
+      "Subreddit flair display",
+      "Image post preview",
+      "Mobile-friendly design"
+    ],
+    "browserRequirements": "Requires JavaScript. Works in Chrome, Firefox, Safari, Edge."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://webnotepad.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Reddit Post Preview","item":"https://webnotepad.github.io/reddit-post-preview"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can you preview how a Reddit post will look before posting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. This Reddit post previewer lets you see exactly how your title, Markdown formatting, image, link card and subreddit feed layout will appear before you publish. Enter your subreddit, title, body and media, then review the live preview in Card or Compact view and light or dark mode."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long can a Reddit post title be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reddit allows up to 300 characters in a post title. This Reddit post tester counts your title characters in real time so you stay within the limit, and also shows how the title truncates in the subreddit feed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you test Reddit Markdown formatting before posting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paste your Markdown into the body field and this Reddit Markdown previewer renders bold, italic, links, quotes, lists, code blocks and headings exactly as they will appear on the post page. No posting required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this Reddit post preview free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, completely free. No login, no account, no subscription. Everything runs in your browser and nothing is uploaded."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool post to Reddit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a preview-only Reddit post checker. It never connects to your Reddit account and never publishes anything. You copy your content manually into Reddit when you are ready."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I preview Card vs Compact/Classic feed views?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Toggle between Card and Compact/Classic feed layouts to see how your post will appear in a subreddit feed. Card view shows thumbnails and previews; Compact/Classic shows a denser text-only list."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ===== PAGE-SPECIFIC TOKENS ONLY =====
+       Shared tokens (--ink, --paper, --paper-warm, --paper-edge, --accent,
+       --accent-pale, --radius*, --shadow*, --transition, --font-*) come from
+       styles.css and are flipped by body.dark there. We only add Reddit-specific
+       tokens and card-level tokens here. */
+
+    :root {
+      --rd-orange: #ff4500;
+      --rd-orange-light: #ff6a33;
+      --rd-orange-pale: #fff0e8;
+      --rd-orange-pale-dark: #3a1408;
+      --rd-blue: #0079d3;
+      --rd-blue-pale: #e8f4fd;
+      --rd-blue-pale-dark: #0a2540;
+
+      /* Card-level palette (independent of page theme, toggled by .dark on card) */
+      --rd-card-bg: #ffffff;
+      --rd-card-bg-dark: #1a1a1b;
+      --rd-card-border: #ccc;
+      --rd-card-border-dark: #343536;
+      --rd-fg: #1c1c1c;
+      --rd-fg-dark: #d7dadc;
+      --rd-fg-soft: #7c7c7c;
+      --rd-fg-soft-dark: #818384;
+      --rd-hover: #f6f7f8;
+      --rd-hover-dark: #272729;
+      --rd-thumb-bg: #e9e9e9;
+      --rd-thumb-bg-dark: #2a2a2b;
+      --rd-link: #0079d3;
+      --rd-link-dark: #4fbcff;
+      --rd-visited: #551a8b;
+      --rd-visited-dark: #c58af9;
+      --rd-flair-bg: #0079d3;
+      --rd-flair-fg: #ffffff;
+      --rd-media-bg: #e9e9e9;
+      --rd-media-bg-dark: #2a2a2b;
+    }
+
+    /* Keep Reddit orange as the accent in dark mode (styles.css flips it
+       to burnt orange by default) */
+    body.dark {
+      --accent: var(--rd-orange);
+      --accent-light: var(--rd-orange-light);
+      --accent-pale: var(--rd-orange-pale-dark);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--paper-warm);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--transition), color var(--transition);
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+    input, textarea, select { font-family: var(--font-body); }
+    ul { list-style: none; }
+    svg { display: block; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 48px 0 40px;
+      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%);
+      border-bottom: 1px solid var(--paper-edge);
+      text-align: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--rd-orange-pale); color: var(--rd-orange);
+      border: 1px solid rgba(255,69,0,0.25);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 18px;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    body.dark .hero-badge { background: var(--rd-orange-pale-dark); border-color: rgba(255,106,51,0.4); }
+    .hero-badge svg { width: 14px; height: 14px; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 900; line-height: 1.15; letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 820px; margin: 0 auto 14px;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero p {
+      font-size: 1.02rem; color: var(--ink-muted);
+      max-width: 620px; margin: 0 auto 24px; line-height: 1.65;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 24px; border-radius: 100px;
+      font-size: 0.9rem; font-weight: 600;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    body.dark .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: #000; border-color: #000; transform: translateY(-1px); box-shadow: var(--shadow); }
+    body.dark .btn-primary:hover { background: var(--accent-light); border-color: var(--accent-light); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--paper-edge); }
+    .btn-ghost:hover { background: var(--paper-warm); border-color: var(--ink-muted); }
+
+    /* ===== SECTION COMMONS ===== */
+    .section { padding: 64px 0; }
+    .section-alt {
+      background: var(--paper);
+      border-top: 1px solid var(--paper-edge);
+      border-bottom: 1px solid var(--paper-edge);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    body.dark .section-alt { background: var(--paper-warm); }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .section-title em { color: var(--accent); font-style: italic; }
+    .section-sub { font-size: 1rem; color: var(--ink-muted); max-width: 620px; line-height: 1.65; }
+
+    /* ===== TOOL LAYOUT ===== */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 28px;
+      align-items: start;
+      margin-top: 36px;
+    }
+    .tool-panel {
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .tool-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--paper-edge);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tool-panel h3 svg { width: 18px; height: 18px; color: var(--accent); }
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--ink-soft); margin-bottom: 6px;
+    }
+    label .hint { font-weight: 400; color: var(--ink-muted); font-size: 0.75rem; }
+    input[type="text"], input[type="url"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      color: var(--ink);
+      background: var(--paper-warm);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--paper);
+      box-shadow: 0 0 0 3px rgba(255,69,0,0.12);
+    }
+    body.dark input:focus, body.dark textarea:focus, body.dark select:focus {
+      box-shadow: 0 0 0 3px rgba(255,106,51,0.28);
+    }
+    textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+    .char-counter {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--ink-muted); flex-wrap: wrap; gap: 8px;
+    }
+    .char-counter .count { font-weight: 500; }
+    .char-counter .count.warn { color: #f59e0b; }
+    .char-counter .count.over { color: #d93025; font-weight: 700; }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 0;
+    }
+    .toggle-row + .toggle-row { border-top: 1px solid var(--paper-edge); }
+    .toggle-row span { font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); }
+    .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background: var(--paper-edge); border-radius: 100px;
+      transition: background var(--transition);
+    }
+    .slider::before {
+      content: ''; position: absolute; height: 16px; width: 16px;
+      left: 3px; top: 3px; background: #fff; border-radius: 50%;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    .seg-control {
+      display: flex; background: var(--paper-warm);
+      border: 1px solid var(--paper-edge); border-radius: var(--radius);
+      padding: 3px; gap: 3px;
+    }
+    .seg-control button {
+      flex: 1; padding: 7px 8px; font-size: 0.78rem; font-weight: 600;
+      color: var(--ink-muted); border-radius: 6px;
+      transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .seg-control button svg { width: 14px; height: 14px; }
+    .seg-control button.active { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    /* ===== PREVIEW PANEL ===== */
+    .preview-panel { position: sticky; top: 84px; }
+    .preview-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .preview-toolbar h3 {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+      color: var(--ink);
+      margin: 0; padding: 0; border: none;
+    }
+    .preview-mode-toggle {
+      display: flex; background: var(--paper-warm); border: 1px solid var(--paper-edge);
+      border-radius: 100px; padding: 3px; gap: 2px;
+    }
+    .preview-mode-toggle button {
+      padding: 5px 12px; font-size: 0.72rem; font-weight: 600;
+      color: var(--ink-muted); border-radius: 100px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .preview-mode-toggle button svg { width: 12px; height: 12px; }
+    .preview-mode-toggle button.active { background: var(--ink); color: var(--paper); }
+    body.dark .preview-mode-toggle button.active { background: var(--accent); color: #fff; }
+
+    /* ===== REDDIT POST CARD ===== */
+    .rd-card {
+      background: var(--rd-card-bg);
+      border: 1px solid var(--rd-card-border);
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: var(--rd-fg);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .rd-card.dark { background: var(--rd-card-bg-dark); border-color: var(--rd-card-border-dark); color: var(--rd-fg-dark); }
+
+    /* Card layout (default) */
+    .rd-card.rd-layout-card {
+      display: flex;
+      gap: 12px;
+      padding: 8px 12px;
+    }
+    .rd-card.rd-layout-card .rd-vote {
+      flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 2px; padding-top: 2px;
+      font-size: 0.72rem; font-weight: 700;
+      color: var(--rd-fg-soft);
+    }
+    .rd-card.dark.rd-layout-card .rd-vote { color: var(--rd-fg-soft-dark); }
+    .rd-vote svg { width: 16px; height: 16px; }
+    .rd-vote-up { color: var(--rd-orange); }
+    .rd-vote-down { color: var(--rd-blue); }
+    .rd-vote-count { font-size: 0.72rem; font-weight: 700; color: var(--rd-fg); }
+    .rd-card.dark .rd-vote-count { color: var(--rd-fg-dark); }
+
+    .rd-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .rd-title-row { display: flex; gap: 8px; align-items: flex-start; }
+    .rd-thumb {
+      width: 96px; height: 72px; flex-shrink: 0;
+      border-radius: 4px; overflow: hidden;
+      background: var(--rd-thumb-bg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rd-card.dark .rd-thumb { background: var(--rd-thumb-bg-dark); }
+    .rd-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .rd-thumb svg { width: 28px; height: 28px; color: var(--rd-fg-soft); opacity: 0.6; }
+    .rd-card.dark .rd-thumb svg { color: var(--rd-fg-soft-dark); }
+
+    .rd-title-block { flex: 1; min-width: 0; }
+    .rd-title {
+      font-size: 1rem; font-weight: 600; line-height: 1.3;
+      color: var(--rd-fg);
+      word-wrap: break-word;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rd-card.dark .rd-title { color: var(--rd-fg-dark); }
+    .rd-title.rd-title-link { color: var(--rd-link); }
+    .rd-card.dark .rd-title.rd-title-link { color: var(--rd-link-dark); }
+    .rd-flair {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 6px;
+      background: var(--rd-flair-bg); color: var(--rd-flair-fg);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
+      border-radius: 2px; text-transform: uppercase;
+    }
+    .rd-meta {
+      font-size: 0.75rem; color: var(--rd-fg-soft);
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+    }
+    .rd-card.dark .rd-meta { color: var(--rd-fg-soft-dark); }
+    .rd-meta .rd-sub { font-weight: 700; color: var(--rd-fg); }
+    .rd-card.dark .rd-meta .rd-sub { color: var(--rd-fg-dark); }
+    .rd-meta .rd-dot { margin: 0 2px; }
+    .rd-meta .rd-author { color: inherit; }
+    .rd-body-preview {
+      font-size: 0.85rem; color: var(--rd-fg-soft);
+      line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rd-card.dark .rd-body-preview { color: var(--rd-fg-soft-dark); }
+    .rd-body-preview strong { color: var(--rd-fg); font-weight: 700; }
+    .rd-card.dark .rd-body-preview strong { color: var(--rd-fg-dark); }
+    .rd-body-preview a { color: var(--rd-link); }
+    .rd-card.dark .rd-body-preview a { color: var(--rd-link-dark); }
+
+    .rd-actions {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.72rem; font-weight: 700; color: var(--rd-fg-soft);
+      margin-top: 2px;
+    }
+    .rd-card.dark .rd-actions { color: var(--rd-fg-soft-dark); }
+    .rd-actions .rd-action { display: flex; align-items: center; gap: 4px; }
+    .rd-actions svg { width: 15px; height: 15px; }
+    .rd-actions .rd-save { margin-left: auto; }
+
+    /* Link card (Open Graph preview) */
+    .rd-link-card {
+      border: 1px solid var(--rd-card-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+      display: none;
+    }
+    .rd-card.dark .rd-link-card { border-color: var(--rd-card-border-dark); }
+    .rd-link-card.show { display: block; }
+    .rd-link-img {
+      width: 100%; height: 160px;
+      background: var(--rd-media-bg);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--rd-fg-soft); font-size: 0.75rem; font-weight: 600;
+      overflow: hidden;
+    }
+    .rd-card.dark .rd-link-img { background: var(--rd-media-bg-dark); color: var(--rd-fg-soft-dark); }
+    .rd-link-img img { width: 100%; height: 100%; object-fit: cover; }
+    .rd-link-info { padding: 8px 10px; }
+    .rd-link-domain { font-size: 0.7rem; color: var(--rd-fg-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+    .rd-card.dark .rd-link-domain { color: var(--rd-fg-soft-dark); }
+    .rd-link-title { font-size: 0.9rem; font-weight: 600; color: var(--rd-fg); margin-top: 2px; line-height: 1.3; }
+    .rd-card.dark .rd-link-title { color: var(--rd-fg-dark); }
+    .rd-link-desc { font-size: 0.75rem; color: var(--rd-fg-soft); margin-top: 3px; line-height: 1.4; }
+    .rd-card.dark .rd-link-desc { color: var(--rd-fg-soft-dark); }
+
+    /* Media/image post */
+    .rd-media {
+      margin-top: 6px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: none;
+    }
+    .rd-media.show { display: block; }
+    .rd-media img { width: 100%; max-height: 260px; object-fit: cover; display: block; }
+    .rd-media-placeholder {
+      width: 100%; height: 180px;
+      background: var(--rd-media-bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; color: var(--rd-fg-soft);
+    }
+    .rd-card.dark .rd-media-placeholder { background: var(--rd-media-bg-dark); color: var(--rd-fg-soft-dark); }
+    .rd-media-placeholder svg { width: 32px; height: 32px; opacity: 0.7; }
+    .rd-media-placeholder span { font-size: 0.72rem; font-weight: 500; }
+
+    /* Compact / Classic layout */
+    .rd-card.rd-layout-compact {
+      display: flex; flex-direction: column;
+      padding: 6px 12px;
+    }
+    .rd-card.rd-layout-compact .rd-compact-row {
+      display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+      font-size: 0.78rem; line-height: 1.4;
+    }
+    .rd-card.rd-layout-compact .rd-compact-title {
+      font-size: 0.92rem; font-weight: 600;
+      color: var(--rd-fg);
+      text-decoration: underline; text-decoration-color: transparent;
+      word-wrap: break-word;
+    }
+    .rd-card.dark.rd-layout-compact .rd-compact-title { color: var(--rd-fg-dark); }
+    .rd-card.rd-layout-compact .rd-compact-title.rd-title-link { color: var(--rd-link); }
+    .rd-card.dark.rd-layout-compact .rd-compact-title.rd-title-link { color: var(--rd-link-dark); }
+    .rd-card.rd-layout-compact .rd-compact-flair {
+      font-size: 0.62rem; padding: 0 4px;
+      background: var(--rd-flair-bg); color: var(--rd-flair-fg);
+      border-radius: 2px; font-weight: 700; letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .rd-card.rd-layout-compact .rd-compact-meta {
+      font-size: 0.7rem; color: var(--rd-fg-soft);
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      margin-top: 1px;
+    }
+    .rd-card.dark.rd-layout-compact .rd-compact-meta { color: var(--rd-fg-soft-dark); }
+    .rd-card.rd-layout-compact .rd-compact-meta .rd-sub { font-weight: 700; color: var(--rd-fg); }
+    .rd-card.dark.rd-layout-compact .rd-compact-meta .rd-sub { color: var(--rd-fg-dark); }
+    .rd-card.rd-layout-compact .rd-compact-actions {
+      display: flex; gap: 10px; margin-top: 2px;
+      font-size: 0.68rem; font-weight: 700; color: var(--rd-fg-soft);
+    }
+    .rd-card.dark.rd-layout-compact .rd-compact-actions { color: var(--rd-fg-soft-dark); }
+    .rd-card.rd-layout-compact .rd-compact-thumb {
+      width: 56px; height: 56px; flex-shrink: 0;
+      border-radius: 3px; overflow: hidden;
+      background: var(--rd-thumb-bg);
+      margin-left: 8px;
+    }
+    .rd-card.dark.rd-layout-compact .rd-compact-thumb { background: var(--rd-thumb-bg-dark); }
+    .rd-card.rd-layout-compact .rd-compact-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .rd-card.rd-layout-compact .rd-compact-thumb svg { width: 20px; height: 20px; margin: 18px; color: var(--rd-fg-soft); opacity: 0.6; }
+
+    /* ===== PREVIEW ACTIONS ===== */
+    .preview-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .preview-actions .btn { flex: 1; min-width: 120px; padding: 9px 14px; font-size: 0.8rem; border-radius: var(--radius); }
+    .preview-actions .btn svg { width: 15px; height: 15px; }
+
+    /* ===== FEATURES ===== */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .feature-card {
+      background: var(--paper); border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg); padding: 24px;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .feature-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: rgba(255,69,0,0.3); }
+    body.dark .feature-card:hover { border-color: rgba(255,106,51,0.5); }
+    .feature-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--rd-orange-pale); color: var(--rd-orange);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      transition: background var(--transition), color var(--transition);
+    }
+    body.dark .feature-icon { background: var(--rd-orange-pale-dark); color: var(--rd-orange-light); }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+    .feature-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+
+    /* ===== IMAGE + TEXT SECTION ===== */
+    .imgtext { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .imgtext-media {
+      background: var(--paper-warm); border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .imgtext-media svg { width: 100%; height: auto; border-radius: 8px; display: block; }
+    .imgtext-text p { color: var(--ink-muted); font-size: 0.97rem; line-height: 1.75; margin-bottom: 14px; }
+    .imgtext-text ul { margin-top: 18px; }
+    .imgtext-text li {
+      position: relative; padding-left: 26px; margin-bottom: 10px;
+      color: var(--ink); font-size: 0.92rem; line-height: 1.6;
+    }
+    .imgtext-text li::before {
+      content: ''; position: absolute; left: 0; top: 6px;
+      width: 14px; height: 14px;
+      background: var(--rd-orange-pale); border-radius: 4px;
+      border: 2px solid var(--accent);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    body.dark .imgtext-text li::before { background: var(--rd-orange-pale-dark); }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .how-card {
+      background: var(--paper); border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg); padding: 26px; position: relative; overflow: hidden;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .how-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 900; color: var(--paper-edge); line-height: 1; margin-bottom: 10px; }
+    .how-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+    .how-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 740px; margin: 36px auto 0; display: flex; flex-direction: column; gap: 2px; }
+    .faq-item { border: 1px solid var(--paper-edge); border-radius: var(--radius); overflow: hidden; background: var(--paper); transition: background var(--transition), border-color var(--transition); }
+    .faq-q {
+      width: 100%; text-align: left; padding: 16px 20px;
+      font-size: 0.92rem; font-weight: 600; color: var(--ink);
+      background: transparent; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px;
+    }
+    .faq-q::after {
+      content: '+'; font-size: 1.2rem; font-weight: 300;
+      color: var(--ink-muted); flex-shrink: 0; transition: transform var(--transition);
+    }
+    .faq-q[aria-expanded="true"]::after { transform: rotate(45deg); color: var(--accent); }
+    .faq-q:hover { background: var(--paper-warm); }
+    .faq-a { display: none; padding: 0 20px 16px; }
+    .faq-a p { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: var(--ink); color: var(--paper);
+      padding: 56px 0; text-align: center;
+      transition: background var(--transition), color var(--transition);
+    }
+    body.dark .cta-section { background: #0e0e12; }
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 900; margin-bottom: 12px; color: var(--paper);
+    }
+    .cta-section p { font-size: 1rem; color: rgba(250,248,244,0.6); max-width: 480px; margin: 0 auto 24px; }
+    body.dark .cta-section p { color: rgba(232,228,220,0.6); }
+    .btn-cta { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-cta:hover { background: var(--accent-light); border-color: var(--accent-light); transform: translateY(-1px); }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--ink); color: rgba(250,248,244,0.6); padding: 40px 0 24px; border-top: 1px solid rgba(250,248,244,0.08); transition: background var(--transition), color var(--transition); }
+    body.dark .site-footer { background: #0e0e12; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-logo { font-weight: 700; font-size: 1.1rem; color: var(--paper); }
+    .footer-copy { font-family: var(--font-mono); font-size: 0.72rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--paper); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--ink); color: var(--paper);
+      padding: 12px 20px; border-radius: var(--radius);
+      font-size: 0.85rem; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.3s ease; z-index: 9999;
+      pointer-events: none; max-width: 320px;
+    }
+    body.dark .toast { background: var(--paper-warm); color: var(--ink); border: 1px solid var(--paper-edge); }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .tool-grid { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+      .features-grid, .how-grid { grid-template-columns: repeat(2, 1fr); }
+      .imgtext { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 44px 0; }
+      .hero { padding: 36px 0 32px; }
+      .features-grid, .how-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .tool-panel { padding: 18px; }
+      .preview-panel { margin-top: 4px; }
+      .header-cta { display: none; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .preview-toolbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .rd-card.rd-layout-card { gap: 8px; }
+      .rd-thumb { width: 80px; height: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header injected by header.js -->
+  <div id="header-root"></div>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home" aria-label="Reddit Post Preview hero">
+      <div class="container">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="13.5" r="1.5" fill="#fff"/><circle cx="15.5" cy="13.5" r="1.5" fill="#fff"/><path d="M8 17c1 1 2.5 1.5 4 1.5s3-.5 4-1.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          Reddit Post Previewer &amp; Subreddit Feed Tester
+        </div>
+        <h1>Reddit Post Preview &amp; <em>Subreddit Feed Tester</em></h1>
+        <p>Free Reddit post previewer and tester. See how your title, Markdown formatting, image, link card, and subreddit feed layout look before posting. No login required.</p>
+        <div class="hero-actions">
+          <a href="#tool" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            Try the Preview Tool
+          </a>
+          <a href="#features" class="btn btn-ghost">See Features</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOL SECTION ===== -->
+    <section class="section" id="tool" aria-label="Reddit post preview tool">
+      <div class="container">
+        <div class="section-label">Live Preview Tool</div>
+        <h2 class="section-title">Test your Reddit post. <em>See it live.</em></h2>
+        <p class="section-sub">Preview how your post appears in a subreddit feed — Card or Compact/Classic view, light or dark mode, with Markdown, link cards and image thumbnails all rendered.</p>
+
+        <div class="tool-grid">
+          <!-- FORM PANEL -->
+          <div class="tool-panel">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Compose your Reddit post
+            </h3>
+
+            <!-- Subreddit + author -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="subreddit">Subreddit <span class="hint">r/</span></label>
+                <input type="text" id="subreddit" value="webdev" maxlength="25" placeholder="subreddit">
+              </div>
+              <div class="form-group">
+                <label for="author">Author <span class="hint">u/</span></label>
+                <input type="text" id="author" value="webnotepad" maxlength="20" placeholder="username">
+              </div>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+              <label for="titleInput">Post title</label>
+              <input type="text" id="titleInput" maxlength="300" value="Just shipped a free Reddit Post Preview tool — see your title, Markdown and feed layout before posting">
+              <div class="char-counter">
+                <span class="count" id="titleCount">0 / 300</span>
+                <span class="hint" style="font-size:0.7rem;color:var(--ink-muted)">Feed truncates at ~300 chars</span>
+              </div>
+            </div>
+
+            <!-- Flair -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="flairInput">Post flair <span class="hint">(optional)</span></label>
+                <input type="text" id="flairInput" value="Tool" maxlength="30" placeholder="e.g. OC, Show and Tell">
+              </div>
+              <div class="form-group">
+                <label for="postType">Post type</label>
+                <select id="postType">
+                  <option value="text">Text post</option>
+                  <option value="link">Link post</option>
+                  <option value="image">Image post</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Body / Markdown -->
+            <div class="form-group">
+              <label for="bodyInput">Body / Markdown <span class="hint">(supports **bold**, *italic*, [links](url), &gt; quotes, lists)</span></label>
+              <textarea id="bodyInput" maxlength="40000" placeholder="Write your post body in Markdown...">**TL;DR:** A free Reddit post previewer that shows you exactly how your post will look in a subreddit feed.
+
+You can test:
+- **Markdown** formatting (bold, italic, links, quotes, code)
+- **Card vs Compact** feed layouts
+- **Link card** Open Graph previews
+- The **300-character** title limit
+
+> No login, no posting — just a preview. Check it out: [webnotepad.github.io/reddit-post-preview](https://webnotepad.github.io/reddit-post-preview)</textarea>
+              <div class="char-counter">
+                <span class="count" id="bodyCount">0 / 40,000</span>
+              </div>
+            </div>
+
+            <!-- Image URL -->
+            <div class="form-group">
+              <label for="imageUrl">Image URL <span class="hint">(for image posts — shows a thumbnail/preview)</span></label>
+              <input type="url" id="imageUrl" placeholder="https://example.com/photo.jpg" value="">
+            </div>
+
+            <!-- Link card details -->
+            <div id="linkCardFields">
+              <div class="form-group">
+                <label for="linkUrl">Link URL <span class="hint">(for link posts — shows an Open Graph card)</span></label>
+                <input type="url" id="linkUrl" placeholder="https://example.com/article" value="https://webnotepad.github.io/reddit-post-preview">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="linkDomain">Card domain</label>
+                  <input type="text" id="linkDomain" value="webnotepad.github.io" placeholder="example.com">
+                </div>
+                <div class="form-group">
+                  <label for="linkTitle">Card title</label>
+                  <input type="text" id="linkTitle" value="Reddit Post Preview Tool" placeholder="Article title">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="linkDesc">Card description</label>
+                <input type="text" id="linkDesc" value="Free Reddit post previewer — check title, Markdown, image and feed layout before posting." placeholder="Short description">
+              </div>
+            </div>
+
+            <!-- Toggles -->
+            <div style="margin-top:8px;">
+              <div class="toggle-row">
+                <span>Show timestamp</span>
+                <label class="switch">
+                  <input type="checkbox" id="timestampToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREVIEW PANEL -->
+          <div class="preview-panel">
+            <div class="preview-toolbar">
+              <h3>Live preview</h3>
+              <div class="preview-mode-toggle" id="layoutToggle">
+                <button type="button" class="active" data-layout="card">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+                  Card
+                </button>
+                <button type="button" data-layout="compact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                  Compact
+                </button>
+              </div>
+            </div>
+            <div class="preview-toolbar" style="margin-bottom:14px;">
+              <div class="preview-mode-toggle" id="themeToggle">
+                <button type="button" class="active" data-theme="light">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                  Light
+                </button>
+                <button type="button" data-theme="dark">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  Dark
+                </button>
+              </div>
+            </div>
+
+            <div id="previewContainer">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="preview-actions">
+              <button class="btn btn-ghost" id="copyTitleBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy title
+              </button>
+              <button class="btn btn-ghost" id="copyBodyBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy body
+              </button>
+              <button class="btn btn-ghost" id="resetBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v6h6"/><path d="M3 8a9 9 0 1 0 3-6.7L3 8"/></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section section-alt" id="features" aria-label="Features">
+      <div class="container">
+        <div class="section-label">What you can preview</div>
+        <h2 class="section-title">Every Reddit detail. <em>Pixel perfect.</em></h2>
+        <p class="section-sub">From the 300-character title cap to Markdown formatting and Card vs Compact feed views — this Reddit post tester covers what matters before you hit post.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3>Reddit post preview</h3>
+            <p>See your title, subreddit, author, flair and body exactly as they appear in a subreddit feed — before you publish.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            </div>
+            <h3>300-character title counter</h3>
+            <p>Reddit caps titles at 300 characters. The counter turns amber near the limit and red when you exceed it.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </div>
+            <h3>Markdown preview</h3>
+            <p>Bold, italic, links, quotes, lists and code blocks render exactly as they will on the post page — no guessing.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+            </div>
+            <h3>Card &amp; Compact views</h3>
+            <p>Toggle between Card (thumbnail-rich) and Compact/Classic (dense text) feed layouts, just like on Reddit.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <h3>Open Graph link card</h3>
+            <p>Link posts show a domain, title, description and thumbnail — exactly like a real Reddit link preview.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+            <h3>Light &amp; dark mode</h3>
+            <p>Preview your post in both Reddit light and dark themes, so you know how it looks in either viewing mode.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </div>
+            <h3>Subreddit flair</h3>
+            <p>Add a post flair to see how it renders next to the title in the feed — matching real subreddit styling.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Author &amp; subreddit labels</h3>
+            <p>Set your username and target subreddit to preview how your post will look to that specific community.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </div>
+            <h3>One-click copy</h3>
+            <p>Copy your title or body to the clipboard and paste straight into Reddit when you're happy with the preview.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IMAGE + TEXT SECTION ===== -->
+    <section class="section" id="why-preview" aria-label="Why preview your Reddit post">
+      <div class="container">
+        <div class="imgtext">
+          <div class="imgtext-media">
+            <svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a Reddit post preview with Markdown formatting and a subreddit feed">
+              <defs>
+                <linearGradient id="rdGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff4500"/>
+                  <stop offset="100%" stop-color="#ff8717"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="480" rx="16" fill="#faf8f4"/>
+              <!-- Outer feed panel -->
+              <rect x="32" y="28" width="576" height="424" rx="10" fill="#ffffff" stroke="#e8e2d6" stroke-width="2"/>
+              <!-- Header bar -->
+              <rect x="32" y="28" width="576" height="44" rx="10" fill="#ffffff"/>
+              <rect x="32" y="60" width="576" height="12" fill="#ffffff"/>
+              <line x1="32" y1="72" x2="608" y2="72" stroke="#e8e2d6" stroke-width="1.5"/>
+              <circle cx="64" cy="50" r="12" fill="url(#rdGrad)"/>
+              <circle cx="64" cy="50" r="5" fill="#ffffff"/>
+              <rect x="88" y="42" width="120" height="8" rx="4" fill="#1a1a2e"/>
+              <rect x="88" y="55" width="70" height="6" rx="3" fill="#b3b3b3"/>
+              <rect x="500" y="42" width="90" height="18" rx="9" fill="url(#rdGrad)"/>
+              <rect x="512" y="49" width="66" height="4" rx="2" fill="#ffffff"/>
+
+              <!-- Post 1 (highlighted) -->
+              <rect x="48" y="88" width="544" height="168" rx="6" fill="#fff7f2" stroke="#ff4500" stroke-width="2"/>
+              <!-- Vote column -->
+              <polygon points="80,110 72,124 88,124" fill="#ff4500"/>
+              <text x="80" y="142" font-family="monospace" font-size="11" font-weight="bold" fill="#1a1a2e" text-anchor="middle">1.2k</text>
+              <polygon points="80,166 72,152 88,152" fill="#7c7c7c"/>
+              <!-- Thumb -->
+              <rect x="100" y="108" width="96" height="72" rx="4" fill="#ffe8d9"/>
+              <rect x="112" y="120" width="72" height="48" rx="3" fill="#ff4500" opacity="0.3"/>
+              <circle cx="148" cy="144" r="10" fill="#ff4500" opacity="0.6"/>
+              <!-- Title -->
+              <rect x="208" y="108" width="320" height="10" rx="3" fill="#1a1a2e"/>
+              <rect x="208" y="124" width="260" height="10" rx="3" fill="#1a1a2e"/>
+              <!-- Flair -->
+              <rect x="208" y="142" width="42" height="14" rx="2" fill="#0079d3"/>
+              <text x="229" y="152" font-family="Arial" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">TOOL</text>
+              <!-- Meta -->
+              <text x="258" y="153" font-family="Arial" font-size="9" fill="#7c7c7c">r/webdev · u/webnotepad · 2h</text>
+              <!-- Markdown preview -->
+              <rect x="208" y="166" width="140" height="6" rx="3" fill="#1a1a2e" opacity="0.7"/>
+              <rect x="208" y="180" width="260" height="5" rx="2.5" fill="#7c7c7c" opacity="0.5"/>
+              <rect x="208" y="192" width="220" height="5" rx="2.5" fill="#7c7c7c" opacity="0.5"/>
+              <!-- Actions -->
+              <rect x="208" y="216" width="44" height="9" rx="4.5" fill="#e8e2d6"/>
+              <rect x="260" y="216" width="44" height="9" rx="4.5" fill="#e8e2d6"/>
+              <rect x="312" y="216" width="44" height="9" rx="4.5" fill="#e8e2d6"/>
+
+              <!-- Post 2 (compact row) -->
+              <rect x="48" y="272" width="544" height="56" rx="6" fill="#ffffff" stroke="#e8e2d6" stroke-width="1"/>
+              <rect x="64" y="288" width="200" height="8" rx="3" fill="#1a1a2e"/>
+              <rect x="64" y="304" width="140" height="6" rx="3" fill="#b3b3b3"/>
+              <rect x="64" y="314" width="90" height="6" rx="3" fill="#b3b3b3"/>
+              <rect x="500" y="286" width="72" height="36" rx="3" fill="#e9e9e9"/>
+
+              <!-- Post 3 -->
+              <rect x="48" y="344" width="544" height="56" rx="6" fill="#ffffff" stroke="#e8e2d6" stroke-width="1"/>
+              <rect x="64" y="360" width="240" height="8" rx="3" fill="#1a1a2e"/>
+              <rect x="64" y="376" width="170" height="6" rx="3" fill="#b3b3b3"/>
+              <rect x="500" y="358" width="72" height="36" rx="3" fill="#e9e9e9"/>
+
+              <!-- Post 4 -->
+              <rect x="48" y="416" width="544" height="24" rx="6" fill="#ffffff" stroke="#e8e2d6" stroke-width="1"/>
+              <rect x="64" y="424" width="180" height="8" rx="3" fill="#1a1a2e"/>
+            </svg>
+          </div>
+          <div class="imgtext-text">
+            <div class="section-label">Why preview first</div>
+            <h2 class="section-title">Reddit rewards <em>well-formatted posts.</em></h2>
+            <p>Unlike Instagram or X, Reddit is a text-first platform where Markdown formatting, the 300-character title cap, and the Open Graph link card all matter. A broken link card, an unrendered bold tag, or a truncated title can cost you upvotes — and a subreddit's tolerance for a misfired post.</p>
+            <p>This Reddit post previewer renders your title, Markdown, link card and image exactly as they appear in a real subreddit feed. Switch between Card and Compact/Classic views, and toggle light or dark mode to check both Reddit themes before posting.</p>
+            <ul>
+              <li>See the 300-character title limit and feed truncation in real time</li>
+              <li>Preview Markdown — bold, italic, links, quotes, lists, code</li>
+              <li>Check the Open Graph link card for link posts</li>
+              <li>Switch Card vs Compact/Classic feed layouts</li>
+              <li>Toggle light and dark Reddit themes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section section-alt" id="how-it-works" aria-label="How it works">
+      <div class="container">
+        <div class="section-label">Three simple steps</div>
+        <h2 class="section-title">Preview your Reddit post <em>in seconds.</em></h2>
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-num">01</div>
+            <h3>Enter your details</h3>
+            <p>Pick a subreddit and author, then enter your title, flair and body. Paste Markdown or add an image or link URL.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">02</div>
+            <h3>Check the preview</h3>
+            <p>Watch the Reddit post preview update live. Toggle Card vs Compact view and light vs dark mode to check both feeds.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">03</div>
+            <h3>Copy and post</h3>
+            <p>Happy with how it looks? Copy your title or body with one click, paste into Reddit, and publish with confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq" aria-label="Frequently Asked Questions">
+      <div class="container">
+        <div class="section-label">Questions</div>
+        <h2 class="section-title">Frequently Asked <em>Questions.</em></h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Can you preview how a Reddit post will look before posting?</button>
+            <div class="faq-a"><p>Yes. This Reddit post previewer lets you see exactly how your title, Markdown formatting, image, link card and subreddit feed layout will appear before you publish. Enter your subreddit, title, body and media, then review the live preview in Card or Compact view and light or dark mode.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">How long can a Reddit post title be?</button>
+            <div class="faq-a"><p>Reddit allows up to 300 characters in a post title. This Reddit post tester counts your title characters in real time so you stay within the limit, and also shows how the title truncates in the subreddit feed.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">How do you test Reddit Markdown formatting before posting?</button>
+            <div class="faq-a"><p>Paste your Markdown into the body field and this Reddit Markdown previewer renders bold, italic, links, quotes, lists, code blocks and headings exactly as they will appear on the post page. No posting required.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Is this Reddit post preview free?</button>
+            <div class="faq-a"><p>Yes, completely free. No login, no account, no subscription. Everything runs in your browser and nothing is uploaded.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Does this tool post to Reddit?</button>
+            <div class="faq-a"><p>No. This is a preview-only Reddit post checker. It never connects to your Reddit account and never publishes anything. You copy your content manually into Reddit when you are ready.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Can I preview Card vs Compact/Classic feed views?</button>
+            <div class="faq-a"><p>Yes. Toggle between Card and Compact/Classic feed layouts to see how your post will appear in a subreddit feed. Card view shows thumbnails and previews; Compact/Classic shows a denser text-only list.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section" id="start" aria-label="Call to action">
+      <div class="container">
+        <h2>Ready to preview your Reddit post?</h2>
+        <p>Jump back into the tool and craft the perfect post — no login, no posting, just a perfect preview.</p>
+        <a href="#tool" class="btn btn-cta">Preview Your Post →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by footer.js -->
+  <div id="footer-root"></div>
+
+  <!-- Scripts -->
+  <script src="components/header.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="/components/social-share.js"></script>
+  <div id="tools-sidebar-root"></div>
+  <script src="/components/sidebar.js"></script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // DOM
+      const subredditInput = document.getElementById('subreddit');
+      const authorInput = document.getElementById('author');
+      const titleInput = document.getElementById('titleInput');
+      const flairInput = document.getElementById('flairInput');
+      const postTypeSelect = document.getElementById('postType');
+      const bodyInput = document.getElementById('bodyInput');
+      const imageUrlInput = document.getElementById('imageUrl');
+      const linkUrlInput = document.getElementById('linkUrl');
+      const linkDomainInput = document.getElementById('linkDomain');
+      const linkTitleInput = document.getElementById('linkTitle');
+      const linkDescInput = document.getElementById('linkDesc');
+      const linkCardFields = document.getElementById('linkCardFields');
+      const timestampToggle = document.getElementById('timestampToggle');
+      const layoutToggle = document.getElementById('layoutToggle');
+      const themeToggle = document.getElementById('themeToggle');
+      const previewContainer = document.getElementById('previewContainer');
+      const titleCountEl = document.getElementById('titleCount');
+      const bodyCountEl = document.getElementById('bodyCount');
+      const copyTitleBtn = document.getElementById('copyTitleBtn');
+      const copyBodyBtn = document.getElementById('copyBodyBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const toastEl = document.getElementById('toast');
+
+      let currentLayout = 'card';   // 'card' | 'compact'
+      let currentTheme = 'light';   // 'light' | 'dark'
+
+      const MAX_TITLE = 300;
+      const MAX_BODY = 40000;
+
+      const defaults = {
+        subreddit: 'webdev',
+        author: 'webnotepad',
+        title: 'Just shipped a free Reddit Post Preview tool — see your title, Markdown and feed layout before posting',
+        flair: 'Tool',
+        postType: 'text',
+        body: '**TL;DR:** A free Reddit post previewer that shows you exactly how your post will look in a subreddit feed.\n\nYou can test:\n- **Markdown** formatting (bold, italic, links, quotes, code)\n- **Card vs Compact** feed layouts\n- **Link card** Open Graph previews\n- The **300-character** title limit\n\n> No login, no posting — just a preview. Check it out: [webnotepad.github.io/reddit-post-preview](https://webnotepad.github.io/reddit-post-preview)',
+        imageUrl: '',
+        linkUrl: 'https://webnotepad.github.io/reddit-post-preview',
+        linkDomain: 'webnotepad.github.io',
+        linkTitle: 'Reddit Post Preview Tool',
+        linkDesc: 'Free Reddit post previewer — check title, Markdown, image and feed layout before posting.',
+        timestamp: true
+      };
+
+      // Escape HTML
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Minimal, safe Markdown renderer (subset Reddit supports)
+      // Supports: **bold**, *italic*, [text](url), `code`, > quote, - list, 1. list
+      // We escape first, then apply inline formats. Good enough for a preview.
+      function renderMarkdown(text) {
+        if (!text) return '';
+        let html = escapeHTML(text);
+
+        // Code spans first (so * inside code isn't italicised)
+        html = html.replace(/`([^`]+)`/g, '<code style="background:rgba(0,0,0,0.06);padding:1px 4px;border-radius:3px;font-family:monospace;font-size:0.85em;">$1</code>');
+
+        // Bold
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        // Italic
+        html = html.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+        // Links
+        html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+        // Blockquote lines
+        html = html.replace(/^&gt;\s?(.*)$/gm, '<span style="display:block;border-left:3px solid var(--rd-fg-soft);padding-left:8px;opacity:0.85;margin:4px 0;">$1</span>');
+        // Unordered list lines
+        html = html.replace(/^[-*]\s+(.*)$/gm, '<span style="display:block;padding-left:14px;position:relative;">• $1</span>');
+
+        // Paragraph breaks
+        html = html.replace(/\n{2,}/g, '</p><p>');
+        html = '<p style="margin:0 0 6px 0;">' + html + '</p>';
+        // Single newlines -> <br>
+        html = html.replace(/\n/g, '<br>');
+        return html;
+      }
+
+      // Plain-text-ish preview (first 2 lines) for the feed body
+      function bodyPreviewText(text) {
+        if (!text) return '';
+        // strip markdown markers for the teaser line
+        let t = text
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1$2')
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+          .replace(/^&gt;\s?/gm, '')
+          .replace(/^[-*]\s+/gm, '• ')
+          .replace(/\n{2,}/g, ' · ')
+          .replace(/\n/g, ' ');
+        // Escape HTML entities that aren't already tags (our <strong>/<a> tags are safe)
+        // We'll escape, then un-escape only our own safe tags
+        t = escapeHTML(t);
+        // Re-allow the two safe tags we introduced by re-applying formats (simpler: redo)
+        t = escapeHTML(text)
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+          .replace(/\n+/g, ' · ');
+        return t;
+      }
+
+      function updateCounters() {
+        const titleLen = titleInput.value.length;
+        titleCountEl.textContent = titleLen.toLocaleString() + ' / ' + MAX_TITLE.toLocaleString();
+        titleCountEl.classList.toggle('warn', titleLen > MAX_TITLE * 0.85 && titleLen <= MAX_TITLE);
+        titleCountEl.classList.toggle('over', titleLen > MAX_TITLE);
+
+        const bodyLen = bodyInput.value.length;
+        bodyCountEl.textContent = bodyLen.toLocaleString() + ' / ' + MAX_BODY.toLocaleString();
+        bodyCountEl.classList.toggle('warn', bodyLen > MAX_BODY * 0.85 && bodyLen <= MAX_BODY);
+        bodyCountEl.classList.toggle('over', bodyLen > MAX_BODY);
+      }
+
+      function togglePostTypeFields() {
+        const type = postTypeSelect.value;
+        linkCardFields.style.display = (type === 'link') ? 'block' : 'none';
+      }
+
+      function buildVoteColumn() {
+        return `
+          <div class="rd-vote">
+            <svg class="rd-vote-up" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l8 9h-5v7h-6v-7H4z"/></svg>
+            <span class="rd-vote-count">1.2k</span>
+            <svg class="rd-vote-down" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20l-8-9h5V4h6v7h5z"/></svg>
+          </div>
+        `;
+      }
+
+      function buildThumb(imageUrl) {
+        if (imageUrl) {
+          return `<div class="rd-thumb"><img src="${escapeHTML(imageUrl)}" alt="" onerror="this.parentElement.innerHTML='<svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\'/><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\' fill=\\'currentColor\\'/><polyline points=\\'21 15 16 10 5 21\\'/></svg>'"></div>`;
+        }
+        return `<div class="rd-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg></div>`;
+      }
+
+      function buildMetaLine(sub, author, flair) {
+        const parts = [];
+        parts.push(`<span class="rd-sub">r/${escapeHTML(sub)}</span>`);
+        parts.push(`<span class="rd-dot">·</span>`);
+        parts.push(`<span class="rd-author">u/${escapeHTML(author)}</span>`);
+        if (timestampToggle.checked) {
+          parts.push(`<span class="rd-dot">·</span>`);
+          parts.push(`<span>2 hours ago</span>`);
+        }
+        let html = `<div class="rd-meta">${parts.join(' ')}</div>`;
+        if (flair) {
+          html += `<div><span class="rd-flair">${escapeHTML(flair)}</span></div>`;
+        }
+        return html;
+      }
+
+      function buildActions() {
+        return `
+          <div class="rd-actions">
+            <span class="rd-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 48 Comments</span>
+            <span class="rd-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Share</span>
+            <span class="rd-action rd-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+          </div>
+        `;
+      }
+
+      function buildLinkCard() {
+        const url = linkUrlInput.value.trim();
+        if (!url) return '';
+        const domain = (linkDomainInput.value.trim() || (() => {
+          try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return 'example.com'; }
+        })());
+        const title = linkTitleInput.value.trim() || 'Article title';
+        const desc = linkDescInput.value.trim();
+        return `
+          <div class="rd-link-card show">
+            <div class="rd-link-img">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;opacity:0.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="rd-link-info">
+              <div class="rd-link-domain">${escapeHTML(domain)}</div>
+              <div class="rd-link-title">${escapeHTML(title)}</div>
+              ${desc ? `<div class="rd-link-desc">${escapeHTML(desc)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildMediaBlock() {
+        const type = postTypeSelect.value;
+        if (type !== 'image') return '';
+        const url = imageUrlInput.value.trim();
+        if (url) {
+          return `<div class="rd-media show"><img src="${escapeHTML(url)}" alt="" onerror="this.parentElement.classList.remove('show')"></div>`;
+        }
+        return `<div class="rd-media show"><div class="rd-media-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg><span>Your image preview</span></div></div>`;
+      }
+
+      // === CARD LAYOUT ===
+      function buildCardPost() {
+        const sub = subredditInput.value.trim() || 'all';
+        const author = authorInput.value.trim() || 'anonymous';
+        const title = titleInput.value.trim() || 'Your post title goes here';
+        const flair = flairInput.value.trim();
+        const body = bodyInput.value;
+        const type = postTypeSelect.value;
+        const imageUrl = imageUrlInput.value.trim();
+
+        const titleIsLink = (type === 'link') && linkUrlInput.value.trim() !== '';
+        const titleClass = titleIsLink ? 'rd-title rd-title-link' : 'rd-title';
+
+        const darkClass = currentTheme === 'dark' ? 'dark' : '';
+
+        let html = `<div class="rd-card rd-layout-card ${darkClass}">`;
+        html += buildVoteColumn();
+        html += `<div class="rd-main">`;
+        html += `<div class="rd-title-row">`;
+        // Thumb only for image/link types
+        if (type === 'image' || type === 'link') {
+          html += buildThumb(type === 'image' ? imageUrl : '');
+        }
+        html += `<div class="rd-title-block">`;
+        html += `<div class="${titleClass}">${escapeHTML(title)}</div>`;
+        if (flair) html += `<span class="rd-flair">${escapeHTML(flair)}</span>`;
+        html += `</div></div>`;
+        html += buildMetaLine(sub, author, '');
+        // Body teaser (for text posts)
+        if (type === 'text' && body) {
+          html += `<div class="rd-body-preview">${bodyPreviewText(body)}</div>`;
+        }
+        // Link card (for link posts)
+        if (type === 'link') {
+          html += buildLinkCard();
+        }
+        // Image media (for image posts)
+        if (type === 'image') {
+          html += buildMediaBlock();
+        }
+        html += buildActions();
+        html += `</div></div>`;
+        return html;
+      }
+
+      // === COMPACT LAYOUT ===
+      function buildCompactPost() {
+        const sub = subredditInput.value.trim() || 'all';
+        const author = authorInput.value.trim() || 'anonymous';
+        const title = titleInput.value.trim() || 'Your post title goes here';
+        const flair = flairInput.value.trim();
+        const type = postTypeSelect.value;
+        const imageUrl = imageUrlInput.value.trim();
+
+        const titleIsLink = (type === 'link') && linkUrlInput.value.trim() !== '';
+        const titleClass = titleIsLink ? 'rd-compact-title rd-title-link' : 'rd-compact-title';
+
+        const darkClass = currentTheme === 'dark' ? 'dark' : '';
+
+        let html = `<div class="rd-card rd-layout-compact ${darkClass}">`;
+        html += `<div class="rd-compact-row">`;
+        html += `<span class="rd-compact-title ${titleClass}">${escapeHTML(title)}</span>`;
+        if (flair) html += `<span class="rd-compact-flair">${escapeHTML(flair)}</span>`;
+        // Thumb on the right
+        if (type === 'image' || type === 'link') {
+          html += `<span class="rd-compact-thumb">${imageUrl ? `<img src="${escapeHTML(imageUrl)}" alt="" onerror="this.parentElement.innerHTML='<svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\'/></svg>'">` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><polyline points="21 15 16 10 5 21"/></svg>`}</span>`;
+        }
+        html += `</div>`;
+        html += `<div class="rd-compact-meta"><span class="rd-sub">r/${escapeHTML(sub)}</span> · u/${escapeHTML(author)}${timestampToggle.checked ? ' · 2 hours ago' : ''}</div>`;
+        html += `<div class="rd-compact-actions"><span>48 Comments</span><span>Share</span><span>Save</span></div>`;
+        html += `</div>`;
+        return html;
+      }
+
+      function renderPreview() {
+        updateCounters();
+        togglePostTypeFields();
+        const html = (currentLayout === 'compact') ? buildCompactPost() : buildCardPost();
+        previewContainer.innerHTML = html;
+      }
+
+      // === EVENTS ===
+      const textInputs = [
+        subredditInput, authorInput, titleInput, flairInput, bodyInput,
+        imageUrlInput, linkUrlInput, linkDomainInput, linkTitleInput, linkDescInput
+      ];
+      textInputs.forEach(el => el.addEventListener('input', renderPreview));
+      timestampToggle.addEventListener('change', renderPreview);
+      postTypeSelect.addEventListener('change', renderPreview);
+
+      layoutToggle.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        layoutToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLayout = btn.dataset.layout;
+        renderPreview();
+      });
+
+      themeToggle.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        themeToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        renderPreview();
+      });
+
+      // Copy buttons
+      function copyText(text, label) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(label + ' copied to clipboard!');
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(label + ' copied to clipboard!');
+        });
+      }
+      copyTitleBtn.addEventListener('click', () => copyText(titleInput.value, 'Title'));
+      copyBodyBtn.addEventListener('click', () => copyText(bodyInput.value, 'Body'));
+
+      // Reset
+      resetBtn.addEventListener('click', () => {
+        subredditInput.value = defaults.subreddit;
+        authorInput.value = defaults.author;
+        titleInput.value = defaults.title;
+        flairInput.value = defaults.flair;
+        postTypeSelect.value = defaults.postType;
+        bodyInput.value = defaults.body;
+        imageUrlInput.value = defaults.imageUrl;
+        linkUrlInput.value = defaults.linkUrl;
+        linkDomainInput.value = defaults.linkDomain;
+        linkTitleInput.value = defaults.linkTitle;
+        linkDescInput.value = defaults.linkDesc;
+        timestampToggle.checked = defaults.timestamp;
+        currentLayout = 'card';
+        currentTheme = 'light';
+        layoutToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        layoutToggle.querySelector('[data-layout="card"]').classList.add('active');
+        themeToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        themeToggle.querySelector('[data-theme="light"]').classList.add('active');
+        renderPreview();
+        showToast('Reset to defaults.');
+      });
+
+      // Toast
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // FAQ toggle
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const ans = this.nextElementSibling;
+          const open = this.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.faq-q').forEach(b => {
+            b.setAttribute('aria-expanded', 'false');
+            b.nextElementSibling.style.display = 'none';
+          });
+          if (!open) {
+            this.setAttribute('aria-expanded', 'true');
+            ans.style.display = 'block';
+          }
+        });
+      });
+
+      // Init
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

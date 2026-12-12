@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter Post Preview — X Post Preview Tool | WebNotePad</title>
+  <meta name="description" content="Free X (Twitter) post preview tool. See exactly how your tweet will look before you post — with images, link cards, threads, polls and quote tweets. No signup, mobile-friendly.">
+  <meta name="keywords" content="twitter post preview, x post preview, tweet preview, twitter card preview, tweet generator, twitter preview tool, x preview, tweet mockup">
+  <meta name="author" content="WebNotePad">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#1d9bf0">
+  <link rel="canonical" href="https://webnotepad.github.io/twitter-post-preview">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebNotePad">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://webnotepad.github.io/twitter-post-preview">
+  <meta property="og:title" content="Twitter Post Preview — X Post Preview Tool">
+  <meta property="og:description" content="See exactly how your tweet will look before you post — images, link cards, threads, polls and quote tweets. Free, no signup.">
+  <meta property="og:image" content="https://webnotepad.github.io/images/twitter-preview-og.webp">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Twitter Post Preview — Free X Post Preview Tool">
+  <meta name="twitter:description" content="See exactly how your tweet will look before you post. Images, link cards, threads, polls and quote tweets. Free and mobile-friendly.">
+  <meta name="twitter:image" content="https://webnotepad.github.io/images/twitter-preview-og.webp">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Twitter Post Preview",
+    "url": "https://webnotepad.github.io/twitter-post-preview",
+    "description": "A free X (Twitter) post preview tool that shows exactly how your tweet will look before posting — including images, link cards, threads, polls and quote tweets.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Live tweet preview",
+      "Profile picture and name customisation",
+      "Image and media previews",
+      "Link card previews",
+      "Thread preview",
+      "Poll preview",
+      "Quote tweet preview",
+      "Character counter with 280 limit",
+      "Verified badge toggle",
+      "Light and dark mode preview",
+      "Export preview as image",
+      "Mobile-friendly design"
+    ],
+    "browserRequirements": "Requires JavaScript. Works in Chrome, Firefox, Safari, Edge."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://webnotepad.github.io/"},
+      {"@type":"ListItem","position":2,"name":"Twitter Post Preview","item":"https://webnotepad.github.io/twitter-post-preview"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Twitter Post Preview tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Twitter Post Preview is a free browser tool that shows you exactly how a tweet will look on X (Twitter) before you publish it. You can customise your display name, handle, avatar, text, media, link cards, polls and quote tweets, then see a pixel-accurate preview."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool post to Twitter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a preview-only tool. It never connects to your Twitter account and never posts anything. You copy your text manually into X when you are happy with how it looks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I preview an image with my tweet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can add an image URL to the preview to see how a photo tweet will render, including the rounded corners and media layout Twitter uses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I preview link cards?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enter a URL in the link card field to preview how the card will appear — with a site title, description and thumbnail image, exactly like a real Twitter link card."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it support threads and polls?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can switch the preview type to thread, poll or quote tweet to see how each format looks on X."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the Twitter Post Preview free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, completely free. No signup, no account, no subscription, no watermark. Everything runs in your browser."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0f1419;
+      --ink-soft: #2d3748;
+      --ink-muted: #6b7280;
+      --paper: #ffffff;
+      --paper-warm: #f7f9fa;
+      --paper-edge: #e5e7eb;
+      --accent: #1d9bf0;
+      --accent-dark: #1a8cd8;
+      --accent-pale: #e8f4fd;
+      --danger: #f4212e;
+      --success: #00ba7c;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --radius-pill: 100px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+      --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--paper-warm);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+    input, textarea, select { font-family: var(--font-body); }
+    ul { list-style: none; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      height: 60px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--paper-edge);
+      display: flex; align-items: center;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.15rem; color: var(--ink);
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--ink); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500;
+    }
+    .header-nav { display: flex; align-items: center; gap: 4px; }
+    .header-nav a {
+      font-size: 0.875rem; font-weight: 500; color: var(--ink-muted);
+      padding: 6px 12px; border-radius: var(--radius);
+      transition: color var(--transition), background var(--transition);
+    }
+    .header-nav a:hover { color: var(--ink); background: var(--paper-warm); }
+    .header-cta {
+      background: var(--accent); color: #fff;
+      font-size: 0.85rem; font-weight: 600;
+      padding: 8px 18px; border-radius: var(--radius-pill);
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 48px 0 40px;
+      background: linear-gradient(180deg, #fff 0%, var(--paper-warm) 100%);
+      border-bottom: 1px solid var(--paper-edge);
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-pale); color: var(--accent-dark);
+      border: 1px solid rgba(29,155,240,0.25);
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 760px; margin: 0 auto 14px;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero p {
+      font-size: 1.02rem; color: var(--ink-muted);
+      max-width: 560px; margin: 0 auto 24px; line-height: 1.65;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem; font-weight: 600;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+    }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover { background: #000; border-color: #000; transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--paper-edge); }
+    .btn-ghost:hover { background: #fff; border-color: var(--ink-muted); }
+
+    /* ===== SECTION COMMONS ===== */
+    .section { padding: 64px 0; }
+    .section-alt { background: #fff; border-top: 1px solid var(--paper-edge); border-bottom: 1px solid var(--paper-edge); }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 900; line-height: 1.2; letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-title em { color: var(--accent); font-style: italic; }
+    .section-sub { font-size: 1rem; color: var(--ink-muted); max-width: 600px; line-height: 1.65; }
+
+    /* ===== TOOL LAYOUT ===== */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: start;
+      margin-top: 36px;
+    }
+    .tool-panel {
+      background: #fff;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tool-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--paper-edge);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--ink-soft); margin-bottom: 6px;
+    }
+    label .hint { font-weight: 400; color: var(--ink-muted); font-size: 0.75rem; }
+    input[type="text"], input[type="url"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      color: var(--ink);
+      background: var(--paper-warm);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(29,155,240,0.12);
+    }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.55; }
+    .char-counter {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .char-counter .count { font-weight: 500; }
+    .char-counter .count.warn { color: #f59e0b; }
+    .char-counter .count.over { color: var(--danger); font-weight: 700; }
+    .char-ring {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 700;
+      background: conic-gradient(var(--accent) 0deg, var(--paper-edge) 0deg);
+      transition: background var(--transition);
+    }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 0;
+    }
+    .toggle-row + .toggle-row { border-top: 1px solid var(--paper-warm); }
+    .toggle-row span { font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); }
+    .switch {
+      position: relative; width: 40px; height: 22px; flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background: var(--paper-edge); border-radius: var(--radius-pill);
+      transition: background var(--transition);
+    }
+    .slider::before {
+      content: ''; position: absolute; height: 16px; width: 16px;
+      left: 3px; top: 3px; background: #fff; border-radius: 50%;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    .seg-control {
+      display: flex; background: var(--paper-warm);
+      border: 1px solid var(--paper-edge); border-radius: var(--radius);
+      padding: 3px; gap: 3px;
+    }
+    .seg-control button {
+      flex: 1; padding: 7px 8px; font-size: 0.78rem; font-weight: 600;
+      color: var(--ink-muted); border-radius: 6px;
+      transition: all var(--transition);
+    }
+    .seg-control button.active { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    /* ===== PREVIEW PANEL ===== */
+    .preview-panel {
+      position: sticky; top: 84px;
+    }
+    .preview-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 14px;
+    }
+    .preview-toolbar h3 {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+      margin: 0; padding: 0; border: none;
+    }
+    .preview-mode-toggle {
+      display: flex; background: var(--paper-warm); border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-pill); padding: 3px; gap: 2px;
+    }
+    .preview-mode-toggle button {
+      padding: 5px 12px; font-size: 0.72rem; font-weight: 600;
+      color: var(--ink-muted); border-radius: var(--radius-pill);
+      transition: all var(--transition);
+    }
+    .preview-mode-toggle button.active { background: var(--ink); color: #fff; }
+
+    /* ===== TWEET CARD ===== */
+    .tweet-card {
+      background: #fff;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: background var(--transition), border-color var(--transition);
+      word-wrap: break-word;
+    }
+    .tweet-card.dark {
+      background: #000; border-color: #2f3336; color: #e7e9ea;
+    }
+    .tweet-header { display: flex; gap: 12px; align-items: flex-start; }
+    .tweet-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      flex-shrink: 0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 1.1rem;
+    }
+    .tweet-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .tweet-meta { flex: 1; min-width: 0; }
+    .tweet-name-row {
+      display: flex; align-items: center; gap: 3px;
+      font-size: 0.95rem; line-height: 1.3; flex-wrap: wrap;
+    }
+    .tweet-name { font-weight: 700; color: #0f1419; }
+    .tweet-card.dark .tweet-name { color: #e7e9ea; }
+    .verified-badge {
+      width: 18px; height: 18px; flex-shrink: 0;
+      display: none;
+    }
+    .verified-badge.show { display: inline-block; }
+    .tweet-handle { color: #536471; font-size: 0.9rem; }
+    .tweet-card.dark .tweet-handle { color: #71767b; }
+    .tweet-dot { color: #536471; margin: 0 1px; }
+    .tweet-body {
+      margin-top: 4px;
+      font-size: 0.95rem; line-height: 1.4;
+      white-space: pre-wrap; word-break: break-word;
+      color: #0f1419;
+    }
+    .tweet-card.dark .tweet-body { color: #e7e9ea; }
+    .tweet-body .hashtag, .tweet-body .mention, .tweet-body .link {
+      color: var(--accent);
+    }
+    .tweet-media {
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--paper-edge);
+      display: none;
+    }
+    .tweet-media.show { display: block; }
+    .tweet-card.dark .tweet-media { border-color: #2f3336; }
+    .tweet-media img { width: 100%; display: block; max-height: 320px; object-fit: cover; }
+    .tweet-card-preview {
+      margin-top: 12px;
+      border: 1px solid var(--paper-edge);
+      border-radius: 16px;
+      overflow: hidden;
+      display: none;
+      text-decoration: none;
+    }
+    .tweet-card-preview.show { display: block; }
+    .tweet-card.dark .tweet-card-preview { border-color: #2f3336; }
+    .tweet-card-img { width: 100%; height: 150px; object-fit: cover; background: #cfd9de; display: block; }
+    .tweet-card-info { padding: 10px 12px; }
+    .tweet-card-domain { font-size: 0.75rem; color: #536471; margin-bottom: 2px; }
+    .tweet-card.dark .tweet-card-domain { color: #71767b; }
+    .tweet-card-title { font-size: 0.85rem; font-weight: 600; color: #0f1419; margin-bottom: 2px; }
+    .tweet-card.dark .tweet-card-title { color: #e7e9ea; }
+    .tweet-card-desc { font-size: 0.78rem; color: #536471; line-height: 1.35; }
+    .tweet-card.dark .tweet-card-desc { color: #71767b; }
+
+    /* Poll preview */
+    .tweet-poll { margin-top: 12px; display: none; }
+    .tweet-poll.show { display: block; }
+    .poll-option {
+      position: relative; padding: 9px 12px; margin-bottom: 7px;
+      border: 1px solid var(--accent); border-radius: var(--radius-pill);
+      font-size: 0.85rem; color: var(--accent); overflow: hidden;
+    }
+    .poll-fill {
+      position: absolute; inset: 0; background: rgba(29,155,240,0.12);
+      width: 0%; z-index: 0; transition: width 0.3s ease;
+    }
+    .poll-option span { position: relative; z-index: 1; }
+    .poll-meta { font-size: 0.75rem; color: #536471; margin-top: 4px; }
+
+    /* Quote tweet */
+    .quote-tweet {
+      margin-top: 12px; border: 1px solid var(--paper-edge);
+      border-radius: 14px; padding: 10px 12px; display: none;
+    }
+    .quote-tweet.show { display: block; }
+    .tweet-card.dark .quote-tweet { border-color: #2f3336; }
+    .qt-header { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; margin-bottom: 4px; }
+    .qt-name { font-weight: 700; color: #0f1419; }
+    .tweet-card.dark .qt-name { color: #e7e9ea; }
+    .qt-handle { color: #536471; }
+    .qt-body { font-size: 0.82rem; line-height: 1.4; color: #0f1419; }
+    .tweet-card.dark .qt-body { color: #e7e9ea; }
+
+    /* Tweet footer / actions */
+    .tweet-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--paper-edge);
+      max-width: 100%;
+    }
+    .tweet-card.dark .tweet-footer { border-color: #2f3336; }
+    .tweet-action {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; color: #536471;
+    }
+    .tweet-card.dark .tweet-action { color: #71767b; }
+    .tweet-action svg { width: 17px; height: 17px; fill: currentColor; }
+    .tweet-date { font-size: 0.78rem; color: #536471; margin-top: 10px; }
+    .tweet-card.dark .tweet-date { color: #71767b; }
+
+    /* Thread preview */
+    .thread-stack { display: flex; flex-direction: column; gap: 0; }
+    .thread-connector {
+      width: 2px; height: 16px; background: #cfd9de;
+      margin-left: 21px; margin-top: -2px; margin-bottom: -2px;
+    }
+    .tweet-card.dark .thread-connector { background: #2f3336; }
+    .thread-card .tweet-footer { border-top: none; padding-top: 0; margin-top: 8px; }
+
+    /* ===== PREVIEW BUTTONS ===== */
+    .preview-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .preview-actions .btn { flex: 1; min-width: 120px; padding: 9px 14px; font-size: 0.8rem; border-radius: var(--radius); }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 18px; margin-top: 36px;
+    }
+    .feature-card {
+      background: #fff; border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg); padding: 24px;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+    }
+    .feature-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: rgba(29,155,240,0.3); }
+    .feature-icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+    .feature-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 7px; }
+    .feature-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .how-card {
+      background: #fff; border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg); padding: 26px; position: relative; overflow: hidden;
+    }
+    .how-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 900; color: var(--paper-edge); line-height: 1; margin-bottom: 10px; }
+    .how-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 7px; }
+    .how-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 740px; margin: 36px auto 0; display: flex; flex-direction: column; gap: 2px; }
+    .faq-item { border: 1px solid var(--paper-edge); border-radius: var(--radius); overflow: hidden; background: #fff; }
+    .faq-q {
+      width: 100%; text-align: left; padding: 16px 20px;
+      font-size: 0.92rem; font-weight: 600; color: var(--ink);
+      background: transparent; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px;
+    }
+    .faq-q::after {
+      content: '+'; font-size: 1.2rem; font-weight: 300;
+      color: var(--ink-muted); flex-shrink: 0; transition: transform var(--transition);
+    }
+    .faq-q[aria-expanded="true"]::after { transform: rotate(45deg); color: var(--accent); }
+    .faq-q:hover { background: var(--paper-warm); }
+    .faq-a { display: none; padding: 0 20px 16px; }
+    .faq-a p { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: var(--ink); color: #fff;
+      padding: 56px 0; text-align: center;
+    }
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 900; margin-bottom: 12px;
+    }
+    .cta-section p { font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 460px; margin: 0 auto 24px; }
+    .btn-cta { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-cta:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 40px 0 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-logo { font-weight: 700; font-size: 1.1rem; color: #fff; }
+    .footer-copy { font-family: var(--font-mono); font-size: 0.72rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; transition: color var(--transition); }
+    .footer-links a:hover { color: #fff; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--ink); color: #fff;
+      padding: 12px 20px; border-radius: var(--radius);
+      font-size: 0.85rem; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.3s ease; z-index: 9999;
+      pointer-events: none; max-width: 320px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .tool-grid { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+      .features-grid, .how-grid { grid-template-columns: repeat(2, 1fr); }
+      .header-nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 44px 0; }
+      .hero { padding: 36px 0 32px; }
+      .features-grid, .how-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .tool-panel { padding: 18px; }
+      .preview-panel { margin-top: 4px; }
+      .tweet-card { padding: 14px; }
+      .tweet-avatar { width: 40px; height: 40px; }
+      .header-cta { display: none; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .preview-toolbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">W</span>
+        WebNotePad
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#tool">Preview Tool</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#tool" class="header-cta">Preview Your Post →</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home" aria-label="Twitter Post Preview hero">
+      <div class="container">
+        <div class="hero-badge">🐦 X / Twitter Preview Tool</div>
+        <h1>See your tweet <em>before</em> you post it.</h1>
+        <p>Free X (Twitter) post preview tool. Type your text, add images, link cards, polls or threads — and see exactly how your post will look. No signup, no posting, just a pixel-perfect preview.</p>
+        <div class="hero-actions">
+          <a href="#tool" class="btn btn-primary">Try the Preview Tool →</a>
+          <a href="#features" class="btn btn-ghost">See Features</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOL SECTION ===== -->
+    <section class="section" id="tool" aria-label="Twitter post preview tool">
+      <div class="container">
+        <div class="section-label">Live Preview Tool</div>
+        <h2 class="section-title">Build your tweet. <em>See it live.</em></h2>
+        <p class="section-sub">Customise every detail of your post and watch the preview update in real time. Supports images, link cards, polls, threads and quote tweets.</p>
+
+        <div class="tool-grid">
+          <!-- FORM PANEL -->
+          <div class="tool-panel">
+            <h3>Compose your post</h3>
+
+            <!-- Profile -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="displayName">Display name</label>
+                <input type="text" id="displayName" value="WebNotePad" maxlength="50" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="handle">Handle <span class="hint">@</span></label>
+                <input type="text" id="handle" value="webnotepad" maxlength="15" placeholder="username">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="avatarUrl">Avatar image URL <span class="hint">(optional)</span></label>
+              <input type="url" id="avatarUrl" placeholder="https://example.com/avatar.jpg" value="">
+            </div>
+
+            <!-- Post type -->
+            <div class="form-group">
+              <label>Post type</label>
+              <div class="seg-control" id="postTypeControl">
+                <button type="button" class="active" data-type="single">Single post</button>
+                <button type="button" data-type="thread">Thread</button>
+                <button type="button" data-type="poll">Poll</button>
+                <button type="button" data-type="quote">Quote</button>
+              </div>
+            </div>
+
+            <!-- Text content -->
+            <div class="form-group">
+              <label for="tweetText">Tweet text</label>
+              <textarea id="tweetText" maxlength="280" placeholder="What's happening?">Just shipped a new free tool — Twitter Post Preview. See exactly how your tweet will look before you post it. Try it now! 🚀</textarea>
+              <div class="char-counter">
+                <span class="count" id="charCount">114 / 280</span>
+                <span class="char-ring" id="charRing"></span>
+              </div>
+            </div>
+
+            <!-- Media URL -->
+            <div class="form-group">
+              <label for="mediaUrl">Image URL <span class="hint">(optional — shows a media preview)</span></label>
+              <input type="url" id="mediaUrl" placeholder="https://example.com/image.jpg" value="">
+            </div>
+
+            <!-- Link card -->
+            <div class="form-group">
+              <label for="linkUrl">Link card URL <span class="hint">(optional — shows a link preview card)</span></label>
+              <input type="url" id="linkUrl" placeholder="https://example.com/article" value="https://webnotepad.github.io/twitter-post-preview">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="linkTitle">Card title</label>
+                <input type="text" id="linkTitle" value="Twitter Post Preview Tool" placeholder="Article title">
+              </div>
+              <div class="form-group">
+                <label for="linkDomain">Card domain</label>
+                <input type="text" id="linkDomain" value="webnotepad.github.io" placeholder="example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="linkDesc">Card description</label>
+              <input type="text" id="linkDesc" value="Free X post preview tool — images, link cards, threads, polls and more." placeholder="Short description">
+            </div>
+
+            <!-- Poll options (shown when poll type selected) -->
+            <div id="pollOptionsGroup" style="display:none;">
+              <div class="form-group">
+                <label>Poll options</label>
+                <input type="text" class="poll-option-input" placeholder="Option 1" value="Yes, I love it">
+                <input type="text" class="poll-option-input" placeholder="Option 2" value="It's okay" style="margin-top:6px;">
+                <input type="text" class="poll-option-input" placeholder="Option 3" value="Not for me" style="margin-top:6px;">
+                <input type="text" class="poll-option-input" placeholder="Option 4" value="" style="margin-top:6px;">
+              </div>
+            </div>
+
+            <!-- Quote tweet content (shown when quote type selected) -->
+            <div id="quoteOptionsGroup" style="display:none;">
+              <div class="form-group">
+                <label>Quoted tweet text</label>
+                <textarea id="quoteText" style="min-height:64px;" placeholder="The original tweet you are quoting...">Twitter Post Preview is a game-changer for social media managers. No more guessing how a tweet will look!</textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="quoteName">Quoted display name</label>
+                  <input type="text" id="quoteName" value="Social Media Pro" placeholder="Name">
+                </div>
+                <div class="form-group">
+                  <label for="quoteHandle">Quoted handle</label>
+                  <input type="text" id="quoteHandle" value="socialpro" placeholder="handle">
+                </div>
+              </div>
+            </div>
+
+            <!-- Toggles -->
+            <div style="margin-top:16px;">
+              <div class="toggle-row">
+                <span>Verified badge</span>
+                <label class="switch">
+                  <input type="checkbox" id="verifiedToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <span>Show timestamp</span>
+                <label class="switch">
+                  <input type="checkbox" id="timestampToggle" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREVIEW PANEL -->
+          <div class="preview-panel">
+            <div class="preview-toolbar">
+              <h3>Live preview</h3>
+              <div class="preview-mode-toggle" id="themeToggle">
+                <button type="button" class="active" data-theme="light">☀️ Light</button>
+                <button type="button" data-theme="dark">🌙 Dark</button>
+              </div>
+            </div>
+
+            <div id="tweetPreviewContainer">
+              <!-- Single / Thread / Poll / Quote tweet card is rendered here -->
+            </div>
+
+            <div class="preview-actions">
+              <button class="btn btn-ghost" id="copyTextBtn" type="button">📋 Copy text</button>
+              <button class="btn btn-ghost" id="resetBtn" type="button">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section section-alt" id="features" aria-label="Features">
+      <div class="container">
+        <div class="section-label">What you can preview</div>
+        <h2 class="section-title">Every format. <em>Pixel perfect.</em></h2>
+        <p class="section-sub">From simple text tweets to full threads and polls — the preview covers the formats you actually use on X.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">🖼️</span>
+            <h3>Image previews</h3>
+            <p>Paste any image URL to see exactly how a photo tweet will appear, with Twitter’s rounded corners and media layout.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🔗</span>
+            <h3>Link card previews</h3>
+            <p>Add a URL and card details to preview how the link card will look — domain, title, description and thumbnail.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🧵</span>
+            <h3>Thread preview</h3>
+            <p>See how a two-tweet thread stacks together with the connecting line and separate action bars.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📊</span>
+            <h3>Poll preview</h3>
+            <p>Preview how poll options render with their percentage bars, exactly like a live Twitter poll.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">💬</span>
+            <h3>Quote tweet preview</h3>
+            <p>Enter the quoted tweet’s text and author to see how a quote tweet nests inside your post.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🌗</span>
+            <h3>Light &amp; dark mode</h3>
+            <p>Toggle between Twitter’s light and dark themes so your preview matches what your audience will see.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🔢</span>
+            <h3>Character counter</h3>
+            <p>A live counter shows your remaining characters. It turns amber near the limit and red when you go over 280.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">✅</span>
+            <h3>Verified badge toggle</h3>
+            <p>Show or hide the blue checkmark next to the display name to preview both free and verified accounts.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📋</span>
+            <h3>One-click copy</h3>
+            <p>When you’re happy with the preview, copy your tweet text to the clipboard and paste it straight into X.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section" id="how-it-works" aria-label="How it works">
+      <div class="container">
+        <div class="section-label">Three simple steps</div>
+        <h2 class="section-title">Perfect your post <em>in seconds.</em></h2>
+        <div class="how-grid">
+          <div class="how-card">
+            <div class="how-num">01</div>
+            <h3>Compose your tweet</h3>
+            <p>Enter your display name, handle and tweet text. Add an image URL, link card or switch to thread, poll or quote mode.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">02</div>
+            <h3>Preview it live</h3>
+            <p>Watch the preview update in real time as you type. Toggle between light and dark themes to see exactly how it will look.</p>
+          </div>
+          <div class="how-card">
+            <div class="how-num">03</div>
+            <h3>Copy and post</h3>
+            <p>Happy with the result? Copy the text with one click, head over to X and paste it in. No connection to your account, ever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section-alt" id="faq" aria-label="Frequently Asked Questions">
+      <div class="container">
+        <div class="section-label">Questions</div>
+        <h2 class="section-title">Frequently Asked <em>Questions.</em></h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">What is the Twitter Post Preview tool?</button>
+            <div class="faq-a"><p>Twitter Post Preview is a free browser tool that shows you exactly how a tweet will look on X (Twitter) before you publish it. You can customise your display name, handle, avatar, text, media, link cards, polls and quote tweets, then see a pixel-accurate preview.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Does this tool post to Twitter?</button>
+            <div class="faq-a"><p>No. This is a preview-only tool. It never connects to your Twitter account and never posts anything. You copy your text manually into X when you are happy with how it looks.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Can I preview an image with my tweet?</button>
+            <div class="faq-a"><p>Yes. You can add an image URL to the preview to see how a photo tweet will render, including the rounded corners and media layout Twitter uses.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Can I preview link cards?</button>
+            <div class="faq-a"><p>Yes. Enter a URL in the link card field to preview how the card will appear — with a site title, description and thumbnail image, exactly like a real Twitter link card.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Does it support threads and polls?</button>
+            <div class="faq-a"><p>Yes. You can switch the preview type to thread, poll or quote tweet to see how each format looks on X.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" type="button">Is the Twitter Post Preview free?</button>
+            <div class="faq-a"><p>Yes, completely free. No signup, no account, no subscription, no watermark. Everything runs in your browser.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section" id="start" aria-label="Call to action">
+      <div class="container">
+        <h2>Ready to see your tweet?</h2>
+        <p>Jump back into the tool and craft the perfect post — no signup, no posting, just a perfect preview.</p>
+        <a href="#tool" class="btn btn-cta">Preview Your Post →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-logo">WebNotePad</div>
+        <div class="footer-copy">© 2025 WebNotePad. All rights reserved.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#tool">Tool</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    (function() {
+      // DOM references
+      const displayNameInput = document.getElementById('displayName');
+      const handleInput = document.getElementById('handle');
+      const avatarUrlInput = document.getElementById('avatarUrl');
+      const tweetTextInput = document.getElementById('tweetText');
+      const charCountEl = document.getElementById('charCount');
+      const charRingEl = document.getElementById('charRing');
+      const mediaUrlInput = document.getElementById('mediaUrl');
+      const linkUrlInput = document.getElementById('linkUrl');
+      const linkTitleInput = document.getElementById('linkTitle');
+      const linkDomainInput = document.getElementById('linkDomain');
+      const linkDescInput = document.getElementById('linkDesc');
+      const verifiedToggle = document.getElementById('verifiedToggle');
+      const timestampToggle = document.getElementById('timestampToggle');
+      const postTypeControl = document.getElementById('postTypeControl');
+      const pollOptionsGroup = document.getElementById('pollOptionsGroup');
+      const quoteOptionsGroup = document.getElementById('quoteOptionsGroup');
+      const quoteTextInput = document.getElementById('quoteText');
+      const quoteNameInput = document.getElementById('quoteName');
+      const quoteHandleInput = document.getElementById('quoteHandle');
+      const tweetPreviewContainer = document.getElementById('tweetPreviewContainer');
+      const themeToggle = document.getElementById('themeToggle');
+      const copyTextBtn = document.getElementById('copyTextBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const toastEl = document.getElementById('toast');
+
+      let currentPostType = 'single';
+      let currentTheme = 'light';
+      let pollOptionValues = ['Yes, I love it', "It's okay", 'Not for me', ''];
+
+      // Poll inputs
+      const pollInputs = document.querySelectorAll('.poll-option-input');
+      pollInputs.forEach((input, index) => {
+        input.addEventListener('input', function() {
+          pollOptionValues[index] = this.value;
+          renderPreview();
+        });
+      });
+
+      // Post type switcher
+      postTypeControl.addEventListener('click', function(e) {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        postTypeControl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPostType = btn.dataset.type;
+        pollOptionsGroup.style.display = currentPostType === 'poll' ? 'block' : 'none';
+        quoteOptionsGroup.style.display = currentPostType === 'quote' ? 'block' : 'none';
+        renderPreview();
+      });
+
+      // Theme toggle
+      themeToggle.addEventListener('click', function(e) {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        themeToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        renderPreview();
+      });
+
+      // Input listeners
+      const allInputs = [
+        displayNameInput, handleInput, avatarUrlInput, tweetTextInput,
+        mediaUrlInput, linkUrlInput, linkTitleInput, linkDomainInput, linkDescInput,
+        quoteTextInput, quoteNameInput, quoteHandleInput
+      ];
+      allInputs.forEach(input => {
+        input.addEventListener('input', renderPreview);
+      });
+      verifiedToggle.addEventListener('change', renderPreview);
+      timestampToggle.addEventListener('change', renderPreview);
+
+      // Character counter update
+      function updateCharCount() {
+        const len = tweetTextInput.value.length;
+        const max = 280;
+        charCountEl.textContent = `${len} / ${max}`;
+        charCountEl.classList.toggle('warn', len > max * 0.8 && len <= max);
+        charCountEl.classList.toggle('over', len > max);
+        // Update ring
+        const pct = Math.min(len / max, 1);
+        const deg = pct * 360;
+        const color = len > max ? '#f4212e' : (len > max * 0.8 ? '#f59e0b' : '#1d9bf0');
+        charRingEl.style.background = `conic-gradient(${color} ${deg}deg, #e5e7eb ${deg}deg)`;
+      }
+
+      // Helper: escape HTML
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Helper: linkify hashtags, mentions, URLs in tweet text
+      function linkifyText(text) {
+        if (!text) return '';
+        let escaped = escapeHTML(text);
+        // Links
+        escaped = escaped.replace(/(https?:\/\/[^\s]+)/g, '<span class="link">$1</span>');
+        // Hashtags
+        escaped = escaped.replace(/#(\w+)/g, '<span class="hashtag">#$1</span>');
+        // Mentions
+        escaped = escaped.replace(/@(\w+)/g, '<span class="mention">@$1</span>');
+        return escaped;
+      }
+
+      // Build avatar HTML
+      function buildAvatar(name) {
+        const url = avatarUrlInput.value.trim();
+        if (url) {
+          return `<div class="tweet-avatar"><img src="${escapeHTML(url)}" alt="" onerror="this.parentElement.textContent='${escapeHTML(name.charAt(0) || '?')}'"></div>`;
+        }
+        const initial = (name || '?').charAt(0).toUpperCase();
+        return `<div class="tweet-avatar">${initial}</div>`;
+      }
+
+      // Verified badge SVG
+      function verifiedSVG() {
+        return `<svg class="verified-badge show" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;vertical-align:middle;flex-shrink:0;">
+          <path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z" fill="#1d9bf0"/>
+          <path d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="#fff"/>
+        </svg>`;
+      }
+
+      // Build tweet footer actions
+      function buildActions() {
+        return `<div class="tweet-footer">
+          <div class="tweet-action"><svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.68-4.196 7.11l-8.054 4.46v-3.69h-.067c-4.49.1-8.183-3.51-8.183-8.01zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.37 2.77 6.08 6.138 6.01l.351-.01h1.761v2.3l5.087-2.81c1.951-1.08 3.163-3.13 3.163-5.36 0-3.39-2.744-6.13-6.129-6.13H9.756z"/></svg> 12</div>
+          <div class="tweet-action"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg> 4</div>
+          <div class="tweet-action"><svg viewBox="0 0 24 24"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/></svg> 48</div>
+          <div class="tweet-action"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg></div>
+        </div>`;
+      }
+
+      // Timestamp
+      function buildTimestamp() {
+        if (!timestampToggle.checked) return '';
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+        const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        return `<div class="tweet-date">${timeStr} · ${dateStr} · <span style="font-weight:600;color:#536471;">1.2M</span> Views</div>`;
+      }
+
+      // Render a single tweet card
+      function renderTweetCard(options) {
+        const name = displayNameInput.value.trim() || 'Anonymous';
+        const handle = handleInput.value.trim() || 'user';
+        const text = options.text !== undefined ? options.text : tweetTextInput.value;
+        const showVerified = verifiedToggle.checked;
+        const showTimestamp = timestampToggle.checked && options.showTimestamp !== false;
+        const isThreadSecond = options.isThreadSecond || false;
+        const threadConnector = options.threadConnector || false;
+
+        const mediaUrl = mediaUrlInput.value.trim();
+        const linkUrl = linkUrlInput.value.trim();
+        const linkTitle = linkTitleInput.value.trim() || 'Link Title';
+        const linkDomain = linkDomainInput.value.trim() || 'example.com';
+        const linkDesc = linkDescInput.value.trim() || '';
+
+        let html = '';
+        if (threadConnector) {
+          html += `<div class="thread-connector"></div>`;
+        }
+        html += `<div class="tweet-card ${currentTheme === 'dark' ? 'dark' : ''} ${isThreadSecond ? 'thread-card' : ''}">`;
+        html += `<div class="tweet-header">`;
+        html += buildAvatar(name);
+        html += `<div class="tweet-meta">`;
+        html += `<div class="tweet-name-row">`;
+        html += `<span class="tweet-name">${escapeHTML(name)}</span>`;
+        if (showVerified) html += verifiedSVG();
+        html += `<span class="tweet-handle">@${escapeHTML(handle)}</span>`;
+        html += `<span class="tweet-dot">·</span><span style="color:#536471;font-size:0.8rem;">2h</span>`;
+        html += `</div>`;
+
+        // Tweet body
+        html += `<div class="tweet-body">${linkifyText(text)}</div>`;
+
+        // Poll (only for poll type)
+        if (currentPostType === 'poll' && options.isPoll) {
+          html += `<div class="tweet-poll show">`;
+          const nonEmptyOptions = pollOptionValues.filter(o => o.trim() !== '');
+          const totalVotes = 1234;
+          const percentages = [45, 30, 15, 10]; // fake
+          nonEmptyOptions.forEach((opt, idx) => {
+            const pct = percentages[idx] || 0;
+            html += `<div class="poll-option"><div class="poll-fill" style="width:${pct}%"></div><span>${escapeHTML(opt)} — ${pct}%</span></div>`;
+          });
+          html += `<div class="poll-meta">${totalVotes.toLocaleString()} votes · 23 hours left</div>`;
+          html += `</div>`;
+        }
+
+        // Quote tweet (only for quote type)
+        if (currentPostType === 'quote' && options.isQuote) {
+          const qtText = quoteTextInput.value.trim() || 'Quoted tweet text...';
+          const qtName = quoteNameInput.value.trim() || 'Quoted User';
+          const qtHandle = quoteHandleInput.value.trim() || 'quoteduser';
+          html += `<div class="quote-tweet show">`;
+          html += `<div class="qt-header"><span class="qt-name">${escapeHTML(qtName)}</span><span class="qt-handle">@${escapeHTML(qtHandle)}</span></div>`;
+          html += `<div class="qt-body">${linkifyText(qtText)}</div>`;
+          html += `</div>`;
+        }
+
+        // Media
+        if (mediaUrl) {
+          html += `<div class="tweet-media show"><img src="${escapeHTML(mediaUrl)}" alt="Tweet media" onerror="this.parentElement.classList.remove('show')"></div>`;
+        }
+
+        // Link card
+        if (linkUrl) {
+          const domain = linkDomain || (() => {
+            try { return new URL(linkUrl).hostname.replace('www.', ''); } catch { return 'example.com'; }
+          })();
+          html += `<a href="#" class="tweet-card-preview show" onclick="return false;">`;
+          html += `<div class="tweet-card-img" style="background:linear-gradient(135deg,#e8f4fd,#d0e8fa);display:flex;align-items:center;justify-content:center;color:#1d9bf0;font-weight:700;font-size:0.8rem;">LINK PREVIEW</div>`;
+          html += `<div class="tweet-card-info">`;
+          html += `<div class="tweet-card-domain">${escapeHTML(domain)}</div>`;
+          html += `<div class="tweet-card-title">${escapeHTML(linkTitle)}</div>`;
+          if (linkDesc) html += `<div class="tweet-card-desc">${escapeHTML(linkDesc)}</div>`;
+          html += `</div></a>`;
+        }
+
+        // Footer actions (not on thread second card if it's the last one? Keep it for simplicity)
+        html += buildActions();
+
+        // Timestamp
+        if (showTimestamp && !isThreadSecond) {
+          html += buildTimestamp();
+        } else if (isThreadSecond) {
+          // still show timestamp for second tweet
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+          const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          html += `<div class="tweet-date">${timeStr} · ${dateStr} · <span style="font-weight:600;color:#536471;">482K</span> Views</div>`;
+        }
+
+        html += `</div></div>`; // close tweet-meta, tweet-header
+        html += `</div>`; // close tweet-card
+        return html;
+      }
+
+      // Main render
+      function renderPreview() {
+        updateCharCount();
+
+        const text = tweetTextInput.value;
+        const isPoll = currentPostType === 'poll';
+        const isQuote = currentPostType === 'quote';
+        const isThread = currentPostType === 'thread';
+
+        if (isThread) {
+          // Render two tweets in a thread
+          const firstText = text;
+          const secondText = "And that's not all — the preview also supports threads, polls and quote tweets. Give it a try! 🧵";
+          let html = `<div class="thread-stack">`;
+          html += renderTweetCard({
+            text: firstText,
+            isPoll: false,
+            isQuote: false,
+            showTimestamp: true
+          });
+          html += renderTweetCard({
+            text: secondText,
+            isPoll: false,
+            isQuote: false,
+            showTimestamp: true,
+            isThreadSecond: true,
+            threadConnector: true
+          });
+          html += `</div>`;
+          tweetPreviewContainer.innerHTML = html;
+        } else if (isPoll) {
+          tweetPreviewContainer.innerHTML = renderTweetCard({
+            text: text,
+            isPoll: true,
+            isQuote: false,
+            showTimestamp: true
+          });
+        } else if (isQuote) {
+          tweetPreviewContainer.innerHTML = renderTweetCard({
+            text: text,
+            isPoll: false,
+            isQuote: true,
+            showTimestamp: true
+          });
+        } else {
+          // Single
+          tweetPreviewContainer.innerHTML = renderTweetCard({
+            text: text,
+            isPoll: false,
+            isQuote: false,
+            showTimestamp: true
+          });
+        }
+      }
+
+      // Copy text
+      copyTextBtn.addEventListener('click', function() {
+        const text = tweetTextInput.value;
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Tweet text copied to clipboard!');
+        }).catch(() => {
+          // Fallback
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Tweet text copied to clipboard!');
+        });
+      });
+
+      // Reset
+      resetBtn.addEventListener('click', function() {
+        displayNameInput.value = 'WebNotePad';
+        handleInput.value = 'webnotepad';
+        avatarUrlInput.value = '';
+        tweetTextInput.value = "Just shipped a new free tool — Twitter Post Preview. See exactly how your tweet will look before you post it. Try it now! 🚀";
+        mediaUrlInput.value = '';
+        linkUrlInput.value = 'https://webnotepad.github.io/twitter-post-preview';
+        linkTitleInput.value = 'Twitter Post Preview Tool';
+        linkDomainInput.value = 'webnotepad.github.io';
+        linkDescInput.value = 'Free X post preview tool — images, link cards, threads, polls and more.';
+        verifiedToggle.checked = true;
+        timestampToggle.checked = true;
+        currentPostType = 'single';
+        currentTheme = 'light';
+        postTypeControl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        postTypeControl.querySelector('[data-type="single"]').classList.add('active');
+        pollOptionsGroup.style.display = 'none';
+        quoteOptionsGroup.style.display = 'none';
+        themeToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        themeToggle.querySelector('[data-theme="light"]').classList.add('active');
+        pollOptionValues = ['Yes, I love it', "It's okay", 'Not for me', ''];
+        pollInputs.forEach((input, i) => { input.value = pollOptionValues[i]; });
+        quoteTextInput.value = 'Twitter Post Preview is a game-changer for social media managers. No more guessing how a tweet will look!';
+        quoteNameInput.value = 'Social Media Pro';
+        quoteHandleInput.value = 'socialpro';
+        renderPreview();
+        showToast('Reset to defaults.');
+      });
+
+      // Toast
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // FAQ toggle
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const ans = this.nextElementSibling;
+          const open = this.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.faq-q').forEach(b => {
+            b.setAttribute('aria-expanded', 'false');
+            b.nextElementSibling.style.display = 'none';
+          });
+          if (!open) {
+            this.setAttribute('aria-expanded', 'true');
+            ans.style.display = 'block';
+          }
+        });
+      });
+
+      // Initial render
+      updateCharCount();
+      renderPreview();
+
+    })();
+  </script>
+</body>
+</html>

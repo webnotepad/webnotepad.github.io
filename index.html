@@ -1065,6 +1065,8 @@
 </section>
 
     <!-- ===== VIDEO OVERVIEW SECTION ===== -->
+
+<!-- ===== VIDEO OVERVIEW SECTION ===== -->
 <section class="section section-video" id="video-overview" aria-label="Website Overview Video">
   <div class="container">
     <div class="section-label">✦ See it in action</div>
@@ -1072,41 +1074,35 @@
     <p class="section-sub">Watch how WebNotePad helps you write, format, and organize your notes — all inside your browser.</p>
 
     <div class="video-wrapper">
-      <div class="video-frame">
-        <video
-          class="video-player"
-          poster="/images/video-poster.webp"
-          controls
-          playsinline
-          preload="metadata"
-          aria-label="WebNotePad website overview video"
+      <div class="video-frame" id="videoFrame">
+        <!-- Click-to-load facade: keeps page fast, no iframe until user clicks -->
+        <button
+          class="video-facade"
+          id="videoFacade"
+          aria-label="Play WebNotePad overview video on YouTube"
         >
-          <source src="/videos/webnotepad-overview.mp4" type="video/mp4" />
-          <source src="/videos/webnotepad-overview.webm" type="video/webm" />
-          <!-- Fallback for browsers that don't support video -->
-          <div class="video-fallback">
-            <p>Your browser doesn't support embedded videos.</p>
-            <a href="/videos/webnotepad-overview.mp4" class="btn btn-primary" download>
-              ⬇ Download the video
-            </a>
-          </div>
-        </video>
-
-        <!-- Optional overlay play button (visible before play) -->
-        <button class="video-play-overlay" id="videoPlayOverlay" aria-label="Play video overview">
-          <span class="video-play-icon">▶</span>
-          <span class="video-play-text">Watch Overview</span>
+          <img
+            src="https://i.ytimg.com/vi/P-xfHOgxCeQ/maxresdefault.jpg"
+            alt="WebNotePad overview video thumbnail"
+            class="video-thumb"
+            loading="lazy"
+            onerror="this.src='https://i.ytimg.com/vi/P-xfHOgxCeQ/hqdefault.jpg';"
+          />
+          <span class="video-play-overlay">
+            <span class="video-play-icon">▶</span>
+            <span class="video-play-text">Watch Overview</span>
+          </span>
         </button>
       </div>
 
       <div class="video-meta">
         <div class="video-meta-item">
           <span class="video-meta-icon">⏱</span>
-          <span>~1 min overview</span>
+          <span>Quick overview</span>
         </div>
         <div class="video-meta-item">
-          <span class="video-meta-icon">🔇</span>
-          <span>No sound needed</span>
+          <span class="video-meta-icon">▶</span>
+          <span>Plays on YouTube</span>
         </div>
         <div class="video-meta-item">
           <span class="video-meta-icon">📱</span>
@@ -1138,10 +1134,11 @@ body.dark .section-video {
 .video-frame {
   position: relative;
   width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  background: var(--ink);
+  background: #000;
   border: 1px solid var(--paper-edge);
   transition: box-shadow var(--transition), border-color var(--transition);
 }
@@ -1151,16 +1148,41 @@ body.dark .section-video {
   box-shadow: 0 20px 60px rgba(196, 86, 42, 0.2);
 }
 
-/* 16:9 aspect ratio for standard video */
-.video-player {
+/* Loaded iframe fills the frame exactly */
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ===== FACADE (thumbnail + play button) ===== */
+.video-facade {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: 100%;
+  padding: 0;
+  border: none;
   background: #000;
-  outline: none;
-  border-radius: var(--radius-lg);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.video-facade:hover .video-thumb {
+  transform: scale(1.04);
+  opacity: 0.85;
 }
 
 /* ===== PLAY OVERLAY ===== */
@@ -1174,20 +1196,18 @@ body.dark .section-video {
   gap: 14px;
   background: linear-gradient(
     135deg,
-    rgba(26, 26, 46, 0.55) 0%,
-    rgba(26, 26, 46, 0.25) 100%
+    rgba(26, 26, 46, 0.5) 0%,
+    rgba(26, 26, 46, 0.2) 100%
   );
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
-  z-index: 2;
-  padding: 24px;
+  transition: background 0.3s ease;
 }
 
-.video-play-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.video-facade:hover .video-play-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 26, 46, 0.4) 0%,
+    rgba(26, 26, 46, 0.15) 100%
+  );
 }
 
 .video-play-icon {
@@ -1205,7 +1225,7 @@ body.dark .section-video {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.video-play-overlay:hover .video-play-icon {
+.video-facade:hover .video-play-icon {
   transform: scale(1.08);
   box-shadow: 0 12px 44px rgba(196, 86, 42, 0.55);
 }
@@ -1218,25 +1238,6 @@ body.dark .section-video {
   text-transform: uppercase;
   color: var(--white);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-/* ===== FALLBACK ===== */
-.video-fallback {
-  padding: 48px 24px;
-  text-align: center;
-  color: var(--paper);
-  background: var(--ink);
-  aspect-ratio: 16 / 9;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.video-fallback p {
-  font-size: 0.95rem;
-  color: rgba(250, 248, 244, 0.7);
 }
 
 /* ===== META INFO ROW ===== */
@@ -1318,10 +1319,9 @@ body.dark .section-video {
   }
 }
 
-/* Reduce motion preference */
 @media (prefers-reduced-motion: reduce) {
+  .video-thumb,
   .video-play-icon,
-  .video-play-overlay,
   .video-frame {
     transition: none;
   }
@@ -1332,35 +1332,30 @@ body.dark .section-video {
   (function () {
     'use strict';
 
-    const overlay = document.getElementById('videoPlayOverlay');
-    const video = document.querySelector('.video-player');
+    // Your YouTube video ID (from https://www.youtube.com/embed/P-xfHOgxCeQ)
+    const YOUTUBE_VIDEO_ID = 'P-xfHOgxCeQ';
 
-    if (!overlay || !video) return;
+    const facade = document.getElementById('videoFacade');
+    const frame = document.getElementById('videoFrame');
 
-    // Play video when overlay is clicked
-    overlay.addEventListener('click', function () {
-      overlay.classList.add('hidden');
-      video.play().catch(function () {
-        // Autoplay might be blocked; show controls so user can press play
-        video.setAttribute('controls', 'controls');
-      });
-    });
+    if (!facade || !frame) return;
 
-    // Show overlay again when video ends
-    video.addEventListener('ended', function () {
-      overlay.classList.remove('hidden');
-    });
+    facade.addEventListener('click', function () {
+      // Build the embed URL — privacy-enhanced domain + playsinline for iOS + autoplay
+      const iframe = document.createElement('iframe');
+      iframe.src =
+        'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(YOUTUBE_VIDEO_ID) +
+        '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      iframe.title = 'WebNotePad overview video';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
 
-    // Show overlay if video is paused before it has started
-    video.addEventListener('pause', function () {
-      if (video.currentTime === 0) {
-        overlay.classList.remove('hidden');
-      }
-    });
-
-    // Hide overlay once playback begins
-    video.addEventListener('play', function () {
-      overlay.classList.add('hidden');
+      // Swap the facade for the live iframe
+      frame.innerHTML = '';
+      frame.appendChild(iframe);
     });
   })();
 </script>

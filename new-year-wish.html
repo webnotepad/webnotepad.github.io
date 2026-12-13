@@ -24,14 +24,14 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://webnotepad.github.io/new-year-wish" />
-    <meta property="og:title" content="🎆 Someone Sent You a Personalized New Year Wish!" />
-    <meta property="og:description" content="Tap to break the wax seal, launch fireworks, and see your personalized New Year card &amp; live countdown." />
+    <meta property="og:title" id="ogTitle" content="🎆 Someone Sent You a Personalized New Year Wish!" />
+    <meta property="og:description" id="ogDesc" content="Tap to break the wax seal, launch fireworks, and see your personalized New Year card &amp; live countdown." />
     <meta property="og:image" content="https://webnotepad.github.io/images/new-year-wish-og-image.webp" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="🎆 Someone Sent You a Personalized New Year Wish!" />
-    <meta name="twitter:description" content="Tap to break the seal and reveal your personalized New Year card with live countdown and fireworks." />
+    <meta name="twitter:title" id="twTitle" content="🎆 Someone Sent You a Personalized New Year Wish!" />
+    <meta name="twitter:description" id="twDesc" content="Tap to break the seal and reveal your personalized New Year card with live countdown and fireworks." />
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -1390,6 +1390,7 @@
             rose:     { name: 'Rose', cls: 'ny-theme-rose' },
             snow:     { name: 'Winter Snow', cls: 'ny-theme-snow' }
         };
+        const THEME_KEYS = ['classic', 'gold', 'midnight', 'forest', 'rose', 'snow'];
 
         const PRESETS = {
             friend:    'Wishing you a bright and joyful New Year filled with wild adventures, unstoppable laughs, and great company. Cheers to another legendary year!',
@@ -1450,7 +1451,11 @@
             cardD: document.getElementById('nyCardD'),
             cardH: document.getElementById('nyCardH'),
             cardM: document.getElementById('nyCardM'),
-            cardS: document.getElementById('nyCardS')
+            cardS: document.getElementById('nyCardS'),
+            ogTitle: document.getElementById('ogTitle'),
+            ogDesc: document.getElementById('ogDesc'),
+            twTitle: document.getElementById('twTitle'),
+            twDesc: document.getElementById('twDesc')
         };
 
         function showToast(msg) {
@@ -1620,21 +1625,43 @@
             } catch (e) { return ''; }
         }
 
+        function packPayload() {
+            const p = {};
+            if (state.recipient.trim()) p.r = state.recipient.trim();
+            if (state.sender.trim()) p.s = state.sender.trim();
+            if (state.message.trim()) p.m = state.message.trim();
+            p.t = THEME_KEYS.indexOf(state.theme);
+            if (!state.showTimer) p.c = 0;
+            return base64UrlEncode(JSON.stringify(p));
+        }
+
+        function unpackPayload(raw) {
+            const json = base64UrlDecode(raw);
+            if (!json) return null;
+            try {
+                const p = JSON.parse(json);
+                if (!p || typeof p !== 'object') return null;
+                if (typeof p.t !== 'number') return null;
+                return {
+                    recipient: typeof p.r === 'string' ? p.r : '',
+                    sender: typeof p.s === 'string' ? p.s : '',
+                    message: typeof p.m === 'string' ? p.m : '',
+                    theme: THEME_KEYS[p.t] || 'classic',
+                    showTimer: p.c !== 0
+                };
+            } catch (e) { return null; }
+        }
+
         function buildShareUrl() {
-            const payload = {
-                r: state.recipient.trim(),
-                s: state.sender.trim(),
-                m: state.message.trim(),
-                t: state.theme,
-                c: state.showTimer ? 1 : 0
-            };
-            return window.location.origin + window.location.pathname + '#w=' + base64UrlEncode(JSON.stringify(payload));
+            return window.location.origin + window.location.pathname + '#w=' + packPayload();
         }
 
         function decodeState(hash) {
             if (!hash) return null;
             let raw = hash.charAt(0) === '#' ? hash.slice(1) : hash;
             if (raw.indexOf('w=') === 0) raw = raw.slice(2);
+            const compact = unpackPayload(raw);
+            if (compact) return compact;
             const json = base64UrlDecode(raw);
             if (!json) return null;
             try {
@@ -1708,6 +1735,21 @@
             Array.from(el.themes.children).forEach(sw => {
                 sw.classList.toggle('active', sw.dataset.theme === state.theme);
             });
+        }
+
+        function updateMetaForSender() {
+            const s = state.sender.trim();
+            const title = s
+                ? '🎆 ' + s + ' Sent You a Personalized New Year Wish!'
+                : '🎆 Someone Sent You a Personalized New Year Wish!';
+            const desc = s
+                ? s + ' made you a ' + TARGET_YEAR + ' New Year card with a live countdown — tap to break the seal & launch fireworks.'
+                : 'Tap to break the wax seal, launch fireworks, and see your personalized New Year card & live countdown.';
+            if (el.ogTitle) el.ogTitle.setAttribute('content', title);
+            if (el.ogDesc) el.ogDesc.setAttribute('content', desc);
+            if (el.twTitle) el.twTitle.setAttribute('content', title);
+            if (el.twDesc) el.twDesc.setAttribute('content', desc);
+            document.title = title + ' | WebNotePad';
         }
 
         function showEnvelopeOverlay() {
@@ -1905,6 +1947,7 @@
             el.sender.addEventListener('input', () => {
                 state.sender = el.sender.value;
                 renderCard();
+                updateMetaForSender();
                 syncUrl();
             });
             el.message.addEventListener('input', () => {
@@ -1982,6 +2025,7 @@
                 el.charCount.textContent = state.message.length;
                 el.recipientBanner.classList.remove('show');
                 renderCard();
+                updateMetaForSender();
                 syncUrl();
                 el.sender.focus();
                 showToast('Names swapped! Edit your wish & send it back ✨');
@@ -2020,6 +2064,7 @@
                 el.shareBox.classList.remove('show');
                 el.recipientBanner.classList.remove('show');
                 renderCard();
+                updateMetaForSender();
                 syncUrl();
                 showToast('Card reset ↺');
             });
@@ -2064,6 +2109,7 @@
                 el.charCount.textContent = state.message.length;
 
                 renderCard();
+                updateMetaForSender();
                 if (state.recipient || state.sender) {
                     showEnvelopeOverlay();
                     el.rbText.textContent = state.sender

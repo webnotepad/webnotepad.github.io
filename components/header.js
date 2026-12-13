@@ -163,8 +163,8 @@
 
       .header-ad-slot {
         position: absolute;
-        top: calc(100% + 32px);  /* moved further down so it doesn't merge with the header */
-        right: 56px;             /* moved further left from the right edge */
+        top: calc(100% + 16px);  /* moved up from 32px */
+        right: 32px;             /* moved right from 56px */
         z-index: 50;             /* sit above the hero content */
         display: flex;
         justify-content: center;

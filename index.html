@@ -1064,6 +1064,307 @@
   </script>
 </section>
 
+    <!-- ===== VIDEO OVERVIEW SECTION ===== -->
+<section class="section section-video" id="video-overview" aria-label="Website Overview Video">
+  <div class="container">
+    <div class="section-label">✦ See it in action</div>
+    <h2 class="section-title">A quick <em>overview.</em></h2>
+    <p class="section-sub">Watch how WebNotePad helps you write, format, and organize your notes — all inside your browser.</p>
+
+    <div class="video-wrapper">
+      <div class="video-frame">
+        <video
+          class="video-player"
+          poster="/images/video-poster.webp"
+          controls
+          playsinline
+          preload="metadata"
+          aria-label="WebNotePad website overview video"
+        >
+          <source src="/videos/webnotepad-overview.mp4" type="video/mp4" />
+          <source src="/videos/webnotepad-overview.webm" type="video/webm" />
+          <!-- Fallback for browsers that don't support video -->
+          <div class="video-fallback">
+            <p>Your browser doesn't support embedded videos.</p>
+            <a href="/videos/webnotepad-overview.mp4" class="btn btn-primary" download>
+              ⬇ Download the video
+            </a>
+          </div>
+        </video>
+
+        <!-- Optional overlay play button (visible before play) -->
+        <button class="video-play-overlay" id="videoPlayOverlay" aria-label="Play video overview">
+          <span class="video-play-icon">▶</span>
+          <span class="video-play-text">Watch Overview</span>
+        </button>
+      </div>
+
+      <div class="video-meta">
+        <div class="video-meta-item">
+          <span class="video-meta-icon">⏱</span>
+          <span>~1 min overview</span>
+        </div>
+        <div class="video-meta-item">
+          <span class="video-meta-icon">🔇</span>
+          <span>No sound needed</span>
+        </div>
+        <div class="video-meta-item">
+          <span class="video-meta-icon">📱</span>
+          <span>Mobile optimized</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== VIDEO SECTION ===== */
+.section-video {
+  background: var(--paper);
+  padding: 96px 0;
+  transition: background var(--transition);
+}
+
+body.dark .section-video {
+  background: var(--paper);
+}
+
+.video-wrapper {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ===== VIDEO FRAME ===== */
+.video-frame {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--ink);
+  border: 1px solid var(--paper-edge);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.video-frame:hover {
+  border-color: var(--accent);
+  box-shadow: 0 20px 60px rgba(196, 86, 42, 0.2);
+}
+
+/* 16:9 aspect ratio for standard video */
+.video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+  outline: none;
+  border-radius: var(--radius-lg);
+}
+
+/* ===== PLAY OVERLAY ===== */
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 26, 46, 0.55) 0%,
+    rgba(26, 26, 46, 0.25) 100%
+  );
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 2;
+  padding: 24px;
+}
+
+.video-play-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.video-play-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  padding-left: 6px; /* optical centering for triangle */
+  box-shadow: 0 8px 32px rgba(196, 86, 42, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-play-overlay:hover .video-play-icon {
+  transform: scale(1.08);
+  box-shadow: 0 12px 44px rgba(196, 86, 42, 0.55);
+}
+
+.video-play-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== FALLBACK ===== */
+.video-fallback {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--paper);
+  background: var(--ink);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.video-fallback p {
+  font-size: 0.95rem;
+  color: rgba(250, 248, 244, 0.7);
+}
+
+/* ===== META INFO ROW ===== */
+.video-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  background: var(--paper-warm);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--radius);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.video-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.video-meta-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .section-video {
+    padding: 64px 0;
+  }
+
+  .video-play-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.35rem;
+  }
+
+  .video-play-text {
+    font-size: 0.7rem;
+  }
+
+  .video-meta {
+    gap: 10px 20px;
+    padding: 12px 16px;
+  }
+
+  .video-meta-item {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-play-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.2rem;
+  }
+
+  .video-play-text {
+    font-size: 0.65rem;
+  }
+
+  .video-meta {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .video-meta-item {
+    width: 100%;
+  }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .video-play-icon,
+  .video-play-overlay,
+  .video-frame {
+    transition: none;
+  }
+}
+</style>
+
+<script>
+  (function () {
+    'use strict';
+
+    const overlay = document.getElementById('videoPlayOverlay');
+    const video = document.querySelector('.video-player');
+
+    if (!overlay || !video) return;
+
+    // Play video when overlay is clicked
+    overlay.addEventListener('click', function () {
+      overlay.classList.add('hidden');
+      video.play().catch(function () {
+        // Autoplay might be blocked; show controls so user can press play
+        video.setAttribute('controls', 'controls');
+      });
+    });
+
+    // Show overlay again when video ends
+    video.addEventListener('ended', function () {
+      overlay.classList.remove('hidden');
+    });
+
+    // Show overlay if video is paused before it has started
+    video.addEventListener('pause', function () {
+      if (video.currentTime === 0) {
+        overlay.classList.remove('hidden');
+      }
+    });
+
+    // Hide overlay once playback begins
+    video.addEventListener('play', function () {
+      overlay.classList.add('hidden');
+    });
+  })();
+</script>
+
     <!-- ===== HOW IT WORKS SECTION ===== -->
     <section class="section section-how" id="how-it-works" aria-label="How it works">
       <div class="container">

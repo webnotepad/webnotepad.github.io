@@ -493,7 +493,7 @@
         display: flex;
         align-items: center;
         transition: background var(--transition), border-color var(--transition);
-        overflow: hidden;
+        /* overflow: hidden removed — it was clipping the search dropdown */
         isolation: isolate;
       }
 
@@ -503,7 +503,7 @@
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        overflow: hidden;
+        overflow: hidden;   /* orbs clipped here instead of on .site-header */
       }
 
       .header-orb {
@@ -825,7 +825,7 @@
         border-radius: 12px;
         box-shadow: 0 12px 32px rgba(26, 26, 46, 0.18);
         padding: 6px;
-        z-index: 1001;
+        z-index: 2000;   /* raised above hero so it is never covered */
       }
       .header-search-item {
         display: flex;

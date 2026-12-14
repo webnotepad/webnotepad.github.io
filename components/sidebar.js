@@ -16,10 +16,6 @@
 (function () {
   'use strict';
 
-  // ── 8. Expose catalog for header search ──────────────────
-window.WebNotePadCatalog = { categories, games: GAMES };
-document.dispatchEvent(new CustomEvent('webnotepad:catalog-ready'));
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
@@ -795,6 +791,10 @@ document.dispatchEvent(new CustomEvent('webnotepad:catalog-ready'));
     stage.addEventListener('click', (e) => {
       if (e.target === stage) closeStage();
     });
+
+    // ── 8. Expose catalog for header search ──────────────────
+    window.WebNotePadCatalog = { categories, games: GAMES };
+    document.dispatchEvent(new CustomEvent('webnotepad:catalog-ready'));
 
     console.log('[sidebar.js] Spider-web toolkit initialized (with collision avoidance).');
   }

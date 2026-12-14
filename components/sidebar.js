@@ -16,6 +16,10 @@
 (function () {
   'use strict';
 
+  // ── 8. Expose catalog for header search ──────────────────
+window.WebNotePadCatalog = { categories, games: GAMES };
+document.dispatchEvent(new CustomEvent('webnotepad:catalog-ready'));
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

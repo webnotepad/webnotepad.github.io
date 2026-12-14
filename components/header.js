@@ -1,5 +1,5 @@
 /**
- * WebNotePad — Header Component (Professional + Colored SVG Icons + Ad)
+ * WebNotePad — Header Component (Professional + Colored SVG Icons + Ad + Search)
  * Injected into #header-root on DOMContentLoaded
  */
 (function () {
@@ -197,6 +197,201 @@
     document.head.appendChild(adStyle);
   }
 
+  // ── Search bar that reads its catalog from sidebar.js ──
+  function injectHeaderSearch(root) {
+    const right = root.querySelector('.header-right');
+    if (!right || right.querySelector('.header-search')) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'header-search';
+    wrap.innerHTML = `
+      <div class="header-search-inner">
+        <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="text" class="header-search-input" id="headerSearchInput"
+               placeholder="Search tools & games…" autocomplete="off"
+               aria-label="Search tools and games" role="combobox" aria-expanded="false"
+               aria-controls="headerSearchResults" />
+        <button class="header-search-clear" id="headerSearchClear" aria-label="Clear search" hidden>✕</button>
+      </div>
+      <div class="header-search-results" id="headerSearchResults" role="listbox" hidden></div>
+    `;
+    right.insertBefore(wrap, right.firstChild);
+
+    const input = wrap.querySelector('#headerSearchInput');
+    const clearBtn = wrap.querySelector('#headerSearchClear');
+    const results = wrap.querySelector('#headerSearchResults');
+
+    let catalog = [];
+    let activeIndex = -1;
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function buildCatalog() {
+      const src = window.WebNotePadCatalog;
+      if (!src) return [];
+      const out = [];
+
+      (src.categories || []).forEach((cat) => {
+        (cat.tools || []).forEach((tool) => {
+          out.push({
+            name: tool.name,
+            desc: tool.desc || '',
+            url: tool.url,
+            category: cat.shortName,
+            isGame: false
+          });
+        });
+      });
+
+      (src.games || []).forEach((game) => {
+        out.push({
+          name: game.name,
+          desc: game.desc || '',
+          url: game.url,
+          category: 'Games',
+          isGame: true
+        });
+      });
+
+      return out;
+    }
+
+    function refreshCatalog() {
+      catalog = buildCatalog();
+    }
+
+    function score(item, query) {
+      const q = query.toLowerCase();
+      const name = item.name.toLowerCase();
+      const desc = item.desc.toLowerCase();
+      const cat = item.category.toLowerCase();
+      let s = 0;
+      if (name === q) s += 100;
+      else if (name.startsWith(q)) s += 60;
+      else if (name.includes(q)) s += 40;
+      if (desc.includes(q)) s += 15;
+      if (cat.includes(q)) s += 10;
+      return s;
+    }
+
+    function render(query) {
+      const q = query.trim();
+      if (!q) {
+        results.hidden = true;
+        results.innerHTML = '';
+        input.setAttribute('aria-expanded', 'false');
+        activeIndex = -1;
+        return;
+      }
+      const matches = catalog
+        .map((item) => ({ item, s: score(item, q) }))
+        .filter((m) => m.s > 0)
+        .sort((a, b) => b.s - a.s || a.item.name.localeCompare(b.item.name))
+        .slice(0, 12)
+        .map((m) => m.item);
+
+      if (!matches.length) {
+        results.innerHTML = `<div class="header-search-empty">No results for “${escapeHtml(q)}”</div>`;
+        results.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        activeIndex = -1;
+        return;
+      }
+
+      results.innerHTML = matches.map((item, i) => `
+        <a class="header-search-item${item.isGame ? ' is-game' : ''}"
+           href="${item.url}" role="option" data-index="${i}">
+          <span class="header-search-item-name">${escapeHtml(item.name)}</span>
+          <span class="header-search-item-meta">${escapeHtml(item.category)}${item.desc ? ' · ' + escapeHtml(item.desc) : ''}</span>
+        </a>
+      `).join('');
+      results.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      activeIndex = -1;
+    }
+
+    function setActive(i) {
+      const items = results.querySelectorAll('.header-search-item');
+      if (!items.length) return;
+      activeIndex = (i + items.length) % items.length;
+      items.forEach((el, idx) => {
+        el.classList.toggle('active', idx === activeIndex);
+        if (idx === activeIndex) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    input.addEventListener('input', () => {
+      clearBtn.hidden = !input.value;
+      render(input.value);
+    });
+
+    input.addEventListener('focus', () => {
+      if (catalog.length === 0) refreshCatalog();
+      if (input.value) render(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActive(activeIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActive(activeIndex - 1);
+      } else if (e.key === 'Enter') {
+        const items = results.querySelectorAll('.header-search-item');
+        if (items.length) {
+          const target = items[activeIndex >= 0 ? activeIndex : 0];
+          if (target) window.location.href = target.getAttribute('href');
+        }
+      } else if (e.key === 'Escape') {
+        results.hidden = true;
+        input.blur();
+      }
+    });
+
+    results.addEventListener('click', (e) => {
+      const a = e.target.closest('.header-search-item');
+      if (a) window.location.href = a.getAttribute('href');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      clearBtn.hidden = true;
+      render('');
+      input.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) {
+        results.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Rebuild when sidebar.js finishes (covers load-order races)
+    document.addEventListener('webnotepad:catalog-ready', refreshCatalog);
+
+    // Fallback: if catalog is already present, use it; otherwise poll briefly
+    if (window.WebNotePadCatalog) {
+      refreshCatalog();
+    } else {
+      let tries = 0;
+      const t = setInterval(() => {
+        if (window.WebNotePadCatalog || ++tries > 40) {
+          clearInterval(t);
+          refreshCatalog();
+        }
+      }, 100);
+    }
+  }
+
   function initHeader() {
     const root = document.getElementById('header-root');
     if (!root) return;
@@ -204,6 +399,9 @@
 
     // Inject the 300x250 ad right below the header (overlapping hero, hidden on mobile)
     injectHeaderAd();
+
+    // Inject the search bar (reads catalog from sidebar.js)
+    injectHeaderSearch(root);
 
     const languageSelect = document.getElementById('languageSelect');
     if (languageSelect) {
@@ -566,10 +764,115 @@
       body.dark .mobile-dropdown-content a { color: var(--ink); }
       body.dark .mobile-dropdown-content a:hover { color: var(--accent); }
 
+      /* ── Header search ── */
+      .header-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .header-search-inner {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--paper-warm);
+        border: 1px solid var(--paper-edge);
+        border-radius: 100px;
+        padding: 4px 10px;
+        transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      }
+      .header-search-inner:focus-within {
+        border-color: var(--accent);
+        background: var(--paper);
+        box-shadow: 0 0 0 3px rgba(196, 86, 42, 0.12);
+      }
+      .header-search-icon {
+        width: 15px; height: 15px;
+        color: var(--ink-muted);
+        flex-shrink: 0;
+      }
+      .header-search-input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.82rem;
+        width: 150px;
+        padding: 3px 0;
+      }
+      .header-search-input::placeholder { color: var(--ink-muted); opacity: 0.8; }
+      .header-search-clear {
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        cursor: pointer;
+        font-size: 0.75rem;
+        padding: 2px 4px;
+        border-radius: 50%;
+        line-height: 1;
+      }
+      .header-search-clear:hover { color: var(--accent); background: var(--paper-edge); }
+
+      .header-search-results {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 340px;
+        max-height: 380px;
+        overflow-y: auto;
+        background: var(--paper);
+        border: 1px solid var(--paper-edge);
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(26, 26, 46, 0.18);
+        padding: 6px;
+        z-index: 1001;
+      }
+      .header-search-item {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+      .header-search-item:hover,
+      .header-search-item.active {
+        background: var(--accent-pale, #fce9e3);
+      }
+      .header-search-item.is-game .header-search-item-name { color: #4f46e5; }
+      .header-search-item-name {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .header-search-item-meta {
+        font-size: 0.68rem;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .header-search-empty {
+        padding: 14px 12px;
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      body.dark .header-search-inner { background: var(--paper-warm); border-color: var(--paper-edge); }
+      body.dark .header-search-results { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+      body.dark .header-search-item:hover,
+      body.dark .header-search-item.active { background: rgba(196, 86, 42, 0.18); }
+
       /* ── Responsive ── */
       @media (max-width: 1100px) {
         .header-nav .nav-link-icon span { display: none; }
         .header-nav .nav-link-cta span { display: inline; }
+        .header-search-input { width: 110px; }
       }
 
       @media (max-width: 768px) {
@@ -583,6 +886,7 @@
         .nav-link-blink { animation: none; }
         .header-nav .nav-link-icon svg { display: none; }
         .header-orb { filter: blur(40px); opacity: 0.4; }
+        .header-search { display: none; }
       }
     `;
     document.head.appendChild(style);

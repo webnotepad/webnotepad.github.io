@@ -186,8 +186,6 @@
       url: "/new-year-wish"
     };
 
-    // Clean, readable party-popper SVG.
-    // Big golden cone + 5 colored streamers + confetti dots + a single big star.
     const NEW_YEAR_SVG = `
       <svg class="ny-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
@@ -227,8 +225,66 @@
       </svg>
     `;
 
+    const WHATSAPP_SVG = `
+      <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.67-1.72A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.06 0-4.08-.55-5.85-1.6l-.42-.25-3.96 1.02 1.06-3.86-.27-.44A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.05c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.72 0 1.61 1.17 3.16 1.33 3.38.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"/>
+      </svg>
+    `;
+
     // ── 2. CSS ────────────────────────────────────────────────
     const cssStyles = `
+      /* Animated WhatsApp Share Button (on top of sidebar trigger) */
+      .tools-whatsapp-share {
+        position: fixed;
+        bottom: 184px;
+        right: 24px;
+        z-index: 10005;
+        width: 52px;
+        height: 52px;
+        background: #25d366;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        animation: whatsappSharePulse 2.6s ease-in-out infinite;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.25s;
+        padding: 0;
+        user-select: none;
+      }
+      .tools-whatsapp-share svg {
+        width: 25px;
+        height: 25px;
+        display: block;
+        transition: transform 0.25s ease;
+      }
+      .tools-whatsapp-share:hover {
+        animation: none;
+        transform: scale(1.1) translateY(-2px);
+        background: #1ebe5d;
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      }
+      .tools-whatsapp-share:hover svg {
+        transform: scale(1.08) rotate(-8deg);
+      }
+      .tools-whatsapp-share:active {
+        transform: scale(0.94);
+      }
+      @keyframes whatsappSharePulse {
+        0%, 100% {
+          transform: translateY(0) scale(1);
+          box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3), 0 0 0 0 rgba(37, 211, 102, 0.4);
+        }
+        50% {
+          transform: translateY(-3px) scale(1.04);
+          box-shadow: 0 10px 24px rgba(37, 211, 102, 0.38), 0 0 0 10px rgba(37, 211, 102, 0);
+        }
+      }
+
       .tools-floating-trigger {
         position: fixed;
         bottom: 120px;
@@ -493,7 +549,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .tools-floating-trigger, .tools-web-cluster, .tools-web-app, .tools-web-lines line {
+        .tools-whatsapp-share, .tools-floating-trigger, .tools-web-cluster, .tools-web-app, .tools-web-lines line {
           animation: none !important; transition: none !important;
         }
       }
@@ -515,6 +571,8 @@
         .tools-web-app-label { font-size: 0.54rem; max-width: 74px; }
       }
       @media (max-width: 640px) {
+        .tools-whatsapp-share { width: 48px; height: 48px; bottom: 158px; right: 18px; }
+        .tools-whatsapp-share svg { width: 22px; height: 22px; }
         .tools-floating-trigger { width: 48px; height: 48px; bottom: 100px; right: 18px; font-size: 22px; }
         .tools-floating-trigger svg { width: 22px; height: 22px; }
         .tools-floating-trigger .trigger-emoji { font-size: 22px; }
@@ -542,7 +600,6 @@
          NEW YEAR WIDGET — shared SVG + text + timer
          ═══════════════════════════════════════════════════════════ */
 
-      /* Base SVG animation (used in both desktop + grid) */
       .ny-svg {
         display: block;
         overflow: visible;
@@ -586,7 +643,6 @@
         50%      { opacity: 1;    transform: scale(1.2) rotate(18deg); }
       }
 
-      /* Timer pill — shared by desktop + grid */
       .ny-timer {
         position: absolute;
         top: -6px;
@@ -716,7 +772,6 @@
         height: 42px;
       }
 
-      /* Hide desktop New Year widget on small screens */
       @media (max-width: 640px) {
         .tools-newyear-desktop { display: none; }
       }
@@ -762,6 +817,9 @@
         ${NEW_YEAR_SVG}
         <span class="ny-timer" id="toolsNewYearDesktopTimer" aria-hidden="true">--d</span>
       </a>
+      <a class="tools-whatsapp-share" id="toolsWhatsAppShare" href="#" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="Share this page on WhatsApp">
+        ${WHATSAPP_SVG}
+      </a>
       <div class="tools-floating-trigger" id="toolsSidebarTrigger" title="Explore Toolkit" aria-label="Open toolkit" aria-expanded="false" role="button" tabindex="0"><span class="trigger-emoji" aria-hidden="true">${triggerEmoji}</span></div>
       <div class="tools-radial-stage" id="toolsRadialStage" role="dialog" aria-label="WebNotepad Toolkit">
         <div class="tools-web-grid" id="toolsWebGrid"></div>
@@ -769,9 +827,21 @@
     `;
 
     const trigger = document.getElementById('toolsSidebarTrigger');
+    const whatsappShare = document.getElementById('toolsWhatsAppShare');
     const blur = document.getElementById('toolsRadialBlur');
     const stage = document.getElementById('toolsRadialStage');
     const grid = document.getElementById('toolsWebGrid');
+
+    function updateWhatsAppShareUrl() {
+      const pageTitle = document.title ? document.title.trim() : 'WebNotePad';
+      const shareText = `${pageTitle} — ${window.location.href}`;
+      whatsappShare.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+    }
+
+    updateWhatsAppShareUrl();
+    whatsappShare.addEventListener('click', updateWhatsAppShareUrl);
+    window.addEventListener('popstate', updateWhatsAppShareUrl);
+    window.addEventListener('hashchange', updateWhatsAppShareUrl);
 
     // ── 4. Build clusters ─────────────────────────────────────
     const clusters = [];

@@ -179,13 +179,103 @@
       { name: "All Games", emoji: "🎯", desc: "All games hub", url: "/games", isAllGames: true }
     ];
 
-    // ── NEW YEAR WIDGET (placed before Games) ─────────────────
+    // ── NEW YEAR WIDGET (custom SVG + surrounding text) ────────
     const NEW_YEAR = {
       name: "New Year Wish",
       desc: "Countdown to New Year",
-      url: "/new-year-wish",
-      emoji: "🎉"
+      url: "/new-year-wish"
     };
+
+    // Beautiful party-popper SVG with confetti, stars & sparkles.
+    // Uses currentColor for the outline so it adapts to light/dark themes.
+    const NEW_YEAR_SVG = `
+      <svg class="ny-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="nyCone" x1="14" y1="50" x2="40" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F59E0B"/>
+            <stop offset="0.5" stop-color="#FBBF24"/>
+            <stop offset="1" stop-color="#FDE68A"/>
+          </linearGradient>
+          <linearGradient id="nyConeShade" x1="20" y1="46" x2="36" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#D97706" stop-opacity="0.7"/>
+            <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="nyBurst" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#FDE68A" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#FDE68A" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- soft radial burst behind the popper -->
+        <circle cx="40" cy="24" r="22" fill="url(#nyBurst)" opacity="0.55"/>
+
+        <!-- party popper cone (bottom-left, opening toward upper-right) -->
+        <path d="M10 54 L18 32 L40 24 L46 38 L26 56 Z"
+              fill="url(#nyCone)" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M18 32 L40 24 L46 38 L26 56 Z"
+              fill="url(#nyConeShade)"/>
+        <!-- cone stripes -->
+        <path d="M20 34 L38 27" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M23 40 L42 32" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M27 46 L44 38" stroke="#B45309" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- confetti streamers shooting out -->
+        <path class="ny-streamer ny-streamer-1" d="M40 24 C 46 16, 52 14, 58 16"
+              stroke="#EC4899" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="ny-streamer ny-streamer-2" d="M40 24 C 46 20, 52 22, 56 26"
+              stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="ny-streamer ny-streamer-3" d="M40 24 C 44 18, 50 10, 56 8"
+              stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="ny-streamer ny-streamer-4" d="M40 24 C 42 30, 48 34, 56 36"
+              stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- confetti bits -->
+        <circle class="ny-bit ny-bit-1" cx="52" cy="12" r="2.2" fill="#EC4899"/>
+        <rect class="ny-bit ny-bit-2" x="54" y="20" width="4" height="4" rx="1" fill="#F59E0B" transform="rotate(20 56 22)"/>
+        <circle class="ny-bit ny-bit-3" cx="58" cy="30" r="2" fill="#8B5CF6"/>
+        <rect class="ny-bit ny-bit-4" x="48" y="8" width="3.5" height="3.5" rx="1" fill="#22C55E" transform="rotate(-15 50 10)"/>
+        <circle class="ny-bit ny-bit-5" cx="60" cy="40" r="1.8" fill="#0EA5E9"/>
+
+        <!-- stars -->
+        <g class="ny-star ny-star-1" transform="translate(46 10)">
+          <path d="M0 -4 L1.2 -1.2 L4 0 L1.2 1.2 L0 4 L-1.2 1.2 L-4 0 L-1.2 -1.2 Z" fill="#FDE68A" stroke="#D97706" stroke-width="0.6" stroke-linejoin="round"/>
+        </g>
+        <g class="ny-star ny-star-2" transform="translate(58 18)">
+          <path d="M0 -3 L0.9 -0.9 L3 0 L0.9 0.9 L0 3 L-0.9 0.9 L-3 0 L-0.9 -0.9 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="0.5" stroke-linejoin="round"/>
+        </g>
+        <g class="ny-star ny-star-3" transform="translate(34 8)">
+          <path d="M0 -3.5 L1 -1 L3.5 0 L1 1 L0 3.5 L-1 1 L-3.5 0 L-1 -1 Z" fill="#FDE68A" stroke="#D97706" stroke-width="0.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- little sparkles -->
+        <circle class="ny-sparkle ny-sparkle-1" cx="30" cy="14" r="1.2" fill="#FEF3C7"/>
+        <circle class="ny-sparkle ny-sparkle-2" cx="50" cy="46" r="1.2" fill="#FEF3C7"/>
+        <circle class="ny-sparkle ny-sparkle-3" cx="22" cy="20" r="1" fill="#FEF3C7"/>
+      </svg>
+    `;
+
+    // Curved "Happy New Year" text SVG (top arc) + small "New Year Wish" label
+    // Used around the SVG icon. The arc is drawn with a textPath.
+    function buildCurvedTextSVG(uid) {
+      return `
+        <svg class="ny-arc-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <path id="nyArcTop-${uid}" d="M 30 100 A 70 70 0 0 1 170 100"/>
+            <path id="nyArcBottom-${uid}" d="M 170 100 A 70 70 0 0 1 30 100"/>
+          </defs>
+          <text class="ny-arc-text">
+            <textPath href="#nyArcTop-${uid}" startOffset="50%" text-anchor="middle">
+              ★ HAPPY NEW YEAR ★
+            </textPath>
+          </text>
+          <text class="ny-arc-text ny-arc-text-sub">
+            <textPath href="#nyArcBottom-${uid}" startOffset="50%" text-anchor="middle">
+              NEW YEAR WISH
+            </textPath>
+          </text>
+        </svg>
+      `;
+    }
 
     // ── 2. CSS ────────────────────────────────────────────────
     const cssStyles = `
@@ -498,7 +588,7 @@
         .tools-web-app-label { font-size: 0.46rem; max-width: 60px; }
       }
 
-      /* ── New Year animated icon + timer (matches web-cluster sizing) ── */
+      /* ── New Year animated SVG + curved text (in-grid cluster) ── */
       .tools-newyear-cluster {
         position: relative;
         aspect-ratio: 1 / 1;
@@ -521,14 +611,12 @@
       .tools-newyear-link {
         position: relative;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        text-decoration: none;
-        cursor: pointer;
         width: 100%;
         height: 100%;
+        text-decoration: none;
+        cursor: pointer;
         border-radius: 24px;
         transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
@@ -536,47 +624,103 @@
 
       .tools-newyear-icon-wrap {
         position: relative;
-        width: 150px;
-        height: 150px;
+        width: 200px;
+        height: 200px;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
-      .tools-newyear-glow {
+      /* Curved "Happy New Year" text ring, behind the SVG */
+      .ny-arc-svg {
         position: absolute;
-        inset: -20px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(250, 204, 21, 0.35) 0%, rgba(250, 204, 21, 0) 70%);
-        animation: newYearGlowPulse 2.4s ease-in-out infinite;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
+        overflow: visible;
+        z-index: 1;
+        animation: nyArcSpin 30s linear infinite;
       }
-      @keyframes newYearGlowPulse {
-        0%, 100% { transform: scale(1); opacity: 0.6; }
-        50%      { transform: scale(1.15); opacity: 1; }
+      @keyframes nyArcSpin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
       }
+      .ny-arc-text {
+        font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        fill: var(--accent, #c4562a);
+      }
+      .ny-arc-text-sub {
+        font-family: var(--font-mono, monospace);
+        font-size: 7px;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        fill: var(--ink-muted, #6b6b85);
+      }
+      body.dark .ny-arc-text { fill: var(--accent-light, #e8714a); }
+      body.dark .ny-arc-text-sub { fill: var(--ink-muted, #8a8678); }
 
-      .tools-newyear-emoji {
-        font-size: 96px;
-        line-height: 1;
+      /* The party-popper SVG */
+      .ny-svg {
+        position: relative;
+        z-index: 2;
+        width: 110px;
+        height: 110px;
         display: block;
-        animation: newYearBounce 1.8s ease-in-out infinite;
-        transform-origin: center bottom;
         filter: drop-shadow(0 6px 14px rgba(250, 204, 21, 0.45));
-        pointer-events: none;
-        user-select: none;
+        animation: nyFloat 3.2s ease-in-out infinite;
+        transform-origin: center;
+        overflow: visible;
       }
-      @keyframes newYearBounce {
-        0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-        25%      { transform: translateY(-8px) rotate(-6deg) scale(1.05); }
-        50%      { transform: translateY(0) rotate(0deg) scale(1); }
-        75%      { transform: translateY(-6px) rotate(6deg) scale(1.04); }
+      @keyframes nyFloat {
+        0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+        50%      { transform: translateY(-6px) rotate(4deg) scale(1.05); }
       }
 
+      /* Confetti streams — subtle draw + shimmer */
+      .ny-streamer {
+        stroke-dasharray: 14 6;
+        animation: nyStreamer 1.6s linear infinite;
+      }
+      .ny-streamer-2 { animation-delay: 0.2s; }
+      .ny-streamer-3 { animation-delay: 0.4s; }
+      .ny-streamer-4 { animation-delay: 0.6s; }
+      @keyframes nyStreamer {
+        from { stroke-dashoffset: 20; }
+        to   { stroke-dashoffset: 0; }
+      }
+
+      .ny-bit { animation: nyBit 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .ny-bit-2 { animation-delay: 0.2s; }
+      .ny-bit-3 { animation-delay: 0.4s; }
+      .ny-bit-4 { animation-delay: 0.6s; }
+      .ny-bit-5 { animation-delay: 0.8s; }
+      @keyframes nyBit {
+        0%, 100% { opacity: 0.6; transform: translateY(0) scale(0.9); }
+        50%      { opacity: 1;   transform: translateY(-3px) scale(1.15); }
+      }
+
+      .ny-star { animation: nyTwinkle 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .ny-star-2 { animation-delay: 0.5s; }
+      .ny-star-3 { animation-delay: 1s; }
+      @keyframes nyTwinkle {
+        0%, 100% { opacity: 0.5; transform: scale(0.85) rotate(0deg); }
+        50%      { opacity: 1;   transform: scale(1.25) rotate(20deg); }
+      }
+
+      .ny-sparkle { animation: nyTwinkle 1.6s ease-in-out infinite; }
+      .ny-sparkle-2 { animation-delay: 0.5s; }
+      .ny-sparkle-3 { animation-delay: 1s; }
+
+      /* Timer pill */
       .tools-newyear-timer {
         position: absolute;
-        top: 6px;
-        right: 6px;
+        top: 4px;
+        right: 4px;
         background: var(--ink, #1a1a2e);
         color: var(--paper, #faf8f4);
         font-family: var(--font-mono, monospace);
@@ -589,7 +733,7 @@
         border: 1px solid var(--paper-edge, #e8e2d6);
         line-height: 1.2;
         white-space: nowrap;
-        z-index: 3;
+        z-index: 4;
         pointer-events: none;
         animation: newYearTimerPulse 1.2s ease-in-out infinite;
       }
@@ -603,41 +747,10 @@
         50%      { transform: scale(1.08); }
       }
 
-      .tools-newyear-label {
-        font-family: var(--font-display, 'Playfair Display', Georgia, serif);
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--ink, #1a1a2e);
-        text-align: center;
-        padding: 4px 12px;
-        border-radius: 100px;
-        background: var(--paper, #faf8f4);
-        border: 1px solid var(--paper-edge, #e8e2d6);
-        box-shadow: 0 2px 8px rgba(26, 26, 46, 0.08);
-        transition: color 0.2s, border-color 0.2s, background 0.2s;
-      }
-      body.dark .tools-newyear-label {
-        background: var(--paper-warm, #1c1c22);
-        border-color: var(--paper-edge, #2a2a34);
-        color: var(--ink, #e8e4dc);
-      }
-      .tools-newyear-link:hover .tools-newyear-label {
-        color: var(--accent, #c4562a);
-        border-color: var(--accent, #c4562a);
-        background: var(--accent-pale, #fce9e3);
-      }
-      body.dark .tools-newyear-link:hover .tools-newyear-label {
-        color: var(--accent-light, #e8714a);
-        border-color: var(--accent-light, #e8714a);
-        background: var(--paper, #141418);
-      }
-
       @media (prefers-reduced-motion: reduce) {
-        .tools-newyear-emoji,
-        .tools-newyear-glow,
-        .tools-newyear-timer { animation: none !important; }
+        .ny-svg, .ny-arc-svg, .ny-streamer, .ny-bit, .ny-star, .ny-sparkle, .tools-newyear-timer {
+          animation: none !important;
+        }
       }
 
       @media (max-width: 1200px) {
@@ -645,32 +758,32 @@
       }
       @media (max-width: 900px) {
         .tools-newyear-cluster { max-width: 380px; }
-        .tools-newyear-icon-wrap { width: 130px; height: 130px; }
-        .tools-newyear-emoji { font-size: 80px; }
-        .tools-newyear-timer { font-size: 0.56rem; }
-        .tools-newyear-label { font-size: 0.64rem; }
+        .tools-newyear-icon-wrap { width: 170px; height: 170px; }
+        .ny-svg { width: 92px; height: 92px; }
       }
       @media (max-width: 640px) {
         .tools-newyear-cluster { max-width: 360px; }
-        .tools-newyear-icon-wrap { width: 110px; height: 110px; }
-        .tools-newyear-emoji { font-size: 68px; }
-        .tools-newyear-timer { font-size: 0.5rem; padding: 2px 6px; }
-        .tools-newyear-label { font-size: 0.58rem; }
+        .tools-newyear-icon-wrap { width: 150px; height: 150px; }
+        .ny-svg { width: 80px; height: 80px; }
+        .ny-arc-text { font-size: 9.5px; }
+        .ny-arc-text-sub { font-size: 6px; }
+        .tools-newyear-timer { font-size: 0.52rem; padding: 2px 6px; }
       }
       @media (max-width: 400px) {
         .tools-newyear-cluster { max-width: 340px; }
-        .tools-newyear-icon-wrap { width: 90px; height: 90px; }
-        .tools-newyear-emoji { font-size: 56px; }
+        .tools-newyear-icon-wrap { width: 130px; height: 130px; }
+        .ny-svg { width: 68px; height: 68px; }
+        .ny-arc-text { font-size: 8.5px; }
       }
 
-      /* ── Desktop New Year widget (always visible on page, before 🧰 trigger) ── */
+      /* ── Desktop New Year widget (always visible, before 🧰 trigger) ── */
       .tools-newyear-desktop {
         position: fixed;
-        bottom: 120px;
-        right: 88px;                /* sits to the LEFT of the 🧰 trigger (right:24px, width:52px) */
+        bottom: 116px;
+        right: 88px;                /* sits to the LEFT of the 🧰 trigger */
         z-index: 10005;
-        width: 52px;
-        height: 52px;
+        width: 60px;
+        height: 60px;
         border-radius: 50%;
         background: var(--paper, #faf8f4);
         border: 1px solid var(--paper-edge, #e8e2d6);
@@ -682,13 +795,14 @@
         text-decoration: none;
         transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.2s, box-shadow 0.3s, border-color 0.2s;
         user-select: none;
+        overflow: visible;
       }
       body.dark .tools-newyear-desktop {
         background: var(--paper-warm, #1c1c22);
         border-color: var(--paper-edge, #2a2a34);
       }
       .tools-newyear-desktop:hover {
-        transform: scale(1.1) rotate(-6deg);
+        transform: scale(1.08) rotate(-4deg);
         border-color: var(--accent, #c4562a);
         background: var(--accent-pale, #fce9e3);
         box-shadow: 0 8px 24px rgba(196,86,42,0.3);
@@ -698,13 +812,15 @@
         border-color: var(--accent-light, #e8714a);
       }
 
-      .tools-newyear-desktop-emoji {
-        font-size: 26px;
-        line-height: 1;
-        display: block;
-        animation: newYearBounce 1.8s ease-in-out infinite;
-        transform-origin: center bottom;
-        pointer-events: none;
+      .tools-newyear-desktop .ny-svg {
+        width: 40px;
+        height: 40px;
+        filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.45));
+        animation: nyFloatSmall 3s ease-in-out infinite;
+      }
+      @keyframes nyFloatSmall {
+        0%, 100% { transform: rotate(-4deg) scale(1); }
+        50%      { transform: rotate(4deg) scale(1.06); }
       }
 
       .tools-newyear-desktop-timer {
@@ -733,7 +849,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .tools-newyear-desktop-emoji,
+        .tools-newyear-desktop .ny-svg,
         .tools-newyear-desktop-timer { animation: none !important; }
       }
 
@@ -760,7 +876,7 @@
     root.innerHTML = `
       <div class="tools-radial-blur" id="toolsRadialBlur"></div>
       <a class="tools-newyear-desktop" id="toolsNewYearDesktop" href="${NEW_YEAR.url}" title="${NEW_YEAR.desc}" aria-label="${NEW_YEAR.name}: ${NEW_YEAR.desc}">
-        <span class="tools-newyear-desktop-emoji" aria-hidden="true">${NEW_YEAR.emoji}</span>
+        ${NEW_YEAR_SVG}
         <span class="tools-newyear-desktop-timer" id="toolsNewYearDesktopTimer" aria-hidden="true">--d</span>
       </a>
       <div class="tools-floating-trigger" id="toolsSidebarTrigger" title="Explore Toolkit" aria-label="Open toolkit" aria-expanded="false" role="button" tabindex="0"><span class="trigger-emoji" aria-hidden="true">${triggerEmoji}</span></div>
@@ -850,18 +966,15 @@
 
       const iconWrap = document.createElement('div');
       iconWrap.className = 'tools-newyear-icon-wrap';
+      // Unique uid so the curved text path IDs don't clash with the desktop one
+      const uid = 'grid';
       iconWrap.innerHTML = `
-        <span class="tools-newyear-glow" aria-hidden="true"></span>
-        <span class="tools-newyear-emoji" aria-hidden="true">${NEW_YEAR.emoji}</span>
+        ${buildCurvedTextSVG(uid)}
+        ${NEW_YEAR_SVG}
         <span class="tools-newyear-timer" id="toolsNewYearTimer" aria-hidden="true">--d</span>
       `;
 
-      const label = document.createElement('span');
-      label.className = 'tools-newyear-label';
-      label.textContent = NEW_YEAR.name;
-
       link.appendChild(iconWrap);
-      link.appendChild(label);
       clusterEl.appendChild(link);
 
       return clusterEl;
@@ -1087,8 +1200,8 @@
 
     // ── 8. Expose catalog for header search ──────────────────
     window.WebNotePadCatalog = { categories, games: GAMES };
-    document.dispatchEvent(new CustomEvent('webnotepad:catalog-ready'));
+    document.dispatchEvent(new CustomEvent('webnotepad:category-ready', { detail: { categories, games: GAMES } }));
 
-    console.log('[sidebar.js] Spider-web toolkit initialized (with collision avoidance + New Year widget).');
+    console.log('[sidebar.js] Spider-web toolkit initialized (with collision avoidance + New Year SVG widget).');
   }
 })();

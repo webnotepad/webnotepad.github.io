@@ -662,6 +662,85 @@
         .tools-newyear-icon-wrap { width: 90px; height: 90px; }
         .tools-newyear-emoji { font-size: 56px; }
       }
+
+      /* ── Desktop New Year widget (always visible on page, before 🧰 trigger) ── */
+      .tools-newyear-desktop {
+        position: fixed;
+        bottom: 120px;
+        right: 88px;                /* sits to the LEFT of the 🧰 trigger (right:24px, width:52px) */
+        z-index: 10005;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--paper, #faf8f4);
+        border: 1px solid var(--paper-edge, #e8e2d6);
+        box-shadow: 0 6px 24px rgba(26,26,46,0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.2s, box-shadow 0.3s, border-color 0.2s;
+        user-select: none;
+      }
+      body.dark .tools-newyear-desktop {
+        background: var(--paper-warm, #1c1c22);
+        border-color: var(--paper-edge, #2a2a34);
+      }
+      .tools-newyear-desktop:hover {
+        transform: scale(1.1) rotate(-6deg);
+        border-color: var(--accent, #c4562a);
+        background: var(--accent-pale, #fce9e3);
+        box-shadow: 0 8px 24px rgba(196,86,42,0.3);
+      }
+      body.dark .tools-newyear-desktop:hover {
+        background: var(--paper, #141418);
+        border-color: var(--accent-light, #e8714a);
+      }
+
+      .tools-newyear-desktop-emoji {
+        font-size: 26px;
+        line-height: 1;
+        display: block;
+        animation: newYearBounce 1.8s ease-in-out infinite;
+        transform-origin: center bottom;
+        pointer-events: none;
+      }
+
+      .tools-newyear-desktop-timer {
+        position: absolute;
+        top: -6px;
+        right: -8px;
+        background: var(--ink, #1a1a2e);
+        color: var(--paper, #faf8f4);
+        font-family: var(--font-mono, monospace);
+        font-size: 0.5rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        padding: 2px 5px;
+        border-radius: 100px;
+        line-height: 1.2;
+        white-space: nowrap;
+        border: 1px solid var(--paper-edge, #e8e2d6);
+        box-shadow: 0 2px 6px rgba(26,26,46,0.25);
+        pointer-events: none;
+        animation: newYearTimerPulse 1.2s ease-in-out infinite;
+      }
+      body.dark .tools-newyear-desktop-timer {
+        background: var(--accent, #c4562a);
+        color: #fff;
+        border-color: var(--accent-light, #e8714a);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tools-newyear-desktop-emoji,
+        .tools-newyear-desktop-timer { animation: none !important; }
+      }
+
+      /* Hide desktop New Year widget on small screens (trigger repositions there) */
+      @media (max-width: 640px) {
+        .tools-newyear-desktop { display: none; }
+      }
     `;
 
     const styleEl = document.createElement('style');
@@ -680,6 +759,10 @@
     const triggerEmoji = "🧰";
     root.innerHTML = `
       <div class="tools-radial-blur" id="toolsRadialBlur"></div>
+      <a class="tools-newyear-desktop" id="toolsNewYearDesktop" href="${NEW_YEAR.url}" title="${NEW_YEAR.desc}" aria-label="${NEW_YEAR.name}: ${NEW_YEAR.desc}">
+        <span class="tools-newyear-desktop-emoji" aria-hidden="true">${NEW_YEAR.emoji}</span>
+        <span class="tools-newyear-desktop-timer" id="toolsNewYearDesktopTimer" aria-hidden="true">--d</span>
+      </a>
       <div class="tools-floating-trigger" id="toolsSidebarTrigger" title="Explore Toolkit" aria-label="Open toolkit" aria-expanded="false" role="button" tabindex="0"><span class="trigger-emoji" aria-hidden="true">${triggerEmoji}</span></div>
       <div class="tools-radial-stage" id="toolsRadialStage" role="dialog" aria-label="WebNotepad Toolkit">
         <div class="tools-web-grid" id="toolsWebGrid"></div>
@@ -754,7 +837,7 @@
       return { el: clusterEl, svg, apps, toolCount: tools.length };
     }
 
-    // ── NEW: Build the animated New Year icon cluster ──────────
+    // ── NEW: Build the animated New Year icon cluster (in-grid) ──
     function buildNewYearCluster() {
       const clusterEl = document.createElement('div');
       clusterEl.className = 'tools-newyear-cluster';
@@ -800,29 +883,29 @@
     grid.appendChild(gamesCluster.el);
     clusters.push(gamesCluster);
 
-    // ── NEW: Live countdown timer for New Year icon ────────────
+    // ── NEW: Live countdown timer for New Year icons (grid + desktop) ──
     function updateNewYearTimer() {
-      const timerEl = document.getElementById('toolsNewYearTimer');
-      if (!timerEl) return;
+      const timerEls = [
+        document.getElementById('toolsNewYearTimer'),
+        document.getElementById('toolsNewYearDesktopTimer')
+      ].filter(Boolean);
+      if (!timerEls.length) return;
 
       const now = new Date();
       const nextYear = now.getFullYear() + 1;
       const target = new Date(nextYear, 0, 1, 0, 0, 0); // Jan 1, next year
       const diff = target - now;
 
+      let text;
       if (diff <= 0) {
-        timerEl.textContent = '🎊';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-
-      if (days > 0) {
-        timerEl.textContent = `${days}d`;
+        text = '🎊';
       } else {
-        timerEl.textContent = `${hours}h`;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        text = days > 0 ? `${days}d` : `${hours}h`;
       }
+
+      timerEls.forEach((el) => { el.textContent = text; });
     }
 
     updateNewYearTimer();

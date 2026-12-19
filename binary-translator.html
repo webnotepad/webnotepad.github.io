@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSR10YQZW3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSR10YQZW3');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Translator – Text to Binary (ASCII/UTF-8) &amp; Binary to Text | WebNotePad</title>
+  <meta name="description" content="Free online binary translator and converter. Convert English text to 8-bit binary (0 and 1) and decode binary back to text, hex, or decimal. Works client-side on mobile and desktop.">
+  <meta name="keywords" content="binary translator, text to binary, binary to text, binary converter, ascii to binary, utf-8 binary decoder, hex to binary, decimal to binary">
+  <meta name="author" content="WebNotePad">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://webnotepad.github.io/binary-translator">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webnotepad.github.io/binary-translator">
+  <meta property="og:title" content="Binary Translator – Text to Binary &amp; Binary to Text">
+  <meta property="og:description" content="Instant browser-based binary converter with 8-bit ASCII/UTF-8 encoding, hex/decimal previews, and one-click copy.">
+  <meta property="og:image" content="https://webnotepad.github.io/og-binary.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Binary Translator – Free Online Tool">
+  <meta name="twitter:description" content="Convert English text to binary (0/1) and decode binary back to readable text.">
+
+  <!-- Schema Markup: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Binary Translator & Converter",
+    "url": "https://webnotepad.github.io/binary-translator",
+    "description": "Free client-side binary translator to convert text to 8-bit ASCII/UTF-8 binary and decode binary back to text, with hex and decimal views.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Text to 8-bit binary conversion",
+      "Binary to text decoding",
+      "Multi-byte UTF-8 support",
+      "Hex and decimal byte inspector",
+      "Delimiter options (space, newline, or none)",
+      "One-click copy to clipboard and localStorage preferences"
+    ],
+    "browserRequirements": "Requires JavaScript. Works in Chrome, Firefox, Safari, Edge."
+  }
+  </script>
+
+  <!-- Schema Markup: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert text to binary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Type or paste your text into the Text box. Each character is converted into its UTF-8/ASCII byte representation as an 8-bit sequence of 0s and 1s."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is a binary translator different from a Morse code translator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A binary translator uses fixed 8-bit character codes (for example, A is 01000001). Morse code uses variable-length dot and dash patterns (for example, A is .-), even when someone writes dots and dashes as 0 and 1."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this binary translator support non-English characters and emojis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It uses the browser's TextEncoder and TextDecoder APIs to support full UTF-8 multi-byte sequences in addition to standard 7-bit ASCII."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything runs locally in your browser with zero server uploads."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Page-specific styles tuned to WebNotePad editorial palette */
+    .bin-hero {
+      position: relative;
+      padding: 52px 0 36px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .bin-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .bin-hero .hero-badge { margin-bottom: 16px; }
+    .bin-hero .hero-title { margin-bottom: 14px; animation: none; }
+    .bin-hero .hero-sub { margin: 0 auto 24px; animation: none; }
+    .bin-hero .hero-cta-group { justify-content: center; margin-bottom: 0; animation: none; }
+
+    .bin-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--paper-edge);
+    }
+    .bin-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bin-presets-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .bin-chip {
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      color: var(--ink-soft);
+      transition: all var(--transition);
+    }
+    .bin-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .bin-options {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .bin-select {
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--paper-edge);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+    .bin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .bin-col { display: flex; flex-direction: column; gap: 8px; }
+    .bin-col label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .bin-textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 2px solid var(--paper-edge);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      resize: vertical;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .bin-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-pale);
+    }
+    .bin-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .bin-status {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: center;
+      min-height: 20px;
+    }
+    .bin-status.error { color: #c0392b; }
+
+    .bin-visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .bin-visual-box {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--paper-edge);
+      background: var(--paper-warm);
+      box-shadow: var(--shadow-sm);
+      aspect-ratio: 4 / 3;
+    }
+    .bin-visual-box svg { width: 100%; height: 100%; }
+
+    .bin-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+    }
+    .bin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-width: 540px;
+    }
+    .bin-table th {
+      background: var(--paper-warm);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid var(--paper-edge);
+    }
+    .bin-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--paper-edge);
+      color: var(--ink-soft);
+    }
+    .bin-table tr:last-child td { border-bottom: none; }
+    .bin-code { color: var(--accent); font-weight: 500; }
+
+    .bin-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .bin-compare-card {
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .bin-compare-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .bin-compare-card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 12px; }
+    .bin-sample {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      background: var(--paper-warm);
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .bin-faq-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .bin-faq-item .faq-a.open { display: block; }
+    .bin-faq-item.open .faq-a { display: block; }
+
+    @media (max-width: 900px) {
+      .bin-grid, .bin-visual-grid, .bin-compare-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .bin-card { padding: 18px; }
+      .bin-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header-root"></div>
+
+  <!-- Section 1: Hero -->
+  <section class="bin-hero" aria-label="Binary Translator Hero">
+    <div class="hero-bg-grid"></div>
+    <div class="container bin-hero-inner">
+      <div class="hero-badge">✦ 8-Bit UTF-8 &amp; ASCII Utility</div>
+      <h1 class="hero-title">Binary <span class="hero-accent">Translator.</span></h1>
+      <p class="hero-sub">Convert English text to 8-bit binary (0 and 1) and decode binary back to readable text, hex, or decimal — client-side with zero server lag.</p>
+      <div class="hero-cta-group">
+        <a href="#translator" class="btn btn-primary">Open Binary Converter →</a>
+        <a href="#reference-table" class="btn btn-ghost">ASCII &amp; Binary Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Translator -->
+  <section class="section" id="translator" aria-label="Binary Converter Tool">
+    <div class="container">
+      <div class="section-label">Encoder &amp; Decoder</div>
+      <h2 class="section-title">Text ⇄ <em>Binary</em></h2>
+      <p class="section-sub">Enter text on the left or 8-bit binary bytes on the right. Updates automatically in your browser.</p>
+
+      <div class="bin-card">
+        <div class="bin-toolbar">
+          <div class="bin-presets">
+            <span class="bin-presets-label">Samples:</span>
+            <button type="button" class="bin-chip" data-sample="HELLO">HELLO</button>
+            <button type="button" class="bin-chip" data-sample="HI">HI</button>
+            <button type="button" class="bin-chip" data-sample="WebNotePad 2026">WebNotePad 2026</button>
+          </div>
+          <div class="bin-options">
+            <label for="delimiterSelect">Separator:</label>
+            <select id="delimiterSelect" class="bin-select" aria-label="Binary byte separator">
+              <option value=" " selected>Space (8-bit)</option>
+              <option value="\n">New line</option>
+              <option value="">Continuous (no space)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bin-grid">
+          <div class="bin-col">
+            <label for="textInput">Plain Text (UTF-8 / ASCII)</label>
+            <textarea id="textInput" class="bin-textarea" placeholder="Type text to encode into binary…" spellcheck="false"></textarea>
+          </div>
+          <div class="bin-col">
+            <label for="binaryInput">Binary Output / Input (0 &amp; 1)</label>
+            <textarea id="binaryInput" class="bin-textarea" placeholder="01001000 01001001" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="bin-actions">
+          <button type="button" class="btn btn-primary" id="encodeBtn">Text → Binary</button>
+          <button type="button" class="btn btn-ghost" id="decodeBtn">Binary → Text</button>
+          <button type="button" class="btn btn-ghost" id="copyBinaryBtn">⎘ Copy Binary</button>
+          <button type="button" class="btn btn-ghost" id="copyTextBtn">⎘ Copy Text</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">✕ Clear</button>
+        </div>
+        <div class="bin-status" id="statusMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Image + Text Explainer -->
+  <section class="section section-features" id="how-binary-works" aria-label="How Binary Encoding Works">
+    <div class="container">
+      <div class="bin-visual-grid">
+        <div class="bin-visual-box">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing ASCII character A encoded as 8-bit binary 01000001">
+            <rect width="400" height="300" fill="#f4f0e8"/>
+            <rect x="28" y="34" width="344" height="232" rx="14" fill="#faf8f4" stroke="#e8e2d6" stroke-width="2"/>
+            <text x="200" y="78" font-family="Playfair Display, Georgia, serif" font-size="24" font-weight="700" fill="#1a1a2e" text-anchor="middle">8-Bit Byte: "A" = 65</text>
+            <g transform="translate(42, 114)">
+              <rect x="0" y="0" width="36" height="48" rx="6" fill="#e8e2d6"/><text x="18" y="31" font-family="DM Mono, monospace" font-size="20" fill="#1a1a2e" text-anchor="middle">0</text>
+              <rect x="42" y="0" width="36" height="48" rx="6" fill="#c4562a"/><text x="60" y="31" font-family="DM Mono, monospace" font-size="20" fill="#ffffff" text-anchor="middle">1</text>
+              <rect x="84" y="0" width="36" height="48" rx="6" fill="#e8e2d6"/><text x="102" y="31" font-family="DM Mono, monospace" font-size="20" fill="#1a1a2e" text-anchor="middle">0</text>
+              <rect x="126" y="0" width="36" height="48" rx="6" fill="#e8e2d6"/><text x="144" y="31" font-family="DM Mono, monospace" font-size="20" fill="#1a1a2e" text-anchor="middle">0</text>
+              <rect x="168" y="0" width="36" height="48" rx="6" fill="#e8e2d6"/><text x="186" y="31" font-family="DM Mono, monospace" font-size="20" fill="#1a1a2e" text-anchor="middle">0</text>
+              <rect x="210" y="0" width="36" height="48" rx="6" fill="#e8e2d6"/><text x="228" y="31" font-family="DM Mono, monospace" font-size="20" fill="#1a1a2e" text-anchor="middle">0</text>
+              <rect x="252" y="0" width="36" height="48" rx="6" fill="#e8e2d6"/><text x="270" y="31" font-family="DM Mono, monospace" font-size="20" fill="#1a1a2e" text-anchor="middle">0</text>
+              <rect x="294" y="0" width="36" height="48" rx="6" fill="#c4562a"/><text x="312" y="31" font-family="DM Mono, monospace" font-size="20" fill="#ffffff" text-anchor="middle">1</text>
+            </g>
+            <text x="200" y="205" font-family="DM Mono, monospace" font-size="13" fill="#6b6b85" text-anchor="middle">64 + 1 = 65 (Decimal) • 0x41 (Hex)</text>
+          </svg>
+        </div>
+        <div>
+          <div class="section-label">Under the hood</div>
+          <h2 class="section-title">How <em>Binary Encoding</em> Works</h2>
+          <p style="color:var(--ink-muted);margin-bottom:14px;">Computers represent text as numbers in base-2 (<code>0</code> and <code>1</code>). Standard ASCII assigns each English character a 7-bit or 8-bit byte, while UTF-8 extends that same byte stream to accented letters, symbols, and emojis.</p>
+          <p style="color:var(--ink-muted);">For example, <strong>A</strong> is decimal <code>65</code>, which equals <code>01000001</code> in 8-bit binary (64 + 1). Use this converter to verify bit masks, debug encodings, or inspect character tables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Binary vs Morse Comparison -->
+  <section class="section" id="binary-vs-morse" aria-label="Binary vs Morse Code Comparison">
+    <div class="container">
+      <div class="section-label">Quick distinction</div>
+      <h2 class="section-title">Binary vs. <em>Morse Code</em></h2>
+      <p class="section-sub">They both appear in puzzles, but they use completely different encoding rules.</p>
+
+      <div class="bin-compare-grid">
+        <div class="bin-compare-card">
+          <h3>8-Bit Binary (ASCII)</h3>
+          <p>Fixed-width byte codes used by CPUs and file formats.</p>
+          <div class="bin-sample">HI → 01001000 01001001</div>
+        </div>
+        <div class="bin-compare-card">
+          <h3>International Morse</h3>
+          <p>Variable-length dots and dashes for radio and telegraphy.</p>
+          <div class="bin-sample">HI → .... ..</div>
+        </div>
+        <div class="bin-compare-card">
+          <h3>0/1 Morse Notation</h3>
+          <p>A stylistic swap where 0 = dot and 1 = dash (not ASCII).</p>
+          <div class="bin-sample">HI → 0000 00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Reference Table -->
+  <section class="section section-features" id="reference-table" aria-label="ASCII Binary Reference Table">
+    <div class="container">
+      <div class="section-label">Cheat sheet</div>
+      <h2 class="section-title">Common <em>Binary Values</em></h2>
+      <p class="section-sub">Quick lookup for space, digits, uppercase letters, and lowercase letters.</p>
+
+      <div class="bin-table-wrap">
+        <table class="bin-table">
+          <thead>
+            <tr>
+              <th>Char</th>
+              <th>Decimal</th>
+              <th>Hex</th>
+              <th>8-Bit Binary</th>
+            </tr>
+          </thead>
+          <tbody id="asciiTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ -->
+  <section class="section section-faq" id="faq" aria-label="Frequently Asked Questions">
+    <div class="container">
+      <div class="section-label">Answers</div>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+      <div class="bin-faq-wrap" id="faqList">
+        <div class="faq-item bin-faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">How do I convert text to binary?</button>
+          <div class="faq-a"><p>Type or paste your text into the Plain Text box. Each character is converted into its UTF-8/ASCII byte representation as an 8-bit sequence of 0s and 1s.</p></div>
+        </div>
+        <div class="faq-item bin-faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">How is a binary translator different from a Morse code translator?</button>
+          <div class="faq-a"><p>A binary translator uses fixed 8-bit character codes (for example, A is <code>01000001</code>). Morse code uses variable-length dot and dash patterns (for example, A is <code>.-</code>).</p></div>
+        </div>
+        <div class="faq-item bin-faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">Does this support non-English characters and emojis?</button>
+          <div class="faq-a"><p>Yes. It uses the browser's <code>TextEncoder</code> and <code>TextDecoder</code> APIs so multi-byte UTF-8 sequences encode and decode cleanly.</p></div>
+        </div>
+        <div class="faq-item bin-faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">Is my data sent to a server?</button>
+          <div class="faq-a"><p>No. All conversions run locally in your browser with zero server uploads.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: CTA -->
+  <section class="section-cta" aria-label="Related Tools Call to Action">
+    <div class="cta-ink"></div>
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <h2>Need Dots &amp; Dashes Instead?</h2>
+        <p>Switch to our Morse Code Translator for audio beeps, flashing light playback, and WPM practice.</p>
+        <a href="/morse-code-translator" class="btn btn-primary btn-lg">Open Morse Code Translator →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="components/header.js"></script>
+  <script src="components/footer.js"></script>
+  <script src="/components/social-share.js"></script>
+  <div id="tools-sidebar-root"></div>
+  <script src="/components/sidebar.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const textInput = document.getElementById('textInput');
+      const binaryInput = document.getElementById('binaryInput');
+      const delimiterSelect = document.getElementById('delimiterSelect');
+      const statusMsg = document.getElementById('statusMsg');
+      const toast = document.getElementById('toast');
+      const asciiTableBody = document.getElementById('asciiTableBody');
+      const faqList = document.getElementById('faqList');
+
+      const encoder = new TextEncoder();
+      const decoder = new TextDecoder('utf-8', { fatal: false });
+      let syncing = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      function setStatus(msg, isError) {
+        statusMsg.textContent = msg || '';
+        statusMsg.classList.toggle('error', Boolean(isError));
+      }
+
+      function textToBinary(text, sep) {
+        if (!text) return '';
+        const bytes = encoder.encode(text);
+        const bits = Array.from(bytes, function (b) {
+          return b.toString(2).padStart(8, '0');
+        });
+        return bits.join(sep);
+      }
+
+      function binaryToText(binStr) {
+        const cleaned = binStr.replace(/[^01]/g, '');
+        if (!cleaned) return '';
+        if (cleaned.length % 8 !== 0) {
+          throw new Error('Binary length must be a multiple of 8 bits (found ' + cleaned.length + ' bits).');
+        }
+        const bytes = new Uint8Array(cleaned.length / 8);
+        for (let i = 0; i < cleaned.length; i += 8) {
+          bytes[i / 8] = parseInt(cleaned.slice(i, i + 8), 2);
+        }
+        return decoder.decode(bytes);
+      }
+
+      function syncFromText() {
+        if (syncing) return;
+        syncing = true;
+        const sep = delimiterSelect.value;
+        const out = textToBinary(textInput.value, sep);
+        binaryInput.value = out;
+        const byteCount = encoder.encode(textInput.value).length;
+        setStatus(byteCount ? byteCount + ' UTF-8 byte(s) encoded.' : '', false);
+        syncing = false;
+      }
+
+      function syncFromBinary() {
+        if (syncing) return;
+        syncing = true;
+        try {
+          const decoded = binaryToText(binaryInput.value);
+          textInput.value = decoded;
+          const byteCount = encoder.encode(decoded).length;
+          setStatus(byteCount ? 'Decoded ' + byteCount + ' byte(s) to text.' : '', false);
+        } catch (err) {
+          setStatus(err.message, true);
+        }
+        syncing = false;
+      }
+
+      textInput.addEventListener('input', syncFromText);
+      binaryInput.addEventListener('input', syncFromBinary);
+      delimiterSelect.addEventListener('change', function () {
+        try { localStorage.setItem('binary_sep', delimiterSelect.value); } catch (e) {}
+        syncFromText();
+      });
+
+      document.getElementById('encodeBtn').addEventListener('click', syncFromText);
+      document.getElementById('decodeBtn').addEventListener('click', syncFromBinary);
+
+      document.getElementById('clearBtn').addEventListener('click', function () {
+        textInput.value = '';
+        binaryInput.value = '';
+        setStatus('', false);
+      });
+
+      function copyVal(val, label) {
+        if (!val) { showToast('Nothing to copy.'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            showToast(label + ' copied!');
+          }).catch(function () { showToast('Copy failed.'); });
+        }
+      }
+
+      document.getElementById('copyBinaryBtn').addEventListener('click', function () {
+        copyVal(binaryInput.value.trim(), 'Binary');
+      });
+      document.getElementById('copyTextBtn').addEventListener('click', function () {
+        copyVal(textInput.value, 'Text');
+      });
+
+      document.querySelectorAll('.bin-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          textInput.value = chip.getAttribute('data-sample') || '';
+          syncFromText();
+        });
+      });
+
+      function renderAsciiTable() {
+        const rows = [' ', '0', '1', '9', 'A', 'Z', 'a', 'z'].map(function (ch) {
+          const code = ch.charCodeAt(0);
+          const label = ch === ' ' ? 'Space' : ch;
+          const hex = '0x' + code.toString(16).toUpperCase().padStart(2, '0');
+          const bin = code.toString(2).padStart(8, '0');
+          return '<tr><td><strong>' + label + '</strong></td><td>' + code + '</td><td>' + hex + '</td><td class="bin-code">' + bin + '</td></tr>';
+        });
+        asciiTableBody.innerHTML = rows.join('');
+      }
+
+      faqList.addEventListener('click', function (e) {
+        const btn = e.target.closest('.faq-q');
+        if (!btn) return;
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+
+        faqList.querySelectorAll('.faq-item').forEach(function (el) {
+          el.classList.remove('open');
+          const q = el.querySelector('.faq-q');
+          const a = el.querySelector('.faq-a');
+          if (q) q.setAttribute('aria-expanded', 'false');
+          if (a) a.style.display = 'none';
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          if (answer) answer.style.display = 'block';
+        }
+      });
+
+      try {
+        const savedSep = localStorage.getItem('binary_sep');
+        if (savedSep !== null) delimiterSelect.value = savedSep;
+      } catch (e) {}
+
+      renderAsciiTable();
+      textInput.value = 'HELLO';
+      syncFromText();
+    })();
+  </script>
+</body>
+</html>

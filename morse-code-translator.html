@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morse Code Translator – Convert Text to Morse & Back | Free Online Tool</title>
+  <meta name="description" content="Free online Morse code translator. Convert text to Morse code (dots and dashes) and decode Morse back to text. Includes audio beeps, flashing lights, and copy-to-clipboard. Works on mobile.">
+  <meta name="keywords" content="morse code translator, morse code converter, text to morse, morse to text, morse code decoder, audio morse, flashing morse">
+  <meta name="author" content="WebNotePad">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://webnotepad.github.io/morse-code-translator">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webnotepad.github.io/morse-code-translator">
+  <meta property="og:title" content="Morse Code Translator – Convert Text to Morse & Back">
+  <meta property="og:description" content="Convert text to Morse code and decode Morse back to text. Audio beeps and flashing lights included.">
+  <meta property="og:image" content="https://webnotepad.github.io/og-morse.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Morse Code Translator – Free Online Tool">
+  <meta name="twitter:description" content="Convert text to Morse code and back. With audio and flashing lights.">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Morse Code Translator",
+    "url": "https://webnotepad.github.io/morse-code-translator",
+    "description": "Free online tool to convert text to Morse code and decode Morse code back to text. Includes audio beeps and flashing lights.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Text to Morse code conversion",
+      "Morse code to text decoding",
+      "Audio beep playback",
+      "Flashing light playback",
+      "Copy to clipboard",
+      "Mobile friendly"
+    ],
+    "browserRequirements": "Requires JavaScript. Works in Chrome, Firefox, Safari, Edge."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Morse code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Morse code is a method of encoding text characters as sequences of dots and dashes, used historically for telegraph communication."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this Morse code translator free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, this tool is 100% free and works entirely in your browser. No signup is required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I hear the Morse code as audio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, you can play the Morse code as audio beeps. Dots are short beeps and dashes are long beeps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the tool work on mobile?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the Morse code translator is fully responsive and works on phones and tablets."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       BASE + THEME (matches WebNotePad aesthetic)
+       ========================================= */
+    :root {
+      --ink: #1a1a2e;
+      --ink-soft: #2d2d44;
+      --ink-muted: #6b6b85;
+      --paper: #faf8f4;
+      --paper-warm: #f4f0e8;
+      --paper-edge: #e8e2d6;
+      --accent: #c4562a;
+      --accent-light: #e8714a;
+      --accent-pale: #fce9e3;
+      --gold: #b8960c;
+      --green: #2d6a4f;
+      --white: #ffffff;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Outfit', sans-serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+
+      --radius: 6px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 8px rgba(26,26,46,0.08);
+      --shadow: 0 6px 24px rgba(26,26,46,0.12);
+      --shadow-lg: 0 16px 48px rgba(26,26,46,0.18);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+    ul { list-style: none; }
+    input, select, textarea { font-family: var(--font-body); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(196,86,42,0.3);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--paper-edge);
+    }
+    .btn-ghost:hover { background: var(--paper-warm); border-color: var(--ink-muted); }
+    .btn-lg { padding: 16px 32px; font-size: 1rem; }
+
+    /* ===== SECTION COMMONS ===== */
+    .section { padding: 72px 0; }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* ===== SMALL HERO ===== */
+    .hero {
+      position: relative;
+      padding: 48px 0 32px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--paper-edge) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-edge) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      background: var(--accent-pale);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== TRANSLATOR APP ===== */
+    .translator-app {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .translator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .translator-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .translator-col label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .translator-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 2px solid var(--paper-edge);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .translator-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-pale);
+    }
+    .translator-textarea::placeholder { color: var(--ink-muted); opacity: 0.7; }
+
+    .translator-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .translator-actions .btn {
+      padding: 10px 20px;
+      font-size: 0.85rem;
+    }
+
+    /* Audio + Flash controls */
+    .playback-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--paper-edge);
+    }
+    .playback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--paper);
+      border: 2px solid var(--paper-edge);
+      color: var(--ink);
+      transition: all var(--transition);
+    }
+    .playback-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .playback-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+    .playback-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Flash light element */
+    .flash-light {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--paper-edge);
+      border: 2px solid var(--paper-edge);
+      transition: background 0.05s, box-shadow 0.05s;
+      display: inline-block;
+    }
+    .flash-light.on {
+      background: #ffcc00;
+      box-shadow: 0 0 20px 6px rgba(255, 204, 0, 0.7);
+      border-color: #ffcc00;
+    }
+
+    /* ===== MORSE REFERENCE TABLE ===== */
+    .morse-table-wrap {
+      overflow-x: auto;
+      margin-top: 32px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--paper-edge);
+      background: var(--paper);
+    }
+    .morse-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-width: 500px;
+    }
+    .morse-table th {
+      background: var(--paper-warm);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 2px solid var(--paper-edge);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .morse-table td {
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--paper-edge);
+      color: var(--ink-soft);
+    }
+    .morse-table tr:last-child td { border-bottom: none; }
+    .morse-table tr:hover td { background: var(--paper-warm); }
+    .morse-table .morse-cell {
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== IMAGE + TEXT SECTION ===== */
+    .image-text-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .image-text-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--paper-edge);
+      background: var(--paper-warm);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-text-visual svg { width: 100%; height: 100%; display: block; }
+    .image-text-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    .image-text-content p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .image-text-content .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ===== FEATURES / CARDS ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .feature-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+    .feature-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      max-width: 760px;
+      margin: 32px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-edge);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background var(--transition);
+    }
+    .faq-q:hover { background: var(--paper-edge); }
+    .faq-q::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 400;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 20px 18px;
+    }
+    .faq-a p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .section-cta {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding: 64px 0;
+      border-radius: var(--radius-lg);
+      margin: 0 24px;
+    }
+    .section-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .section-cta p {
+      font-size: 0.95rem;
+      color: rgba(250,248,244,0.65);
+      max-width: 440px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    /* ===== COPY TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .translator-grid { grid-template-columns: 1fr; }
+      .image-text-section { grid-template-columns: 1fr; gap: 28px; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 48px 0; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .translator-app { padding: 18px; }
+      .translator-textarea { min-height: 120px; font-size: 0.88rem; }
+      .hero { padding: 32px 0 24px; }
+      .section-cta { margin: 0 16px; padding: 48px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="header-root"></div>
+  
+  <!-- ===== SMALL HERO ===== -->
+  <section class="hero" aria-label="Morse Code Translator Hero">
+    <div class="hero-bg-grid"></div>
+    <div class="container hero-inner">
+      <div class="hero-badge">✦ Dots &amp; Dashes</div>
+      <h1 class="hero-title">Morse Code <em>Translator.</em></h1>
+      <p class="hero-sub">Convert readable text into Morse code and decode Morse back into text — instantly, with audio beeps and flashing lights.</p>
+      <div class="hero-cta-group">
+        <a href="#translator" class="btn btn-primary">Start Translating →</a>
+        <a href="#reference" class="btn btn-ghost">View Morse Chart</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 1: TRANSLATOR APP ===== -->
+  <section class="section" id="translator" aria-label="Morse Code Translator">
+    <div class="container">
+      <div class="section-label">Try it now</div>
+      <h2 class="section-title">Text ⇄ <em>Morse</em></h2>
+      <p class="section-sub">Type in either box. The other updates automatically. Use the buttons below to hear the Morse code or watch it flash.</p>
+
+      <div class="translator-app">
+        <div class="translator-grid">
+          <div class="translator-col">
+            <label for="textInput">Readable Text</label>
+            <textarea id="textInput" class="translator-textarea" placeholder="Type your message here…" spellcheck="false" aria-label="Readable text input"></textarea>
+          </div>
+          <div class="translator-col">
+            <label for="morseInput">Morse Code</label>
+            <textarea id="morseInput" class="translator-textarea" placeholder=".... . .-.. .-.. ---" spellcheck="false" aria-label="Morse code output"></textarea>
+          </div>
+        </div>
+
+        <div class="translator-actions">
+          <button class="btn btn-primary" id="toMorseBtn">Text → Morse</button>
+          <button class="btn btn-ghost" id="toTextBtn">Morse → Text</button>
+          <button class="btn btn-ghost" id="copyMorseBtn">⎘ Copy Morse</button>
+          <button class="btn btn-ghost" id="clearBtn">✕ Clear</button>
+        </div>
+
+        <div class="playback-controls">
+          <button class="playback-btn" id="playAudioBtn" disabled>🔊 Play Audio</button>
+          <button class="playback-btn" id="playFlashBtn" disabled>💡 Flash Light</button>
+          <span class="flash-light" id="flashIndicator" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: IMAGE + TEXT ===== -->
+  <section class="section" id="about-morse" aria-label="About Morse Code">
+    <div class="container">
+      <div class="image-text-section">
+        <div class="image-text-visual">
+          <!-- SVG illustration: telegraph / dot-dash concept -->
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Morse code dots and dashes">
+            <rect width="400" height="300" fill="#f4f0e8"/>
+            <rect x="0" y="0" width="400" height="300" fill="url(#grid)" opacity="0.4"/>
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e8e2d6" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <!-- Dot-dash sequence -->
+            <g transform="translate(60, 80)">
+              <circle cx="20" cy="20" r="8" fill="#c4562a"/>
+              <rect x="45" y="12" width="30" height="16" rx="8" fill="#c4562a"/>
+              <circle cx="100" cy="20" r="8" fill="#c4562a"/>
+              <rect x="125" y="12" width="30" height="16" rx="8" fill="#c4562a"/>
+              <circle cx="180" cy="20" r="8" fill="#c4562a"/>
+            </g>
+            <!-- Letter labels below -->
+            <text x="80" y="150" font-family="DM Mono, monospace" font-size="14" fill="#6b6b85" text-anchor="middle">H</text>
+            <text x="155" y="150" font-family="DM Mono, monospace" font-size="14" fill="#6b6b85" text-anchor="middle">E</text>
+            <text x="220" y="150" font-family="DM Mono, monospace" font-size="14" fill="#6b6b85" text-anchor="middle">L</text>
+            <text x="290" y="150" font-family="DM Mono, monospace" font-size="14" fill="#6b6b85" text-anchor="middle">L</text>
+            <text x="350" y="150" font-family="DM Mono, monospace" font-size="14" fill="#6b6b85" text-anchor="middle">O</text>
+            <!-- Decorative waveform -->
+            <path d="M 40 220 Q 70 190 100 220 T 160 220 T 220 220 T 280 220 T 340 220" stroke="#c4562a" stroke-width="2.5" fill="none" opacity="0.5"/>
+            <circle cx="40" cy="220" r="4" fill="#c4562a" opacity="0.7"/>
+            <circle cx="340" cy="220" r="4" fill="#c4562a" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="image-text-content">
+          <div class="section-label">The language of dots &amp; dashes</div>
+          <h3>What is Morse Code?</h3>
+          <p>Morse code is a method of encoding text characters as sequences of <span class="highlight">short signals (dots)</span> and <span class="highlight">long signals (dashes)</span>. It was developed in the 1830s for telegraph communication and is still used today by amateur radio operators and in emergency signalling.</p>
+          <p>Each letter and number has a unique pattern. For example, <strong>SOS</strong> — the international distress signal — is <span class="highlight">... --- ...</span>. Our translator lets you explore this historic encoding instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: MORSE REFERENCE TABLE ===== -->
+  <section class="section" id="reference" aria-label="Morse Code Reference Table">
+    <div class="container">
+      <div class="section-label">Quick reference</div>
+      <h2 class="section-title">Morse Code <em>Chart</em></h2>
+      <p class="section-sub">A complete A–Z and 0–9 Morse code reference. Use it alongside the translator above.</p>
+
+      <div class="morse-table-wrap">
+        <table class="morse-table" aria-label="Morse code alphabet and numbers reference table">
+          <thead>
+            <tr>
+              <th>Character</th>
+              <th>Morse Code</th>
+              <th>Character</th>
+              <th>Morse Code</th>
+              <th>Character</th>
+              <th>Morse Code</th>
+            </tr>
+          </thead>
+          <tbody id="morseTableBody">
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: FEATURES ===== -->
+  <section class="section" id="features" aria-label="Morse Translator Features">
+    <div class="container">
+      <div class="section-label">Why use this tool</div>
+      <h2 class="section-title">Built for <em>everyone.</em></h2>
+      <p class="section-sub">Whether you're a hobbyist, a student, or just curious about Morse code, this tool has everything you need.</p>
+
+      <div class="cards-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🔊</span>
+          <h3>Audio Beeps</h3>
+          <p>Hear your Morse code as real audio tones. Dots are short beeps, dashes are long ones — just like a real telegraph.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💡</span>
+          <h3>Flashing Lights</h3>
+          <p>Watch the Morse code play back as a flashing light indicator. Perfect for visual learners and demonstrations.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔄</span>
+          <h3>Bidirectional</h3>
+          <p>Convert text to Morse and Morse back to text. The tool handles both directions automatically as you type.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📋</span>
+          <h3>Copy &amp; Share</h3>
+          <p>Copy your Morse code output to the clipboard with one click. Share it with friends or paste it anywhere.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📱</span>
+          <h3>Mobile Friendly</h3>
+          <p>Fully responsive design. Works great on phones, tablets, and desktops. No app download required.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🆓</span>
+          <h3>Free &amp; Private</h3>
+          <p>100% free, no signup, no ads. Everything runs in your browser — your messages never leave your device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: FAQ ===== -->
+  <section class="section" id="faq" aria-label="Frequently Asked Questions">
+    <div class="container">
+      <div class="section-label">Got questions?</div>
+      <h2 class="section-title">Frequently Asked <em>Questions.</em></h2>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What is Morse code?</button>
+          <div class="faq-a"><p>Morse code is a method of encoding text characters as sequences of dots and dashes. It was developed in the 1830s for telegraph communication and is still used in amateur radio and emergency signalling.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is this Morse code translator free?</button>
+          <div class="faq-a"><p>Yes, this tool is 100% free and works entirely in your browser. No signup, no account, no hidden costs — ever.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Can I hear the Morse code as audio?</button>
+          <div class="faq-a"><p>Yes! Click the "Play Audio" button and the tool will play each dot and dash as a beep. Dots are short beeps and dashes are long beeps, just like a real telegraph sounder.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Does the tool work on mobile?</button>
+          <div class="faq-a"><p>Absolutely. The Morse code translator is fully responsive and works on all modern smartphones and tablets. The audio and flash features also work on mobile browsers.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Which characters are supported?</button>
+          <div class="faq-a"><p>The translator supports all letters A–Z, numbers 0–9, and common punctuation marks. Unsupported characters are silently ignored during conversion.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: CTA ===== -->
+  <section class="section-cta" id="start" aria-label="Call to action">
+    <div class="container">
+      <h2>Ready to send a message?</h2>
+      <p>Type your text, hear it in Morse, and watch it flash. No signup needed — just start translating.</p>
+      <a href="#translator" class="btn btn-primary btn-lg">Open Translator →</a>
+    </div>
+  </section>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Scripts -->
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="/components/social-share.js"></script>
+    <div id="tools-sidebar-root"></div>
+    <script src="/components/sidebar.js"></script>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      /* =========================================================
+         MORSE CODE MAP
+         ========================================================= */
+      const MORSE_MAP = {
+        'A': '.-',    'B': '-...',  'C': '-.-.',  'D': '-..',   'E': '.',
+        'F': '..-.',  'G': '--.',   'H': '....',  'I': '..',    'J': '.---',
+        'K': '-.-',   'L': '.-..',  'M': '--',    'N': '-.',    'O': '---',
+        'P': '.--.',  'Q': '--.-',  'R': '.-.',   'S': '...',   'T': '-',
+        'U': '..-',   'V': '...-',  'W': '.--',   'X': '-..-',  'Y': '-.--',
+        'Z': '--..',
+        '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+        '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+        '.': '.-.-.-', ',': '--..--', '?': '..--..', '!': '-.-.--',
+        '/': '-..-.',  '&': '.-...',  ';': '---...', ':': '---...',
+        "'": '.----.', '"': '.-..-.', '(': '-.--.', ')': '-.--.-',
+        ' ': '/'
+      };
+
+      // Reverse map: morse -> char
+      const REVERSE_MAP = {};
+      Object.keys(MORSE_MAP).forEach(function(key) {
+        if (key !== ' ') {
+          REVERSE_MAP[MORSE_MAP[key]] = key;
+        }
+      });
+      REVERSE_MAP['/'] = ' ';
+
+      /* =========================================================
+         DOM REFERENCES
+         ========================================================= */
+      const textInput = document.getElementById('textInput');
+      const morseInput = document.getElementById('morseInput');
+      const toMorseBtn = document.getElementById('toMorseBtn');
+      const toTextBtn = document.getElementById('toTextBtn');
+      const copyMorseBtn = document.getElementById('copyMorseBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const playAudioBtn = document.getElementById('playAudioBtn');
+      const playFlashBtn = document.getElementById('playFlashBtn');
+      const flashIndicator = document.getElementById('flashIndicator');
+      const toast = document.getElementById('toast');
+      const morseTableBody = document.getElementById('morseTableBody');
+      const faqList = document.getElementById('faqList');
+
+      /* =========================================================
+         CONVERSION FUNCTIONS
+         ========================================================= */
+      function textToMorse(text) {
+        const upper = text.toUpperCase();
+        const words = upper.split(' ');
+        const morseWords = words.map(function(word) {
+          return word.split('').map(function(ch) {
+            return MORSE_MAP[ch] || '';
+          }).filter(function(m) { return m; }).join(' ');
+        });
+        return morseWords.filter(function(w) { return w; }).join(' / ');
+      }
+
+      function morseToText(morse) {
+        const normalized = morse.replace(/\s+/g, ' ').trim();
+        if (!normalized) return '';
+        const words = normalized.split(' / ');
+        const decodedWords = words.map(function(word) {
+          return word.split(' ').map(function(code) {
+            return REVERSE_MAP[code] || '';
+          }).join('');
+        });
+        return decodedWords.join(' ');
+      }
+
+      /* =========================================================
+         AUTO-SYNC
+         ========================================================= */
+      let syncing = false;
+
+      textInput.addEventListener('input', function() {
+        if (syncing) return;
+        syncing = true;
+        const text = textInput.value;
+        morseInput.value = textToMorse(text);
+        updatePlaybackButtons();
+        syncing = false;
+      });
+
+      morseInput.addEventListener('input', function() {
+        if (syncing) return;
+        syncing = true;
+        const morse = morseInput.value;
+        textInput.value = morseToText(morse);
+        updatePlaybackButtons();
+        syncing = false;
+      });
+
+      /* =========================================================
+         BUTTON ACTIONS
+         ========================================================= */
+      toMorseBtn.addEventListener('click', function() {
+        morseInput.value = textToMorse(textInput.value);
+        updatePlaybackButtons();
+      });
+
+      toTextBtn.addEventListener('click', function() {
+        textInput.value = morseToText(morseInput.value);
+        updatePlaybackButtons();
+      });
+
+      clearBtn.addEventListener('click', function() {
+        textInput.value = '';
+        morseInput.value = '';
+        updatePlaybackButtons();
+        stopAllPlayback();
+      });
+
+      copyMorseBtn.addEventListener('click', function() {
+        const morse = morseInput.value.trim();
+        if (!morse) {
+          showToast('No Morse code to copy.');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(morse).then(function() {
+            showToast('Morse code copied to clipboard!');
+          }).catch(function() {
+            fallbackCopy(morse);
+          });
+        } else {
+          fallbackCopy(morse);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Morse code copied!');
+        } catch (e) {
+          showToast('Copy failed. Please select and copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =========================================================
+         TOAST
+         ========================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      /* =========================================================
+         PLAYBACK: AUDIO & FLASH
+         ========================================================= */
+      let audioCtx = null;
+      let isPlaying = false;
+      let playbackTimeouts = [];
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            audioCtx = new AudioContext();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playTone(duration, frequency) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = frequency || 600;
+        gain.gain.value = 0.3;
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + duration);
+      }
+
+      function stopAllPlayback() {
+        isPlaying = false;
+        playbackTimeouts.forEach(function(t) { clearTimeout(t); });
+        playbackTimeouts = [];
+        flashIndicator.classList.remove('on');
+        playAudioBtn.classList.remove('active');
+        playFlashBtn.classList.remove('active');
+        playAudioBtn.textContent = '🔊 Play Audio';
+        playFlashBtn.textContent = '💡 Flash Light';
+      }
+
+      function parseMorseForPlayback(morse) {
+        // Returns array of elements: { type: 'dot'|'dash'|'letterGap'|'wordGap' }
+        const elements = [];
+        const normalized = morse.replace(/\s+/g, ' ').trim();
+        if (!normalized) return elements;
+        const parts = normalized.split(' ');
+        parts.forEach(function(part, idx) {
+          if (part === '/') {
+            elements.push({ type: 'wordGap' });
+          } else {
+            part.split('').forEach(function(sym) {
+              if (sym === '.') elements.push({ type: 'dot' });
+              else if (sym === '-') elements.push({ type: 'dash' });
+            });
+            if (idx < parts.length - 1) {
+              elements.push({ type: 'letterGap' });
+            }
+          }
+        });
+        return elements;
+      }
+
+      function playMorse(mode) {
+        if (isPlaying) {
+          stopAllPlayback();
+          return;
+        }
+
+        const morse = morseInput.value.trim();
+        if (!morse) {
+          showToast('Enter some text first.');
+          return;
+        }
+
+        const elements = parseMorseForPlayback(morse);
+        if (!elements.length) {
+          showToast('No Morse code to play.');
+          return;
+        }
+
+        isPlaying = true;
+        const dotDuration = 180;
+        const dashDuration = dotDuration * 3;
+        const gapDuration = dotDuration;
+        const letterGapDuration = dotDuration * 3;
+        const wordGapDuration = dotDuration * 7;
+        let delay = 0;
+
+        if (mode === 'audio') {
+          playAudioBtn.classList.add('active');
+          playAudioBtn.textContent = '⏹ Stop Audio';
+        } else {
+          playFlashBtn.classList.add('active');
+          playFlashBtn.textContent = '⏹ Stop Flash';
+        }
+
+        elements.forEach(function(el) {
+          if (el.type === 'dot') {
+            if (mode === 'audio') {
+              const t = setTimeout(function() { playTone(0.15, 600); }, delay);
+              playbackTimeouts.push(t);
+            }
+            if (mode === 'flash') {
+              const t1 = setTimeout(function() { flashIndicator.classList.add('on'); }, delay);
+              playbackTimeouts.push(t1);
+              const t2 = setTimeout(function() { flashIndicator.classList.remove('on'); }, delay + dotDuration);
+              playbackTimeouts.push(t2);
+            }
+            delay += dotDuration + gapDuration;
+          } else if (el.type === 'dash') {
+            if (mode === 'audio') {
+              const t = setTimeout(function() { playTone(0.45, 600); }, delay);
+              playbackTimeouts.push(t);
+            }
+            if (mode === 'flash') {
+              const t1 = setTimeout(function() { flashIndicator.classList.add('on'); }, delay);
+              playbackTimeouts.push(t1);
+              const t2 = setTimeout(function() { flashIndicator.classList.remove('on'); }, delay + dashDuration);
+              playbackTimeouts.push(t2);
+            }
+            delay += dashDuration + gapDuration;
+          } else if (el.type === 'letterGap') {
+            delay += letterGapDuration - gapDuration;
+          } else if (el.type === 'wordGap') {
+            delay += wordGapDuration - gapDuration;
+          }
+        });
+
+        // When done, reset
+        const totalTime = delay + 500;
+        const endTimeout = setTimeout(function() {
+          stopAllPlayback();
+        }, totalTime);
+        playbackTimeouts.push(endTimeout);
+      }
+
+      playAudioBtn.addEventListener('click', function() {
+        if (isPlaying) {
+          stopAllPlayback();
+        } else {
+          stopAllPlayback();
+          playMorse('audio');
+        }
+      });
+
+      playFlashBtn.addEventListener('click', function() {
+        if (isPlaying) {
+          stopAllPlayback();
+        } else {
+          stopAllPlayback();
+          playMorse('flash');
+        }
+      });
+
+      function updatePlaybackButtons() {
+        const hasMorse = morseInput.value.trim().length > 0;
+        playAudioBtn.disabled = !hasMorse;
+        playFlashBtn.disabled = !hasMorse;
+      }
+
+      /* =========================================================
+         POPULATE MORSE REFERENCE TABLE
+         ========================================================= */
+      function populateMorseTable() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const items = [];
+        for (let i = 0; i < chars.length; i++) {
+          items.push({ char: chars[i], code: MORSE_MAP[chars[i]] });
+        }
+        // Build rows of 3 pairs
+        let html = '';
+        for (let i = 0; i < items.length; i += 3) {
+          html += '<tr>';
+          for (let j = 0; j < 3; j++) {
+            const item = items[i + j];
+            if (item) {
+              html += '<td><strong>' + item.char + '</strong></td>';
+              html += '<td class="morse-cell">' + item.code + '</td>';
+            } else {
+              html += '<td></td><td></td>';
+            }
+          }
+          html += '</tr>';
+        }
+        morseTableBody.innerHTML = html;
+      }
+
+      /* =========================================================
+         FAQ ACCORDION
+         ========================================================= */
+      faqList.addEventListener('click', function(e) {
+        const btn = e.target.closest('.faq-q');
+        if (!btn) return;
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        // Close all
+        faqList.querySelectorAll('.faq-item').forEach(function(el) {
+          el.classList.remove('open');
+          const q = el.querySelector('.faq-q');
+          if (q) q.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      /* =========================================================
+         INIT
+         ========================================================= */
+      populateMorseTable();
+      updatePlaybackButtons();
+
+      // Set a default example
+      textInput.value = 'SOS';
+      morseInput.value = textToMorse('SOS');
+
+    })();
+  </script>
+
+</body>
+</html>

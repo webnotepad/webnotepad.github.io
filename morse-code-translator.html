@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8148292690390336"
+     crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSR10YQZW3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSR10YQZW3');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Morse Code Translator &amp; Decoder – Text, Numbers, Audio &amp; Binary | WebNotePad</title>
@@ -957,6 +966,31 @@
   <script src="/components/sidebar.js"></script>
 
   <!-- ===== JAVASCRIPT ===== -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const faqList = document.getElementById('faqList');
+    if (!faqList) return;
+
+    faqList.addEventListener('click', function (e) {
+      const btn = e.target.closest('.faq-q');
+      if (!btn) return;
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      faqList.querySelectorAll('.faq-item').forEach(function (el) {
+        el.classList.remove('open');
+        const q = el.querySelector('.faq-q');
+        if (q) q.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+  
   <script>
     (function() {
       'use strict';
